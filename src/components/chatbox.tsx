@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import ReactMarkdown, { Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Icons } from '@/components/ui/icons';
@@ -210,7 +209,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ serviceId }) => {
             {questionSuggestions.map((question, index) => (
               <button
                 key={index}
-                className="text-left px-3 py-2 text-sm bg-neutral-100 dark:bg-neutral-800 rounded hover:bg-neutral-200 dark:hover:bg-neutral-700"
+                className="w-fit text-left py-1 text-sm underline decoration-border underline-offset-4 hover:decoration-current"
                 onClick={() => {
                   setUserInput(question);
                   setSuggestionsVisible(false); // Hide suggestions after selection
@@ -230,8 +229,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ serviceId }) => {
       )}
 
       {botResponse && (
-        <Card>
-          <CardContent>
+
             <div className="prose dark:prose-invert mt-6 space-y-6 w-full">
               <ReactMarkdown
                 skipHtml
@@ -242,8 +240,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ serviceId }) => {
                 {botResponse}
               </ReactMarkdown>
             </div>
-          </CardContent>
-        </Card>
+
       )}
     </div>
   );

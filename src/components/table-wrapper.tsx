@@ -57,18 +57,19 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
   }
 
   return (
+    <>
+    {!isFullScreen && <Header />}
     <main className="mx-auto max-w-[1680px] px-4 pb-10 sm:px-8 lg:px-12">
       {!isFullScreen && <>
-        <div className="border-b py-3"><Header /></div>
         <div className="flex flex-wrap items-end justify-between gap-4 py-6 sm:py-9">
           <div className="flex items-center gap-4">
             <Icons.Azure className="h-10 w-10 shrink-0 sm:h-14 sm:w-14" />
             <div>
               <h1 className="text-[clamp(1.7rem,4vw,3.55rem)] font-semibold leading-none tracking-[-0.055em]">Azure Periodic Table</h1>
-              <p className="mt-2 text-sm text-muted-foreground">by Infracodebase</p>
+              <p className="mt-0.5 text-sm text-muted-foreground">by Infracodebase</p>
             </div>
           </div>
-          <a className="inline-flex items-center gap-1 text-sm font-medium underline decoration-border underline-offset-4 hover:decoration-current" href={infracodebaseUrl('table')} target="_blank" rel="noopener noreferrer">Review infrastructure code with Infracodebase <ArrowUpRight size={15} /></a>
+          <a className="inline-flex items-center gap-1 text-sm font-medium underline decoration-border underline-offset-4 hover:decoration-current" href={infracodebaseUrl('table')} target="_blank" rel="noopener noreferrer">Start building with Infracodebase <ArrowUpRight size={15} /></a>
         </div>
       </>}
       <section aria-label="Service directory" onClickCapture={event => {
@@ -77,7 +78,7 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
           if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) rememberPosition(link.pathname);
         }
       }}>
-        <div className="flex flex-wrap items-center gap-2 border-y py-3">
+        <div className="flex flex-wrap items-center gap-2 py-1">
           <label className="flex h-11 w-full items-center gap-2 rounded-lg border bg-muted px-3 sm:w-auto sm:min-w-[220px] sm:flex-1">
             <Search size={17} aria-hidden="true" />
             <span className="sr-only">Search Azure resources</span>
@@ -123,5 +124,6 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
         </div>}
       </section>
     </main>
+    </>
   );
 }

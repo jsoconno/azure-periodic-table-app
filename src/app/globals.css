@@ -83,9 +83,10 @@ a.service-tile:hover, a.service-tile:focus-visible { @apply border-foreground sh
 .service-list { @apply divide-y rounded-xl border px-3; }
 .service-row { @apply flex min-h-14 items-center gap-3 rounded-sm px-1 py-2 hover:bg-muted; }
 .service-page dt { @apply mb-1 text-xs text-muted-foreground; }
-.service-sections { @apply flex w-full flex-wrap justify-start gap-1 border-b bg-background p-0 pb-2; }
-.service-sections > button { @apply min-h-11 px-2 sm:px-4; }
-.service-sections > button[data-state=active] { @apply bg-primary text-primary-foreground; }
+.service-page section[id] { @apply scroll-mt-20; }
+.service-page section > h2 { @apply mb-4 text-2xl font-semibold tracking-tight; }
+.service-page section h3 { @apply text-lg font-medium; }
+.service-page dd { @apply text-sm; }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
