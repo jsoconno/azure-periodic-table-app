@@ -1,10 +1,9 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { useId, useRef, useState } from 'react';
+import { MessageCircle, X } from 'lucide-react';
 import { ChatBox, useServiceChat } from './chatbox';
 import { Button } from './ui/button';
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from './ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 
 type ServiceChoice = { id: string; name: string };
@@ -14,22 +13,26 @@ export default function ServiceAssistant({ service, choices }: { service?: Servi
   const [selection, setSelection] = useState('');
   const chat = useServiceChat(service?.id ?? selection);
   const opener = useRef<HTMLButtonElement | null>(null);
-  return <Dialog modal={false}>
-    <DialogTrigger asChild>
-      <Button className="chat-launcher fixed bottom-4 right-4 z-40 h-11 gap-2 rounded-lg shadow-lg sm:bottom-6 sm:right-6" onClick={event => { opener.current = event.currentTarget; }}>
-        <MessageCircle size={17} />Ask AI
-      </Button>
-    </DialogTrigger>
-    <DialogContent aria-describedby={undefined} placement="corner" className="chat-dock" onInteractOutside={event => event.preventDefault()} onEscapeKeyDown={event => {
-      if (pickerOpen) {
-        event.preventDefault();
-        setPickerOpen(false);
-      }
-    }} onCloseAutoFocus={event => {
-      event.preventDefault();
-      opener.current?.focus({ preventScroll: true });
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  function closePanel() {
+    setOpen(false);
+    setPickerOpen(false);
+    opener.current?.focus({ preventScroll: true });
+  }
+  return <>
+    <Button ref={opener} type="button" aria-expanded={open} aria-controls={open ? panelId : undefined}
+      className="chat-launcher fixed bottom-4 right-4 z-40 h-11 gap-2 rounded-lg shadow-lg sm:bottom-6 sm:right-6"
+      onClick={() => setOpen(previous => !previous)}>
+      <MessageCircle size={17} />Ask AI
+    </Button>
+    {open && <aside id={panelId} aria-label="Service assistant" className="chat-dock" onKeyDown={event => {
+      if (event.key === 'Escape' && !pickerOpen && !event.defaultPrevented) closePanel();
     }}>
-      <div className="shrink-0 border-b px-4 py-4"><DialogTitle>Service assistant</DialogTitle></div>
+      <div className="flex shrink-0 items-center justify-between border-b px-4 py-2">
+        <h2 className="font-semibold">Service assistant</h2>
+        <Button type="button" variant="ghost" size="icon" aria-label="Close assistant" onClick={closePanel}><X size={16} /></Button>
+      </div>
       <div className="flex min-h-0 flex-1 flex-col gap-2 p-4">
         {service ? <p className="text-sm font-medium capitalize">{service.name}</p> : <div className="text-sm">
           <label htmlFor="assistant-service">Azure service</label>
@@ -42,6 +45,6 @@ export default function ServiceAssistant({ service, choices }: { service?: Servi
         </div>}
         {(service || selection) && <ChatBox chat={chat} />}
       </div>
-    </DialogContent>
-  </Dialog>;
+    </aside>}
+  </>;
 }

@@ -13,7 +13,7 @@ const socialLinks = [
 export default function Header() {
   const { resolvedTheme, setTheme } = useTheme();
   return (
-    <header className="sticky top-0 z-30 w-full border-b bg-background/95 backdrop-blur">
+    <header className="sticky top-0 z-30 w-full border-b bg-background">
       <nav aria-label="Site navigation" className="mx-auto flex min-h-14 max-w-[1680px] items-center justify-between gap-1 px-2 sm:px-8 lg:px-12">
         <a href={infracodebaseUrl('table')} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 font-semibold">
           <Image src="/infracodebase-light.svg" alt="" width={28} height={28} className="dark:hidden" />
