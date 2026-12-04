@@ -80,8 +80,8 @@
 a.service-tile:hover, a.service-tile:focus-visible { @apply border-foreground shadow-sm; }
 .tile-name { @apply text-[11px] leading-[1.14] capitalize; overflow-wrap: anywhere; }
 .tile-muted { opacity: .24; }
-.service-list { @apply divide-y rounded-xl border px-3; }
-.service-row { @apply flex min-h-14 items-center gap-3 rounded-sm px-1 py-2 hover:bg-muted; }
+.service-list { @apply divide-y overflow-hidden rounded-xl border; }
+.service-row { @apply flex min-h-14 items-center gap-3 px-4 py-2 hover:bg-muted focus-visible:bg-muted focus-visible:-outline-offset-2; }
 .service-page dt { @apply mb-1 text-xs text-muted-foreground; }
 .service-page section[id] { @apply scroll-mt-20; }
 .service-page section > h2 { @apply mb-4 text-2xl font-semibold tracking-tight; }
