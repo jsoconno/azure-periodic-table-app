@@ -26,20 +26,21 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<Categories | ''>('');
   const [preferredView, setPreferredView] = useState<'Table' | 'List' | null>(null);
+  const beforeFiltering = useRef({ left: 0, top: 0 });
   const search = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const pathname = usePathname();
-  const returnPoint = useRef<{ href?: string; y: number; x: number } | null>(null);
+  const returnPoint = useRef<{ href?: string; y: number; x: number; tableY: number } | null>(null);
   const gridViewport = () => document.querySelector<HTMLElement>('[aria-label="Periodic table of Azure services"]');
   function rememberPosition(href?: string) {
-    returnPoint.current = { href, y: window.scrollY, x: gridViewport()?.scrollLeft ?? 0 };
+    returnPoint.current = { href, y: window.scrollY, x: gridViewport()?.scrollLeft ?? 0, tableY: gridViewport()?.scrollTop ?? 0 };
   }
   useEffect(() => {
     const point = returnPoint.current;
     if (pathname !== '/' || !point) return;
     const target = point.href ? document.querySelector<HTMLElement>(`a[href="${CSS.escape(point.href)}"]`) : search.current;
     const viewport = gridViewport();
-    if (viewport) viewport.scrollLeft = point.x;
+    viewport?.scrollTo(point.x, point.tableY);
     window.scrollTo(0, point.y);
     target?.focus({ preventScroll: true });
     returnPoint.current = null;
@@ -65,10 +66,12 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
     <main className="mx-auto max-w-[1680px] px-4 pb-10 sm:px-8 lg:px-12">
       {!isFullScreen && <>
         <div className="flex flex-wrap items-end justify-between gap-4 py-6 sm:py-9">
-          <div className="flex items-center gap-4">
-            <Icons.Azure className="h-10 w-10 shrink-0 sm:h-14 sm:w-14" />
+          <div className="grid grid-cols-[auto_minmax(0,1fr)] items-stretch gap-3 sm:gap-4">
+            <span className="aspect-[128/119]">
+              <Icons.Azure aria-hidden="true" viewBox="0 4.46 128 119.1" className="block h-0 min-h-full w-auto max-w-none" />
+            </span>
             <div>
-              <h1 className="text-[clamp(1.7rem,4vw,3.55rem)] font-semibold leading-none tracking-[-0.055em]">Azure Periodic Table</h1>
+              <h1 className="text-[clamp(1.45rem,7vw,1.7rem)] font-semibold leading-none sm:text-[clamp(1.7rem,4vw,3.55rem)] tracking-[-0.055em]">Azure Periodic Table</h1>
               <p className="mt-0.5 text-sm text-muted-foreground">by Infracodebase</p>
             </div>
           </div>
@@ -82,7 +85,7 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
         }
       }}>
         <div className="flex flex-wrap items-center gap-2 pb-4 pt-1">
-          <div className="flex h-11 min-w-0 basis-[calc(100%-6.25rem)] items-center gap-2 rounded-lg border border-input bg-muted px-3 focus-within:ring-2 focus-within:ring-ring sm:basis-auto sm:min-w-[15rem] sm:max-w-md sm:flex-1">
+          <div className="flex h-11 min-w-0 basis-[calc(100%-6.25rem)] items-center gap-2 rounded-lg border border-input bg-muted px-3 focus-within:ring-2 focus-within:ring-ring sm:basis-auto sm:min-w-[15rem] sm:flex-1">
             <Search className="pointer-events-none shrink-0" size={17} aria-hidden="true" />
             <label htmlFor="service-search" className="sr-only">Search Azure resources</label>
             <Input id="service-search" ref={search} type="search" value={query} onChange={e => setQuery(e.target.value)} onKeyDown={e => {
@@ -95,7 +98,7 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
             <span role="status" aria-atomic="true" className="shrink-0 whitespace-nowrap text-xs tabular-nums text-muted-foreground">{matches.length} <span className="max-[374px]:sr-only">{matches.length === 1 ? 'service' : 'services'}</span></span>
             {filtered && <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0" aria-label="Clear filters" title="Clear filters" onClick={reset}><X size={14} /></Button>}
           </div>
-          <div className={view === 'Table' ? 'order-2 sm:order-none xl:hidden' : 'order-2 sm:order-none'}><CategorySelector value={category} onChange={setCategory} /></div>
+          <div className="order-2 sm:order-none"><CategorySelector value={category} onChange={setCategory} /></div>
           <div role="group" aria-label="Service view" className="order-2 ml-auto flex rounded-lg sm:order-none border bg-muted p-0.5">
             {(['Table', 'List'] as const).map(mode => {
               const Icon = mode === 'Table' ? Grid : List;
@@ -113,16 +116,7 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
             <code className="rounded-md bg-secondary px-2 py-1 text-xs">{item.slug}</code><ChevronRight size={15} aria-hidden="true" />
           </Link></li>)}
         </ul>}
-        {view === 'Table' && <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_10.5rem]">
-          <PeriodicTable matches={new Set(matches.map(item => item.id))} />
-          <fieldset className="hidden xl:block">
-            <legend className="mb-2 px-2 font-mono text-xs text-muted-foreground">Categories</legend>
-            {(['', ...Object.values(Categories)] as const).map(value => <Button variant="ghost" key={value} type="button" aria-pressed={category === value} onClick={() => setCategory(value === category ? '' : value)} className="category-option justify-start">
-              {value ? <CategoryDot category={value} /> : <Grid size={12}/>}
-              {value || 'All categories'}
-            </Button>)}
-          </fieldset>
-        </div>}
+        {view === 'Table' && <PeriodicTable category={category} onCategoryChange={setCategory} beforeFiltering={beforeFiltering} restoringPosition={Boolean(returnPoint.current)} matches={new Set(matches.map(item => item.id))} filterKey={filtered ? JSON.stringify([term, category]) : ''} />}
       </section>
     </main>
     <ServiceAssistant choices={services} />

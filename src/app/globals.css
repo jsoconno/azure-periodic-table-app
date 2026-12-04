@@ -72,8 +72,9 @@
 
 .view-button { @apply inline-flex h-10 items-center gap-2 rounded-md px-3 text-sm font-medium text-muted-foreground; }
 .view-button[aria-pressed=true] { @apply bg-primary text-primary-foreground; }
-.service-grid { display: grid; min-width: 1030px; gap: 4px; padding: 3px; }
-.service-tile { @apply relative flex min-h-[82px] min-w-0 flex-col gap-1 rounded-md border px-1.5 pb-1 pt-2;
+.table-viewport { max-height: clamp(20rem, 67dvh, 58rem); overflow: auto; }
+.service-grid { --tile-size: clamp(104px, calc((100vw - 160px) / 12), 126px); display: grid; width: max-content; grid-auto-rows: var(--tile-size); gap: 5px; padding: 3px; }
+.service-tile { @apply relative flex min-w-0 flex-col justify-between gap-1 rounded-md border p-2;
   background: color-mix(in srgb, var(--category) 8%, hsl(var(--background)));
   border-top: 6px solid var(--category);
 }
