@@ -1,57 +1,30 @@
 import { useEffect, useRef, type CSSProperties, type MutableRefObject } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { columns, type Item } from '@/app/data/azure';
+import { columns } from '@/app/data/azure';
 import { Categories } from '@/app/constants';
-import { Button } from './ui/button';
 import { CategoryDot, categoryColors } from './category-selector';
 
-const columnCount = 12;
 const services = columns.flatMap(column => column.items);
-const lowerBands = [Categories.AIANDML, Categories.ANALYTICSANDIOT];
-const mainServices = services.filter(service => !lowerBands.includes(service.category));
-type Cell = { item: Item; column: number; row: number };
-
-function arrangeTable() {
-  const available: { column: number; row: number }[] = [];
-  let row = 1;
-  while (available.length < mainServices.length) {
-    for (let column = 1; column <= columnCount; column++) {
-      if (row === 1 && column !== 1 && column !== columnCount) continue;
-      if ((row === 2 || row === 3) && column > 2 && column < columnCount - 4) continue;
-      available.push({ column, row });
-    }
-    row++;
-  }
-  available.length = mainServices.length;
-  available.sort((a, b) => a.column - b.column || a.row - b.row);
-  const cells: Cell[] = mainServices.map((item, index) => ({ item, ...available[index] }));
-
-  // Leave one empty track before the two indented service families.
-  const spacer = row++;
-  for (const category of lowerBands) {
-    const family = services.filter(item => item.category === category);
-    const width = columnCount - 2;
-    family.forEach((item, index) => cells.push({
-      item, column: 3 + index % width, row: row + Math.floor(index / width),
-    }));
-    row += Math.ceil(family.length / width);
-  }
-  return { cells, spacer };
-}
-
-const { cells, spacer } = arrangeTable();
+const bands = [
+  [[Categories.GENERAL, 1], [Categories.NETWORKING, 5], [Categories.COMPUTEANDWEB, 3],
+    [Categories.CONTAINERS, 1], [Categories.DATABASES, 2], [Categories.STORAGE, 1]],
+  [[Categories.AIANDML, 2], [Categories.ANALYTICSANDIOT, 4], [Categories.VIRTUALDESKTOP, 1],
+    [Categories.DEVTOOLS, 1], [Categories.INTEGRATION, 1], [Categories.MIGRATION, 1],
+    [Categories.SECURITY, 1], [Categories.MANAGEMENT, 2]],
+] as const;
+const families = bands.map(band => band.map(([category, width]) => ({
+  category, width, items: services.filter(item => item.category === category),
+})));
 
 type TableProps = {
   matches: Set<string>;
-  category: Categories | '';
-  onCategoryChange: (value: Categories | '') => void;
   filterKey: string;
   restoringPosition: boolean;
   beforeFiltering: MutableRefObject<{ left: number; top: number }>;
 };
 
-export default function PeriodicTable({ matches, filterKey, restoringPosition, beforeFiltering, category, onCategoryChange }: TableProps) {
+export default function PeriodicTable({ matches, filterKey, restoringPosition, beforeFiltering }: TableProps) {
   const viewport = useRef<HTMLDivElement>(null);
   const previousFilter = useRef(restoringPosition ? filterKey : '');
 
@@ -70,8 +43,10 @@ export default function PeriodicTable({ matches, filterKey, restoringPosition, b
       const targets = Array.from(el.querySelectorAll<HTMLElement>('a.service-tile'));
       if (!targets.length) return;
       const frame = el.getBoundingClientRect();
-      const points = targets.map(tile => {
-        const rect = tile.getBoundingClientRect();
+      const bounds = targets.map(tile => tile.getBoundingClientRect());
+      if (bounds.some(rect => rect.left >= frame.left && rect.right <= frame.left + el.clientWidth &&
+        rect.top >= frame.top && rect.bottom <= frame.top + el.clientHeight)) return;
+      const points = bounds.map(rect => {
         return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
       });
       const center = points.reduce((sum, p) => ({ x: sum.x + p.x / points.length, y: sum.y + p.y / points.length }), { x: 0, y: 0 });
@@ -87,30 +62,27 @@ export default function PeriodicTable({ matches, filterKey, restoringPosition, b
 
   return (
     <div ref={viewport} tabIndex={0} role="region" className="table-viewport rounded-lg focus-visible:outline-ring" aria-label="Periodic table of Azure services">
-      <div className="service-grid" style={{ gridTemplateColumns: `repeat(${columnCount}, var(--tile-size))`, gridTemplateRows: `repeat(${spacer - 1}, var(--tile-size)) 1rem` }}>
-        <fieldset className="col-start-3 col-end-8 row-start-1 row-end-4 mx-3 self-center">
-          <legend className="mb-1 px-2 text-xs text-muted-foreground">Filter by category</legend>
-          <div className="grid grid-cols-3">
-            {Object.values(Categories).map(value => <Button key={value} type="button" variant="ghost"
-              aria-pressed={category === value} onClick={() => onCategoryChange(category === value ? '' : value)}
-              className="h-8 justify-start gap-2 px-2 text-xs aria-pressed:bg-secondary">
-              <CategoryDot category={value} />{value}
-            </Button>)}
-          </div>
-        </fieldset>
-        {cells.map(({ item, column, row }) => {
-          const content = <>
-            <span className="flex items-start justify-between gap-1">
-              <span className="min-w-0 font-mono text-sm font-semibold tracking-tight [overflow-wrap:anywhere]">{item.slug}</span>
-              <Image alt="" src={item.icon} width={16} height={16} className="shrink-0 object-contain" />
-            </span>
-            <span className="tile-name">{item.name}</span>
-          </>;
-          const style = { gridColumn: column, gridRow: row, '--category': categoryColors[item.category] } as CSSProperties;
-          return matches.has(item.id)
-            ? <Link key={item.id} prefetch={false} href={`/resource/${item.id}`} aria-label={`${item.name}, ${item.slug}, ${item.category}`} title={`${item.name} · ${item.slug} · ${item.category}`} style={style} className="service-tile">{content}</Link>
-            : <div key={item.id} aria-hidden="true" className="service-tile tile-muted" style={style}>{content}</div>;
-        })}
+      <div className="service-grid">
+        {families.map(band => <div key={band[0].category} className="flex items-start gap-3">
+          {band.map(({ category, width, items }) => <section key={category} aria-label={category}>
+            <h2 className="mb-2 flex items-center gap-1.5 whitespace-nowrap text-xs font-medium"><CategoryDot category={category} />{category}</h2>
+            <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${width}, var(--tile-size))` }}>
+              {items.map(item => {
+                const content = <>
+                  <span className="flex items-start justify-between gap-1">
+                    <span className="min-w-0 font-mono text-[15px] leading-4 font-semibold tracking-tight [overflow-wrap:anywhere]">{item.slug}</span>
+                    <Image alt="" src={item.icon} width={16} height={16} className="shrink-0 object-contain" />
+                  </span>
+                  <span className="tile-name">{item.name}</span>
+                </>;
+                const style = { '--category': categoryColors[item.category] } as CSSProperties;
+                return matches.has(item.id)
+                  ? <Link key={item.id} prefetch={false} href={`/resource/${item.id}`} aria-label={`${item.name}, ${item.slug}, ${item.category}`} title={`${item.name} · ${item.slug} · ${item.category}`} style={style} className="service-tile">{content}</Link>
+                  : <div key={item.id} aria-hidden="true" className="service-tile tile-muted" style={style}>{content}</div>;
+              })}
+            </div>
+          </section>)}
+        </div>)}
       </div>
     </div>
   );

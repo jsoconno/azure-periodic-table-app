@@ -116,7 +116,7 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
             <code className="rounded-md bg-secondary px-2 py-1 text-xs">{item.slug}</code><ChevronRight size={15} aria-hidden="true" />
           </Link></li>)}
         </ul>}
-        {view === 'Table' && <PeriodicTable category={category} onCategoryChange={setCategory} beforeFiltering={beforeFiltering} restoringPosition={Boolean(returnPoint.current)} matches={new Set(matches.map(item => item.id))} filterKey={filtered ? JSON.stringify([term, category]) : ''} />}
+        {view === 'Table' && <PeriodicTable beforeFiltering={beforeFiltering} restoringPosition={Boolean(returnPoint.current)} matches={new Set(matches.map(item => item.id))} filterKey={filtered ? JSON.stringify([term, category]) : ''} />}
       </section>
     </main>
     <ServiceAssistant choices={services} />
