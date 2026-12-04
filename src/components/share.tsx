@@ -48,7 +48,7 @@ export function Share() {
               className="h-9"
             />
           </div>
-          <Button
+          <Button aria-label="Copy share link"
             onClick={() => {
               navigator.clipboard.writeText(siteConfig.url);
               setCopied(true);
@@ -62,33 +62,16 @@ export function Share() {
         </div>
         <div className="flex flex-col justify-center items-start">
           <div className="flex justify-center items-center my-4">
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href={socialConfig.twitter + socialConfig.tweet}
-            >
-              <Button
-                variant={'outline'}
-                className="mx-2 flex justify-center items-center"
-              >
-                <Icons.Twitter className="h-4 w-4 fill-current mx-2" />
-                <span>Twitter</span>
-              </Button>
-            </a>
-
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href={socialConfig.linkedin}
-            >
-              <Button
-                className="mx-2 flex justify-center items-center"
-                variant={'outline'}
-              >
-                <Icons.Linkedin className="h-4 w-4 fill-current mx-2" />
-                <span>LinkedIn</span>
-              </Button>
-            </a>
+            <Button asChild variant="outline" className="mx-2">
+              <a target="_blank" rel="noopener noreferrer" href={socialConfig.twitter + socialConfig.tweet}>
+                <Icons.Twitter className="mr-2 h-4 w-4 fill-current" />Twitter
+              </a>
+            </Button>
+            <Button asChild variant="outline" className="mx-2">
+              <a target="_blank" rel="noopener noreferrer" href={socialConfig.linkedin}>
+                <Icons.Linkedin className="mr-2 h-4 w-4 fill-current" />LinkedIn
+              </a>
+            </Button>
           </div>
         </div>
       </PopoverContent>

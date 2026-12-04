@@ -1,5 +1,6 @@
 'use client';
 
+import { Button } from '@/components/ui/button';
 import * as React from 'react';
 import { cn } from '@/lib/utils';
 import { CheckIcon, CopyIcon } from 'lucide-react';
@@ -30,7 +31,7 @@ export function CopyButton({
   }, [hasCopied]);
 
   return (
-    <button
+    <Button variant="ghost"
       className={cn(
         'inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 z-10 h-8 w-8 text-zinc-50 hover:bg-hover  absolute right-2.5 top-1/2 transform -translate-y-1/2 ',
         className
@@ -48,6 +49,6 @@ export function CopyButton({
       ) : (
         <CopyIcon className={`h-${iconSize} w-${iconSize}"`} />
       )}
-    </button>
+    </Button>
   );
 }

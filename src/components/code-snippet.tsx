@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import { useEffect, useRef, useState } from 'react';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
@@ -27,14 +28,14 @@ export const CodeSnippet = ({
     <div className="overflow-hidden rounded-lg bg-[#282c34]">
       <div className="flex justify-end px-3 pt-2 text-xs text-zinc-300">
         <CopyToClipboard text={codeString} options={{ format: "text/plain" }} onCopy={handleCopy}>
-          <button
+          <Button variant="ghost"
             type="button"
             aria-label="Copy code"
-            className="inline-flex items-center gap-2 rounded px-2 py-1 hover:text-white"
+            className="h-8 gap-2 px-2 text-xs hover:bg-white/10 hover:text-white"
           >
             {isCopied ? <Check size={14} /> : <CopyIcon size={14} />}
             <span aria-live="polite">{isCopied ? 'Copied' : 'Copy code'}</span>
-          </button>
+          </Button>
         </CopyToClipboard>
       </div>
       <SyntaxHighlighter language={language} style={oneDark} customStyle={{ fontSize: 13, lineHeight: 1.65, margin: 0, padding: "0.5rem 1rem 1rem", maxHeight: "24rem", background: "transparent" }}>

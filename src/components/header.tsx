@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { useTheme } from 'next-themes';
 import { infracodebaseUrl, siteConfig } from '@/config';
@@ -20,10 +21,10 @@ export default function Header() {
           {siteConfig.title}
         </a>
         <div className="flex items-center">
-          {socialLinks.map(({ href, name, Icon }) => <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name} title={name} className="nav-icon"><Icon className="h-4 w-4 fill-current" /></a>)}
-          <button type="button" aria-label="Toggle color theme" title="Toggle color theme" className="nav-icon" onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}>
+          {socialLinks.map(({ href, name, Icon }) => <Button key={name} asChild variant="ghost" size="icon" className="h-11 w-11"><a href={href} target="_blank" rel="noopener noreferrer" aria-label={name} title={name} className="nav-icon"><Icon className="h-4 w-4 fill-current" /></a></Button>)}
+          <Button variant="ghost" size="icon" type="button" aria-label="Toggle color theme" title="Toggle color theme" className="nav-icon" onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}>
             <Icons.Moon className="h-4 w-4 dark:hidden" /><Icons.Sun className="hidden h-4 w-4 dark:block" />
-          </button>
+          </Button>
         </div>
       </nav>
     </header>

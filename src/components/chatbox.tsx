@@ -10,11 +10,7 @@ import { CodeComponent, LiProps } from 'react-markdown/lib/ast-to-react';
 import { AnchorHTMLAttributes } from 'react';
 import { URLBox } from './ui/url-box';
 
-type ChatBoxProps = {
-  serviceId: string;
-};
-
-export const ChatBox: React.FC<ChatBoxProps> = ({ serviceId }) => {
+export function useServiceChat(serviceId: string) {
   const [userInput, setUserInput] = useState<string>('');
   const [botResponse, setBotResponse] = useState<string>('');
   const [errorMessage, setErrorMessage] = useState('');
@@ -24,15 +20,6 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ serviceId }) => {
   const [isStreaming, setIsStreaming] = useState(false);
   const [suggestionsVisible, setSuggestionsVisible] = useState(true);
 
-
-
-  const questionSuggestions = [
-    'What are the key features of this service?',
-    'What are some common CLI commands to work with this service?',
-    'Can you show me how to deploy this with Terraform?',
-    'What is the pricing model of this service?',
-  ];
-
   const handleKeyPress = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter') {
       handleChatSubmit();
@@ -40,7 +27,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ serviceId }) => {
   };
 
   const handleChatSubmit = async () => {
-    if (!userInput.trim() || pending.current) return;
+    if (!serviceId || !userInput.trim() || pending.current) return;
     const controller = new AbortController();
     pending.current = controller;
     setErrorMessage('');
@@ -86,15 +73,40 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ serviceId }) => {
           }
         }
       }
-      setUserInput('');
+      if (!controller.signal.aborted) setUserInput('');
     } catch (error) {
       if (!controller.signal.aborted) setErrorMessage(error instanceof Error ? error.message : 'Chat failed.');
     } finally {
-      pending.current = null;
-      setIsLoading(false);
-      setIsStreaming(false);
+      if (pending.current === controller) {
+        pending.current = null;
+        setIsLoading(false);
+        setIsStreaming(false);
+      }
     }
   };
+
+  function reset() {
+    pending.current?.abort();
+    pending.current = null;
+    setUserInput('');
+    setBotResponse('');
+    setErrorMessage('');
+    setSuggestionsVisible(true);
+    setIsLoading(false);
+    setIsStreaming(false);
+  }
+
+  return { userInput, setUserInput, botResponse, errorMessage, isLoading, isStreaming, suggestionsVisible, setSuggestionsVisible, handleKeyPress, handleChatSubmit, reset };
+}
+
+export function ChatBox({ chat }: { chat: ReturnType<typeof useServiceChat> }) {
+  const { userInput, setUserInput, botResponse, errorMessage, isLoading, isStreaming, suggestionsVisible, setSuggestionsVisible, handleKeyPress, handleChatSubmit } = chat;
+  const questionSuggestions = [
+    'What are the key features of this service?',
+    'What are some common CLI commands to work with this service?',
+    'Can you show me how to deploy this with Terraform?',
+    'What is the pricing model of this service?',
+  ];
 
   // Custom Code Block Component
   const CodeBlock: CodeComponent = ({
@@ -131,8 +143,8 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ serviceId }) => {
             {children}
           </code>
         </pre>
-        <button
-          onClick={handleCopy}
+        <Button variant="ghost"
+          size="icon" aria-label="Copy code" onClick={handleCopy}
           className="absolute top-2 right-2 p-2 rounded bg-white dark:bg-black hover:bg-neutral-200 dark:hover:bg-neutral-700"
         >
           {isCopied ? (
@@ -140,7 +152,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ serviceId }) => {
           ) : (
             <Icons.Copy className="w-4 h-4" />
           )}
-        </button>
+        </Button>
       </div>
     );
   };
@@ -207,16 +219,16 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ serviceId }) => {
           </p>
           <div className="flex flex-col gap-2">
             {questionSuggestions.map((question, index) => (
-              <button
+              <Button variant="ghost"
                 key={index}
-                className="w-fit text-left py-1 text-sm underline decoration-border underline-offset-4 hover:decoration-current"
+                className="h-auto w-fit whitespace-normal px-1 text-left py-1 text-sm underline decoration-border underline-offset-4 hover:decoration-current"
                 onClick={() => {
                   setUserInput(question);
                   setSuggestionsVisible(false); // Hide suggestions after selection
                 }}
               >
                 {question}
-              </button>
+              </Button>
             ))}
           </div>
         </div>

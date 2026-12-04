@@ -1,5 +1,6 @@
 'use client';
 
+import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight, Calculator, CircleDollarSign, Terminal } from 'lucide-react';
@@ -43,7 +44,7 @@ export default function ServicePage({ activeElement: service }: { activeElement:
   return <>
     <Header />
     <main className="service-page mx-auto max-w-[1160px] px-4 pb-24 sm:px-8 lg:px-12">
-      <Link href="/" className="my-4 inline-flex min-h-11 items-center gap-2 rounded-lg border px-3 text-sm font-medium hover:bg-muted"><ArrowLeft size={16} />Back to periodic table</Link>
+      <Button asChild variant="outline" className="my-4 h-11 gap-2"><Link href="/"><ArrowLeft size={16} />Back to periodic table</Link></Button>
       <div className="grid items-start gap-x-8 md:grid-cols-[minmax(0,1fr)_9rem] lg:gap-x-16 lg:grid-cols-[minmax(0,1fr)_12rem]">
         <ServiceOutline sections={sections} />
         <article className="min-w-0 space-y-10 md:col-start-1 md:row-start-1">
@@ -54,7 +55,10 @@ export default function ServicePage({ activeElement: service }: { activeElement:
               <h1 className="text-4xl font-semibold capitalize tracking-tight sm:text-5xl">{service.name}</h1>
             </div>
             <p className="max-w-[70ch] text-base leading-7 text-muted-foreground">{service.description}</p>
-            {resource && <CopyBox text={resource} />}
+            <div className="flex flex-wrap items-center gap-3">
+              <ServiceAssistant key={service.id} service={service} />
+              {resource && <CopyBox text={resource} />}
+            </div>
           </header>
           <section id="naming">
             <h2>Naming rules</h2>
@@ -96,6 +100,5 @@ export default function ServicePage({ activeElement: service }: { activeElement:
         </article>
       </div>
     </main>
-    <ServiceAssistant key={service.id} service={service} />
   </>;
 }

@@ -99,7 +99,6 @@ a.service-tile:hover, a.service-tile:focus-visible { @apply border-foreground sh
 .outline-link { @apply -ml-px block border-l border-transparent py-1.5 text-muted-foreground hover:text-foreground; }
 .outline-link[aria-current] { @apply border-foreground font-medium text-foreground; }
 .service-page article [id], .service-page article > [id] { scroll-margin-top: 8rem; }
-.service-assistant { inset: auto 1rem 1rem auto; margin: 0; width: min(26rem, calc(100% - 2rem)); max-height: min(38rem, 80dvh); }
 @media (min-width: 768px) {
   .service-outline { top: 6rem; }
   .service-page article [id], .service-page article > [id] { scroll-margin-top: 5rem; }

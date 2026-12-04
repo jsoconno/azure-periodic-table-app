@@ -1,5 +1,6 @@
 'use client';
 
+import { Button } from '@/components/ui/button';
 import { ArrowUpRight, ChevronRight, Expand, Grid, List, Search, Shrink, X } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -10,6 +11,7 @@ import { Categories } from '@/app/constants';
 import { infracodebaseUrl } from '@/config';
 import useFullScreen from '@/custom-hooks/use-full-screen';
 import useMobile from '@/custom-hooks/use-mobile';
+import { Input } from './ui/input';
 import Header from './header';
 import ServiceAssistant from './service-assistant';
 import { CategoryDot, CategorySelector } from './category-selector';
@@ -80,29 +82,29 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
         }
       }}>
         <div className="flex flex-wrap items-center gap-2 py-1">
-          <label className="flex h-11 w-full items-center gap-2 rounded-lg border bg-muted px-3 sm:w-auto sm:min-w-[220px] sm:flex-1">
-            <Search size={17} aria-hidden="true" />
+          <label className="relative flex h-11 w-full items-center sm:w-auto sm:min-w-[220px] sm:flex-1">
+            <Search className="pointer-events-none absolute left-3" size={17} aria-hidden="true" />
             <span className="sr-only">Search Azure resources</span>
-            <input ref={search} type="search" value={query} onChange={e => setQuery(e.target.value)} onKeyDown={e => {
+            <Input ref={search} type="search" value={query} onChange={e => setQuery(e.target.value)} onKeyDown={e => {
               if (e.key === 'Enter' && matches.length === 1) {
                 rememberPosition();
                 router.push(`/resource/${matches[0].id}`);
               }
               if (e.key === 'Escape') setQuery('');
-            }} className="h-full min-w-0 flex-1 bg-transparent text-base" placeholder="Search Azure resources..." />
+            }} className="h-11 min-w-0 rounded-lg bg-muted pl-10 text-base" placeholder="Search Azure resources..." />
           </label>
           <div className={view === 'Table' ? 'xl:hidden' : ''}><CategorySelector value={category} onChange={setCategory} /></div>
           <div role="group" aria-label="Service view" className="ml-auto flex rounded-lg border bg-muted p-0.5">
             {(['Table', 'List'] as const).map(mode => {
               const Icon = mode === 'Table' ? Grid : List;
-              return <button key={mode} type="button" aria-pressed={mode === view} onClick={() => setPreferredView(mode)} className="view-button"><Icon size={15} />{mode}</button>;
+              return <Button variant="ghost" key={mode} type="button" aria-pressed={mode === view} onClick={() => setPreferredView(mode)} className="view-button"><Icon size={15} />{mode}</Button>;
             })}
           </div>
-          <button type="button" onClick={toggleFullScreen} aria-label={isFullScreen ? 'Exit fullscreen' : 'Enter fullscreen'} className="hidden h-11 w-11 items-center justify-center rounded-lg border md:flex">{isFullScreen ? <Shrink size={16}/> : <Expand size={16}/>}</button>
+          <Button variant="outline" size="icon" type="button" onClick={toggleFullScreen} aria-label={isFullScreen ? 'Exit fullscreen' : 'Enter fullscreen'} className="hidden h-11 w-11 items-center justify-center rounded-lg border md:flex">{isFullScreen ? <Shrink size={16}/> : <Expand size={16}/>}</Button>
         </div>
         <div className="flex min-h-[68px] flex-wrap items-center gap-x-3 py-2">
           <p role="status" className="font-mono text-xs text-muted-foreground">{matches.length ? `${matches.length} ${matches.length === 1 ? 'service' : 'services'}` : 'No matching services'}{category && ` · ${category}`}</p>
-          {filtered && <button className="inline-flex min-h-11 items-center gap-1 text-sm underline" onClick={reset}><X size={14} />Clear filters</button>}
+          {filtered && <Button variant="link" className="inline-flex min-h-11 items-center gap-1 text-sm underline" onClick={reset}><X size={14} />Clear filters</Button>}
           <div className="ml-auto hidden items-center gap-1 sm:flex"><Share /><Download /></div>
         </div>
         {!matches.length && view === 'List' && <div className="rounded-xl border bg-muted px-5 py-10 text-center"><h2 className="font-semibold">No matching services</h2><p className="mt-1 text-sm text-muted-foreground">Try another name, abbreviation, or category.</p></div>}
@@ -117,10 +119,10 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
           <PeriodicTable matches={new Set(matches.map(item => item.id))} />
           <fieldset className="hidden xl:block">
             <legend className="mb-2 px-2 font-mono text-xs text-muted-foreground">Categories</legend>
-            {(['', ...Object.values(Categories)] as const).map(value => <button key={value} type="button" aria-pressed={category === value} onClick={() => setCategory(value === category ? '' : value)} className="category-option">
+            {(['', ...Object.values(Categories)] as const).map(value => <Button variant="ghost" key={value} type="button" aria-pressed={category === value} onClick={() => setCategory(value === category ? '' : value)} className="category-option justify-start">
               {value ? <CategoryDot category={value} /> : <Grid size={12}/>}
               {value || 'All categories'}
-            </button>)}
+            </Button>)}
           </fieldset>
         </div>}
       </section>
