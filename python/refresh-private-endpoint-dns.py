@@ -50,4 +50,11 @@ if __name__ == "__main__":
     response = requests.get(SOURCE, timeout=30)
     response.raise_for_status()
     mappings = extract(response.content)
+    previous = json.loads(DESTINATION.read_text())
+    for resource, clouds in previous.items():
+        for cloud, old_rows in clouds.items():
+            new_rows = mappings.get(resource, {}).get(cloud, [])
+            groups = {group for row in new_rows for group in row["groups"]}
+            if not all(set(row["groups"]) <= groups for row in old_rows):
+                raise ValueError(f"Review removed private endpoint groups for {resource} in {cloud}")
     DESTINATION.write_text(json.dumps(mappings, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

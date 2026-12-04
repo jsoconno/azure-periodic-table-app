@@ -2,64 +2,108 @@ name: Update Code Snippets
 
 on:
   schedule:
-    - cron: '0 0 * * 0'  # Runs every Sunday at midnight
+    - cron: '17 6 * * 0'
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/run-code-collector.yml'
+      - 'python/**'
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+
+concurrency:
+  group: weekly-azure-catalog-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  update-snippets:
+  refresh:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: python
+    timeout-minutes: 30
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+      - name: Install dependencies
+        run: |
+          pip install -r python/requirements.txt
+          yarn install --frozen-lockfile
+      - name: Check curated Terraform examples against current provider schemas
+        run: |
+          terraform -chdir=python/provider-schema init -backend=false -input=false
+          terraform -chdir=python/provider-schema providers schema -json > "$RUNNER_TEMP/providers.json"
+          python python/check-terraform-examples.py "$RUNNER_TEMP/providers.json"
+      - name: Refresh Microsoft Learn schema excerpts and private DNS data
+        run: |
+          python python/refresh-schema-excerpts.py
+          python python/refresh-private-endpoint-dns.py
+      - name: Test the updated catalog and MCP endpoint
+        run: |
+          yarn lint
+          yarn test
+          yarn build
+          yarn start -H 127.0.0.1 -p 4176 > "$RUNNER_TEMP/server.log" 2>&1 &
+          trap 'kill $! || true' EXIT
+          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4176/ -o /dev/null
+          node scripts/check-mcp.mjs http://127.0.0.1:4176/api/mcp
+      - name: Save the tested reference changes
+        run: git diff --binary HEAD -- public/azure/code/arm public/azure/code/bicep src/app/data/private-endpoint-dns.json > "$RUNNER_TEMP/catalog.patch"
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: catalog-patch
+          path: ${{ runner.temp }}/catalog.patch
+          retention-days: 7
 
-    - name: Set up Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: 3.x
-
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-
-    - uses: hashicorp/setup-terraform@v3
-
-    - name: Execute terraform-collector.py
-      run: python3 terraform-collector.py
-
-    - name: Check for changes
-      id: git-diff
-      run: |
-        git diff --exit-code || echo "public/code has changed"
-        if git diff-index --quiet HEAD --; then 
-          echo "changed=false" >> $GITHUB_OUTPUT
-        else 
-          echo "changed=true" >> $GITHUB_OUTPUT
-        fi
-
-    - name: Commit and push
-      if: steps.git-diff.outputs.changed == 'true'
-      run: |
-        git config user.name "GitHub Action Bot"
-        git config user.email "github.bot@onwardplatforms.com"
-        git checkout -b automated-code-snippet-update
-        git add -A
-        git commit -m "Automated update of code snippets"
-        git push --force --set-upstream origin automated-code-snippet-update
-
-    - name: Create pull request
-      if: steps.git-diff.outputs.changed == 'true'
-      run: |
-        existing=$(gh pr list --base main --head automated-code-snippet-update --json number --jq 'length')
-        if [ "$existing" = 0 ]; then
-          gh pr create --base main --head automated-code-snippet-update --title "Update code snippets" --body "Refresh infrastructure examples from provider documentation."
-        fi
-      env:
-        GH_TOKEN: ${{ github.token }}
+  publish:
+    needs: refresh
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalog-patch
+          path: ${{ runner.temp }}/catalog
+      - name: Open a PR for the tested snapshot
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch=automated-code-snippet-update
+          patch="$RUNNER_TEMP/catalog/catalog.patch"
+          if [ -s "$patch" ]; then git apply --index "$patch"; fi
+          if git diff --cached --quiet; then
+            echo "References are current" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh Azure catalog reference data'
+          old=$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)
+          git push --force-with-lease="refs/heads/$branch:$old" origin "HEAD:refs/heads/$branch"
+          pr=$(gh pr list --state open --base main --head "$branch" --json number --jq '.[0].number // empty')
+          if [ -z "$pr" ]; then
+            gh pr create --base main --head "$branch" --title 'Refresh Azure catalog reference data' --body 'Generated from Microsoft Learn. The weekly workflow checked provider schemas, rebuilt the application and exercised the MCP server.'
+          fi
+          sha=$(git rev-parse HEAD)
+          echo "$sha" > "$RUNNER_TEMP/reviewed-head"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.publish.outputs.sha != ''
+        with:
+          name: catalog-head-${{ steps.publish.outputs.sha }}
+          path: ${{ runner.temp }}/reviewed-head
+          retention-days: 30
