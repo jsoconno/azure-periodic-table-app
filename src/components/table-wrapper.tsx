@@ -81,31 +81,29 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
           if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) rememberPosition(link.pathname);
         }
       }}>
-        <div className="flex flex-wrap items-center gap-2 py-1">
-          <label className="relative flex h-11 w-full items-center sm:w-auto sm:min-w-[220px] sm:flex-1">
-            <Search className="pointer-events-none absolute left-3" size={17} aria-hidden="true" />
-            <span className="sr-only">Search Azure resources</span>
-            <Input ref={search} type="search" value={query} onChange={e => setQuery(e.target.value)} onKeyDown={e => {
+        <div className="flex flex-wrap items-center gap-2 pb-4 pt-1">
+          <div className="flex h-11 min-w-0 basis-[calc(100%-6.25rem)] items-center gap-2 rounded-lg border border-input bg-muted px-3 focus-within:ring-2 focus-within:ring-ring sm:basis-auto sm:min-w-[15rem] sm:max-w-md sm:flex-1">
+            <Search className="pointer-events-none shrink-0" size={17} aria-hidden="true" />
+            <label htmlFor="service-search" className="sr-only">Search Azure resources</label>
+            <Input id="service-search" ref={search} type="search" value={query} onChange={e => setQuery(e.target.value)} onKeyDown={e => {
               if (e.key === 'Enter' && matches.length === 1) {
                 rememberPosition();
                 router.push(`/resource/${matches[0].id}`);
               }
               if (e.key === 'Escape') setQuery('');
-            }} className="h-11 min-w-0 rounded-lg bg-muted pl-10 text-base" placeholder="Search Azure resources..." />
-          </label>
-          <div className={view === 'Table' ? 'xl:hidden' : ''}><CategorySelector value={category} onChange={setCategory} /></div>
-          <div role="group" aria-label="Service view" className="ml-auto flex rounded-lg border bg-muted p-0.5">
+            }} className="h-full min-w-0 flex-1 border-0 bg-transparent px-0 text-base focus-visible:ring-0 focus-visible:ring-offset-0" placeholder="Search services" />
+            <span role="status" aria-atomic="true" className="shrink-0 whitespace-nowrap text-xs tabular-nums text-muted-foreground">{matches.length} <span className="max-[374px]:sr-only">{matches.length === 1 ? 'service' : 'services'}</span></span>
+            {filtered && <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0" aria-label="Clear filters" title="Clear filters" onClick={reset}><X size={14} /></Button>}
+          </div>
+          <div className={view === 'Table' ? 'order-2 sm:order-none xl:hidden' : 'order-2 sm:order-none'}><CategorySelector value={category} onChange={setCategory} /></div>
+          <div role="group" aria-label="Service view" className="order-2 ml-auto flex rounded-lg sm:order-none border bg-muted p-0.5">
             {(['Table', 'List'] as const).map(mode => {
               const Icon = mode === 'Table' ? Grid : List;
               return <Button variant="ghost" key={mode} type="button" aria-pressed={mode === view} onClick={() => setPreferredView(mode)} className="view-button"><Icon size={15} />{mode}</Button>;
             })}
           </div>
           <Button variant="outline" size="icon" type="button" onClick={toggleFullScreen} aria-label={isFullScreen ? 'Exit fullscreen' : 'Enter fullscreen'} className="hidden h-11 w-11 items-center justify-center rounded-lg border md:flex">{isFullScreen ? <Shrink size={16}/> : <Expand size={16}/>}</Button>
-        </div>
-        <div className="flex min-h-[68px] flex-wrap items-center gap-x-3 py-2">
-          <p role="status" className="font-mono text-xs text-muted-foreground">{matches.length ? `${matches.length} ${matches.length === 1 ? 'service' : 'services'}` : 'No matching services'}{category && ` · ${category}`}</p>
-          {filtered && <Button variant="link" className="inline-flex min-h-11 items-center gap-1 text-sm underline" onClick={reset}><X size={14} />Clear filters</Button>}
-          <div className="ml-auto hidden items-center gap-1 sm:flex"><Share /><Download /></div>
+          <div className="order-1 flex items-center gap-1 sm:order-none"><Share /><Download /></div>
         </div>
         {!matches.length && view === 'List' && <div className="rounded-xl border bg-muted px-5 py-10 text-center"><h2 className="font-semibold">No matching services</h2><p className="mt-1 text-sm text-muted-foreground">Try another name, abbreviation, or category.</p></div>}
         {view === 'List' && matches.length > 0 && <ul aria-label="Matching services" className="service-list">

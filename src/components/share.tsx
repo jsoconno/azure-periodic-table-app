@@ -24,12 +24,12 @@ export function Share() {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant={'secondary'}>
-          <ShareIcon className="mr-2 w-4 h-4" />
-          <span className="">Share</span>
+        <Button variant="secondary" className="h-11 w-11 p-0 lg:w-auto lg:gap-2 lg:px-3">
+          <ShareIcon className="w-4 h-4" />
+          <span className="sr-only lg:not-sr-only">Share</span>
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-[520px]">
+      <PopoverContent align="end" className="w-[min(32.5rem,calc(100vw-2rem))]">
         <div className="flex flex-col space-y-2 text-center sm:text-left">
           <h3 className="text-lg font-semibold">
             Copy the link or share to Twitter or LinkedIn below

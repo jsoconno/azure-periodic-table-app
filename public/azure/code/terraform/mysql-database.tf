@@ -1,15 +1,10 @@
-resource "azurerm_mssql_database" "main" {
-  name         = "mysqldb-${local.naming_suffix}"
-  server_id    = azurerm_mssql_server.main.id
-  collation    = "SQL_Latin1_General_CP1_CI_AS"
-  license_type = "LicenseIncluded"
-  max_size_gb  = 2
-  sku_name     = "S0"
-  enclave_type = "VBS"
+resource "azurerm_mysql_flexible_database" "main" {
+  name                = "mysqldb-${local.naming_suffix}"
+  resource_group_name = azurerm_resource_group.main.name
+  server_name         = azurerm_mysql_flexible_server.main.name
+  charset             = "utf8mb4"
+  collation           = "utf8mb4_unicode_ci"
 
-  tags = var.tags
-
-  # prevent the possibility of accidental data loss
   lifecycle {
     prevent_destroy = true
   }

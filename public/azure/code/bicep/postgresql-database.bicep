@@ -1,8 +1,11 @@
-resource symbolicname 'Microsoft.DBforPostgreSQL/servers/databases@2017-12-01' = {
-  name: 'string'
-  parent: resourceSymbolicName
+param name string
+@description('Slash-separated names of the parent resources in this resource group.')
+param parentName string
+
+resource example 'Microsoft.DBforPostgreSQL/flexibleServers/databases@2024-08-01' = {
+  name: '${parentName}/${name}'
   properties: {
-    charset: 'string'
-    collation: 'string'
+    charset: 'UTF8'
+    collation: 'en_US.utf8'
   }
 }

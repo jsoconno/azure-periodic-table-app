@@ -14,6 +14,7 @@ export const categoryColors: Record<Categories, string> = {
   [Categories.DEVTOOLS]: '#a278d1',
   [Categories.INTEGRATION]: '#c276bd',
   [Categories.MIGRATION]: '#ce78a1',
+  [Categories.SECURITY]: '#488c90',
   [Categories.MANAGEMENT]: '#da7890',
 };
 

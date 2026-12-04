@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "name": {
+      "type": "string"
+    },
+    "parentName": {
+      "type": "string",
+      "metadata": {
+        "description": "Slash-separated names of the parent resources in this resource group."
+      }
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.EventHub/namespaces/eventhubs/consumergroups",
+      "apiVersion": "2026-01-01",
+      "name": "[format('{0}/{1}', parameters('parentName'), parameters('name'))]",
+      "properties": {}
+    }
+  ]
+}

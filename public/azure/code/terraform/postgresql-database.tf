@@ -1,11 +1,9 @@
-resource "azurerm_postgresql_database" "main" {
-  name                = "psqldb-${local.naming_suffix}"
-  resource_group_name = azurerm_resource_group.main.name
-  server_name         = azurerm_postgresql_server.main.name
-  charset             = "UTF8"
-  collation           = "English_United States.1252"
+resource "azurerm_postgresql_flexible_server_database" "main" {
+  name      = "psqldb-${local.naming_suffix}"
+  server_id = azurerm_postgresql_flexible_server.main.id
+  charset   = "UTF8"
+  collation = "en_US.utf8"
 
-  # prevent the possibility of accidental data loss
   lifecycle {
     prevent_destroy = true
   }

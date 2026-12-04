@@ -92,3 +92,7 @@ visitor IP per clock minute and 20 per IP per UTC day. The OpenAI key’s monthl
 Each question is limited to 1,200 characters and each answer to 600 tokens.
 Chat returns HTTP 503 when it cannot check the shared counters. Loopback-only
 local development uses in-memory counters when Redis credentials are absent.
+
+## Azure catalog sources
+
+The catalog uses [Microsoft’s Azure architecture icons](https://learn.microsoft.com/en-us/azure/architecture/icons/) and links each new resource to its Azure Resource Manager reference. Related resources can share a service icon. Naming references include the [Azure Verified Modules naming utility v0.3.0](https://github.com/Azure/terraform-azure-avm-utl-naming/tree/v0.3.0) and the [Cloud Adoption Framework abbreviations](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations). The service page identifies directory-specific abbreviations and lists the naming module key when available.

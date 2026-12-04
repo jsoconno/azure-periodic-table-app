@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "windowStart": {
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Maintenance/maintenanceConfigurations",
+      "apiVersion": "2023-04-01",
+      "name": "[parameters('name')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "maintenanceScope": "SQLDB",
+        "visibility": "Custom",
+        "maintenanceWindow": {
+          "startDateTime": "[parameters('windowStart')]",
+          "duration": "05:00",
+          "timeZone": "UTC",
+          "recurEvery": "Week Saturday"
+        }
+      }
+    }
+  ]
+}

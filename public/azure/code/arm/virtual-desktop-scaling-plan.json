@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "hostPoolId": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.DesktopVirtualization/scalingPlans",
+      "apiVersion": "2026-04-16",
+      "name": "[parameters('name')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "hostPoolType": "Pooled",
+        "timeZone": "UTC",
+        "schedules": [],
+        "hostPoolReferences": [
+          {
+            "hostPoolArmPath": "[parameters('hostPoolId')]",
+            "scalingPlanEnabled": false
+          }
+        ]
+      }
+    }
+  ]
+}

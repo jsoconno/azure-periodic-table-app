@@ -1,5 +1,6 @@
 /* src/app/azure.ts */
 
+import { catalogAdditions } from './catalog-additions';
 import { Categories } from '../constants';
 
 /*
@@ -27,6 +28,10 @@ export type Item = {
   restrictions: string;
   icon: string;
   terraformCode: string;
+  namingSource?: string;
+  namingKey?: string;
+  exampleNote?: string;
+  lifecycle?: string;
   resource?: string;
   entity?: string;
   scope?: string;
@@ -57,7 +62,7 @@ export type ColumnType = {
   items: Item[];
 };
 
-export const columns: ColumnType[] = [
+const originalColumns: ColumnType[] = [
   {
     items: [
       {
@@ -125,11 +130,11 @@ export const columns: ColumnType[] = [
       },
       {
         id: 'managed-identity',
-        name: 'managed identity',
+        name: "User-assigned managed identity",
         slug: 'id-',
         description: 'Azure Managed Identities for Azure resources provides Azure services with an automatically managed identity in Azure Active Directory. You can also create user assigned identities that you manage. These identities can be used to authenticate to services that support Azure AD authentication, without needing any credentials in your code.',
         length: '3-128',
-        category: Categories.GENERAL,
+        category: Categories.SECURITY,
         learnUrl: 'https://learn.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/',
         terraformUrl: 'https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/user_assigned_identity',
         restrictions: 'Alphanumerics, hyphens, and underscores. Start with letter or number.',
@@ -413,7 +418,7 @@ export const columns: ColumnType[] = [
       },
       {
         id: 'front-door',
-        name: 'front door',
+        name: "Azure Front Door (classic)",
         slug: 'fd-',
         description: 'Azure Front Door offers a scalable and secure entry point for fast delivery of your global web applications.',
         length: '5-64',
@@ -430,6 +435,7 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/frontdoor',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/microsoft.cdn%2Fprofiles',
+        lifecycle: "Retiring. Migrate to Azure Front Door Standard or Premium.",
       },
       {
         id: 'front-door-firewall-policy',
@@ -1257,7 +1263,7 @@ export const columns: ColumnType[] = [
       },
       {
         id: 'shared-image-gallery',
-        name: 'shared image gallery',
+        name: "Azure Compute Gallery",
         slug: 'gal',
         description: 'Azure Shared Image Gallery is a service that helps you build structure and organization around your images. It provides grouping of image definitions within a \'gallery\' container where each can have multiple versions.',
         length: '1-80',
@@ -1544,7 +1550,7 @@ export const columns: ColumnType[] = [
     items: [
       {
         id: 'container-kubernetes-service',
-        name: 'container kubernetes service',
+        name: "Azure Kubernetes Service (AKS)",
         slug: 'aks-',
         description: 'Azure Kubernetes Service (AKS) is a managed container orchestration service provided by Azure, which simplifies Kubernetes management, deployment, and operations.',
         length: '1-63',
@@ -1804,7 +1810,7 @@ export const columns: ColumnType[] = [
         description: 'Azure Cache for Redis offers an in-memory data store based on software Redis. It gives you access to a secure, dedicated Redis cache, managed by Microsoft.',
         length: '1-63',
         category: Categories.DATABASES,
-        learnUrl: 'https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/',
+        learnUrl: "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/retirement-faq",
         terraformUrl: 'https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/redis_cache',
         restrictions: 'Alphanumerics and hyphens. Start and end with alphanumeric. Consecutive hyphens not allowed.',
         resource: 'Microsoft.Cache',
@@ -1851,6 +1857,7 @@ export const columns: ColumnType[] = [
             ],
           },
         },
+        lifecycle: "Retiring. Review the migration timeline for your tier and plan a move to Azure Managed Redis.",
       },
       {
         id: 'sql-server',
@@ -1935,11 +1942,11 @@ export const columns: ColumnType[] = [
         length: '1-63',
         category: Categories.DATABASES,
         learnUrl: 'https://docs.microsoft.com/en-us/azure/mysql/',
-        terraformUrl: 'https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_database',
+        terraformUrl: "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_flexible_database",
         restrictions: 'Alphanumerics and hyphens.',
         resource: 'Microsoft.DBforMySQL',
-        entity: 'servers/databases',
-        scope: 'servers',
+        entity: "flexibleServers/databases",
+        scope: "flexible server",
         icon: '/azure/icons/Data/Azure Database for MySQL.png',
         terraformCode: ``,
         bicepCode: ``,
@@ -1955,11 +1962,11 @@ export const columns: ColumnType[] = [
         length: '1-63',
         category: Categories.DATABASES,
         learnUrl: 'https://docs.microsoft.com/en-us/azure/postgresql/',
-        terraformUrl: 'https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_database',
+        terraformUrl: "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_flexible_server_database",
         restrictions: 'Alphanumerics and hyphens.',
         resource: 'Microsoft.DBforPostgreSQL',
-        entity: 'servers/databases',
-        scope: 'servers',
+        entity: "flexibleServers/databases",
+        scope: "flexible server",
         icon: '/azure/icons/Data/Azure Database for PostgreSQL.png',
         terraformCode: ``,
         bicepCode: ``,
@@ -1986,6 +1993,7 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/sql-server-stretch-database/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Sql%2Fservers%2Fdatabases/kind/v12.0%2Cuser%2Cstretch',
+        lifecycle: "Discontinued. Stretch Database was discontinued in July 2024.",
       },
       {
         id: 'sql-managed-instance',
@@ -2035,7 +2043,7 @@ export const columns: ColumnType[] = [
         id: 'storage-account',
         name: 'storage account',
         slug: 'st',
-        description: 'Azure Storage Account is a modern data storage solution that provides secure, scalable, and durable storage services. It includes Blob storage, File Storage, Queue Storage, Table Storage, and Azure Data Lake Storage.',
+        description: 'Azure Storage Account is a modern data storage solution that provides secure, scalable, and durable storage services. It includes Blob storage, File Storage, Queue Storage, Table Storage, and Azure Data Lake Storage Gen2 when hierarchical namespace is enabled.',
         length: '3-24',
         category: Categories.STORAGE,
         learnUrl: 'https://docs.microsoft.com/en-us/azure/storage/common/storage-account-overview',
@@ -2163,6 +2171,7 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://learn.microsoft.com/en-us/azure/storsimple/',
         portalUrl: '',
+        lifecycle: "Retired. Review Azure File Sync or Azure Data Box Gateway for hybrid storage.",
       },
     ],
   },
@@ -2190,7 +2199,7 @@ export const columns: ColumnType[] = [
       },
       {
         id: 'search-service',
-        name: 'search service',
+        name: "Azure AI Search",
         slug: 'srch-',
         description: 'Azure Search Service is a fully managed cloud search service that provides a rich search experience to custom applications. You can populate it with your own data and the service finds what\'s relevant to user queries.',
         length: '2-64',
@@ -2882,17 +2891,17 @@ export const columns: ColumnType[] = [
       },
       {
         id: 'microsoft-fabric',
-        name: 'microsoft fabric',
+        name: "Microsoft Fabric capacity",
         slug: 'fab-',
         description: 'Microsoft Fabric is an all-in-one analytics solution for enterprises. It covers everything from data movement to data science, Real-Time Analytics, and business intelligence. The service offers a comprehensive suite of services, including data lake, data engineering, and data integration, all in one place. It is built on a foundation of Software as a Service (SaaS), which takes simplicity and integration to a whole new level.',
         length: '3-63',
-        category: Categories.AIANDML,
+        category: Categories.ANALYTICSANDIOT,
         learnUrl: 'https://learn.microsoft.com/en-us/fabric/get-started/',
-        terraformUrl: '',
-        restrictions: 'Alphanumerics. Start with alphanumeric.',
+        terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.fabric/capacities?pivots=deployment-language-terraform",
+        restrictions: "Lowercase letters and numbers. Start with a letter.",
         resource: 'Microsoft.Fabric',
-        entity: 'capacity',
-        scope: 'region',
+        entity: "capacities",
+        scope: "See resource reference",
         icon: '/azure/icons/AI/Microsoft Fabric.png',
         terraformCode: ``,
         bicepCode: ``,
@@ -3094,7 +3103,7 @@ export const columns: ColumnType[] = [
       },
       {
         id: 'data-lake-store',
-        name: 'data lake store account',
+        name: "Azure Data Lake Storage Gen1",
         slug: 'dls',
         description: 'Azure Data Lake Store is an enterprise-wide hyper-scale repository for big data analytic workloads. It enables you to capture data of any size, type, and ingestion speed in one single place for operational and exploratory analytics.',
         length: '3-24',
@@ -3102,15 +3111,16 @@ export const columns: ColumnType[] = [
         learnUrl: 'https://docs.microsoft.com/en-us/azure/data-lake-store/data-lake-store-overview',
         terraformUrl: 'https://registry.terraform.io/providers/hashicorp/azurerm/2.99.0/docs/resources/data_lake_store',
         restrictions: 'Lowercase letters and numbers.',
-        resource: 'Microsoft.DataLakeAnalytics',
-        entity: 'accounts/dataLakeStoreAccounts',
-        scope: 'account',
+        resource: "Microsoft.DataLakeStore",
+        entity: "accounts",
+        scope: "global",
         icon: '/azure/icons/Data/Data Lake.png',
         terraformCode: ``,
         bicepCode: ``,
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/storage/data-lake/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.DataLakeStore%2Faccounts',
+        lifecycle: "Retired. Use Azure Data Lake Storage Gen2 for new workloads.",
       },
       {
         id: 'data-lake-analytics-account',
@@ -3131,6 +3141,7 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/data-lake-analytics/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.DataLakeAnalytics%2Faccounts',
+        lifecycle: "Retired. Evaluate Microsoft Fabric or Azure Synapse Analytics for analytics workloads.",
       },
       {
         id: 'event-hub-namespace',
@@ -3687,6 +3698,7 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/time-series-insights/',
         portalUrl: 'https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.TimeSeriesInsights%2Fenvironments',
+        lifecycle: "Retired. Evaluate Azure Data Explorer for time-series workloads.",
       },
       {
         id: 'synapse-analytics-workspace',
@@ -3793,7 +3805,7 @@ export const columns: ColumnType[] = [
         slug: 'ba-',
         description: 'Azure Batch is a cloud-based job scheduling service that parallelizes and distributes the processing of large volumes of data across many computers. Ideal for high-performance computing (HPC) applications, it\'s designed to provide scalable and efficient computation with no server management.',
         length: '3-24',
-        category: Categories.ANALYTICSANDIOT,
+        category: Categories.COMPUTEANDWEB,
         learnUrl: 'https://docs.microsoft.com/en-us/azure/batch/',
         terraformUrl: 'https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/batch_account',
         restrictions: 'Lowercase letters and numbers.',
@@ -4449,7 +4461,7 @@ export const columns: ColumnType[] = [
         description: 'Azure Blueprints enables cloud architects and central information technology groups to define a repeatable set of Azure resources that implements and adheres to an organization\'s standards, patterns, and requirements.',
         length: '90',
         category: Categories.MANAGEMENT,
-        learnUrl: 'https://learn.microsoft.com/en-us/azure/governance/blueprints/',
+        learnUrl: "https://learn.microsoft.com/en-us/azure/governance/blueprints/blueprint-retirement",
         terraformUrl: '',
         restrictions: 'Alphanumerics, underscores, and hyphens.',
         resource: 'Microsoft.Blueprint',
@@ -4461,6 +4473,7 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/blueprints/',
         portalUrl: 'https://portal.azure.com/#view/Microsoft_Azure_Policy/BlueprintsMenuBlade/~/GetStarted',
+        lifecycle: "Retiring January 31, 2027. Use template specs and deployment stacks for new deployments.",
       },
       {
         id: 'blueprint-assignment',
@@ -4469,7 +4482,7 @@ export const columns: ColumnType[] = [
         description: 'Blueprint Assignment in Azure is the process of assigning a blueprint to a subscription, allowing the blueprint to create, update, or delete resources to align with the blueprint definition.',
         length: '90',
         category: Categories.MANAGEMENT,
-        learnUrl: 'https://learn.microsoft.com/en-us/azure/governance/blueprints/',
+        learnUrl: "https://learn.microsoft.com/en-us/azure/governance/blueprints/blueprint-retirement",
         terraformUrl: '',
         restrictions: 'Alphanumerics, underscores, and hyphens.',
         resource: 'Microsoft.Blueprint',
@@ -4481,6 +4494,7 @@ export const columns: ColumnType[] = [
         armCode: ``,
         pricingReferenceUrl: 'https://azure.microsoft.com/en-us/pricing/details/blueprints/',
         portalUrl: 'https://portal.azure.com/#view/Microsoft_Azure_Policy/BlueprintsMenuBlade/~/GetStarted',
+        lifecycle: "Retiring January 31, 2027. Use template specs and deployment stacks for new deployments.",
       },
       {
         id: 'key-vault',
@@ -4488,7 +4502,7 @@ export const columns: ColumnType[] = [
         slug: 'kv-',
         description: 'Azure Key Vault is a tool for securely storing and accessing secrets. A secret could be a credit card number, bank account details, or a connection string for a database.',
         length: '3-24',
-        category: Categories.MANAGEMENT,
+        category: Categories.SECURITY,
         learnUrl: 'https://learn.microsoft.com/en-us/azure/key-vault/general/',
         terraformUrl: 'https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault',
         restrictions: 'Alphanumerics and hyphens. Start with letter. End with letter or digit. Can not contain consecutive hyphens.',
@@ -4562,3 +4576,12 @@ export const columns: ColumnType[] = [
     ],
   },
 ];
+
+const services = [...originalColumns.flatMap(column => column.items), ...catalogAdditions];
+const categoryOrder = Object.values(Categories);
+const sortedServices = categoryOrder.flatMap(category => services.filter(item => item.category === category));
+const rows = Math.ceil(sortedServices.length / originalColumns.length);
+
+export const columns: ColumnType[] = Array.from({ length: Math.ceil(sortedServices.length / rows) }, (_, index) => ({
+  items: sortedServices.slice(index * rows, (index + 1) * rows),
+}));

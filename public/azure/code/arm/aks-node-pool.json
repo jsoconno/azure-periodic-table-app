@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "name": {
+      "type": "string"
+    },
+    "vmSize": {
+      "type": "string"
+    },
+    "parentName": {
+      "type": "string",
+      "metadata": {
+        "description": "Slash-separated names of the parent resources in this resource group."
+      }
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.ContainerService/managedClusters/agentPools",
+      "apiVersion": "2026-09-01",
+      "name": "[format('{0}/{1}', parameters('parentName'), parameters('name'))]",
+      "properties": {
+        "mode": "User",
+        "count": 1,
+        "vmSize": "[parameters('vmSize')]",
+        "osType": "Linux"
+      }
+    }
+  ]
+}

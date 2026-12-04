@@ -1,0 +1,31 @@
+terraform {
+  required_providers {
+    azapi = {
+      source  = "Azure/azapi"
+      version = "~> 2.0"
+    }
+  }
+}
+
+variable "name" {
+  type = string
+}
+
+variable "parent_id" {
+  description = "Full Azure resource ID of the parent resource or resource group."
+  type        = string
+}
+
+resource "azapi_resource" "example" {
+  type      = "Microsoft.Cdn/profiles@2026-10-01"
+  name      = var.name
+  parent_id = var.parent_id
+  location  = "global"
+
+  body = {
+    sku = {
+      name = "Standard_AzureFrontDoor"
+    }
+    properties = {}
+  }
+}

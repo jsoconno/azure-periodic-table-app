@@ -55,6 +55,7 @@ export default function ServicePage({ activeElement: service }: { activeElement:
               <h1 className="text-4xl font-semibold capitalize tracking-tight sm:text-5xl">{service.name}</h1>
             </div>
             <p className="max-w-[70ch] text-base leading-7 text-muted-foreground">{service.description}</p>
+            {service.lifecycle && <p className="border-l-4 border-amber-500 pl-3 text-sm font-medium">{service.lifecycle}</p>}
             {resource && <CopyBox text={resource} />}
           </header>
           <section id="naming">
@@ -62,13 +63,14 @@ export default function ServicePage({ activeElement: service }: { activeElement:
             <dl className="grid grid-cols-2 gap-5 lg:grid-cols-[1fr_.7fr_2.1fr_1fr]">
               <div><dt>Abbreviation</dt><dd><CopyBox text={service.slug} /></dd></div>
               <div><dt>Length</dt><dd className="font-mono text-sm">{service.length}</dd></div>
-              <div><dt>Allowed characters</dt><dd>{service.restrictions}</dd></div>
+              <div><dt>Allowed characters</dt><dd className="[overflow-wrap:anywhere]">{service.restrictions}</dd></div>
               <div><dt>Uniqueness scope</dt><dd>{service.scope || 'See service documentation'}</dd></div>
             </dl>
+            {service.namingSource && <p className="mt-4 text-sm text-muted-foreground">{service.namingSource}{service.namingKey && <> · <a className="underline" href="https://registry.terraform.io/modules/Azure/avm-utl-naming/azure/0.3.0">AVM naming key</a> <code className="break-all">{service.namingKey}</code></>}</p>}
           </section>
           <section id="examples">
             <h2>Code examples</h2>
-            <p className="mb-5 text-sm text-muted-foreground">Replace placeholders before deployment.</p>
+            <p className="mb-5 text-sm text-muted-foreground">{service.exampleNote || 'Replace placeholders before deployment.'}</p>
             <div className="space-y-7">{examples.map(example => <div key={example.name} id={'code-' + example.language}>
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3>{example.name}</h3>
                 {example.docs && <ReferenceLink href={example.docs}>{example.name + ' documentation'}</ReferenceLink>}
