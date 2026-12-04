@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { track } from '@vercel/analytics';
-import { Plug } from 'lucide-react';
+import { Icons } from './ui/icons';
 import { Button } from './ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
@@ -23,9 +23,9 @@ export function ConnectAgent() {
     setEndpoint(new URL('/api/mcp', window.location.origin).href);
     track('MCP setup opened');
   } }}>
-    <DialogTrigger asChild><Button variant="outline" className="h-11 gap-2"><Plug size={16} aria-hidden="true" />Connect AI</Button></DialogTrigger>
+    <DialogTrigger asChild><Button variant="outline" className="h-11 gap-2"><Icons.Mcp className="h-5 w-5 shrink-0" aria-hidden="true" />Connect our MCP</Button></DialogTrigger>
     <DialogContent className="grid-cols-[minmax(0,1fr)] max-h-[85dvh] w-[calc(100%-2rem)] overflow-y-auto sm:max-w-lg">
-      <DialogHeader><DialogTitle>Connect your AI to the table</DialogTitle>
+      <DialogHeader><DialogTitle>Connect to the Azure Periodic Table MCP server</DialogTitle>
         <DialogDescription>Give your agent read-only access to the Azure catalog over HTTPS. No account or API key required.</DialogDescription>
       </DialogHeader>
       <Tabs defaultValue="Codex">
