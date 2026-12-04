@@ -96,3 +96,9 @@ local development uses in-memory counters when Redis credentials are absent.
 ## Azure catalog sources
 
 The catalog uses [Microsoft’s Azure architecture icons](https://learn.microsoft.com/en-us/azure/architecture/icons/) and links each new resource to its Azure Resource Manager reference. Related resources can share a service icon. Naming references include the [Azure Verified Modules naming utility v0.3.0](https://github.com/Azure/terraform-azure-avm-utl-naming/tree/v0.3.0) and the [Cloud Adoption Framework abbreviations](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations). The service page identifies directory-specific abbreviations and lists the naming module key when available.
+
+## Weekly catalog maintenance
+
+The Update Code Snippets workflow runs Sundays at 06:17 UTC and can also be dispatched on main. It refreshes paired ARM and Bicep schema excerpts from Microsoft Learn and updates the Private Link DNS snapshot. When Learn publishes illustrative JSON with comments or ellipses, the run lists the affected resources and retains their previous examples. Curated templates stay intact. The workflow checks Terraform resource and data source blocks against the current AzureRM 4.x and AzAPI 2.x schemas, builds the site, and runs an MCP client against that build.
+
+A successful refresh opens or updates the bot's catalog PR and attaches its exact commit SHA to the Actions run. The separate reviewer runs `python3 scripts/review-catalog-refresh.py` from trusted main with its own GitHub identity. It checks the bot author, exact tested commit, parent commit, file scope and PR checks before approving and merging. Reviewers can stop a merge by requesting changes. New services, editorial changes and curated example rewrites receive a separate review.
