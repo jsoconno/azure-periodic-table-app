@@ -11,6 +11,7 @@ import { infracodebaseUrl } from '@/config';
 import useFullScreen from '@/custom-hooks/use-full-screen';
 import useMobile from '@/custom-hooks/use-mobile';
 import Header from './header';
+import ServiceAssistant from './service-assistant';
 import { CategoryDot, CategorySelector } from './category-selector';
 import PeriodicTable from './periodic-table';
 import { Share } from './share';
@@ -124,6 +125,7 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
         </div>}
       </section>
     </main>
+    <ServiceAssistant choices={services} />
     </>
   );
 }

@@ -94,3 +94,15 @@ a.service-tile:hover, a.service-tile:focus-visible { @apply border-foreground sh
 .nav-icon { @apply inline-flex h-11 w-11 items-center justify-center rounded-lg hover:bg-muted; }
 .category-option { @apply flex min-h-9 w-full items-center gap-2 rounded-lg px-2 text-left text-sm hover:bg-muted; }
 .category-option[aria-pressed=true] { @apply bg-secondary font-semibold; }
+
+.service-outline { @apply sticky z-20 mb-6 border-b bg-background py-2 md:col-start-2 md:row-start-1 md:mb-0 md:border-0 md:py-0; top: 57px; }
+.outline-link { @apply -ml-px block border-l border-transparent py-1.5 text-muted-foreground hover:text-foreground; }
+.outline-link[aria-current] { @apply border-foreground font-medium text-foreground; }
+.service-page article [id], .service-page article > [id] { scroll-margin-top: 8rem; }
+.service-assistant { inset: auto 1rem 1rem auto; margin: 0; width: min(26rem, calc(100% - 2rem)); max-height: min(38rem, 80dvh); }
+@media (min-width: 768px) {
+  .service-outline { top: 6rem; }
+  .service-page article [id], .service-page article > [id] { scroll-margin-top: 5rem; }
+}
+.reference-directory { @apply grid gap-x-8 sm:grid-cols-2; }
+.reference-directory a { @apply grid min-h-12 grid-cols-[1.5rem_1fr_auto] gap-3 border-b no-underline hover:underline; }
