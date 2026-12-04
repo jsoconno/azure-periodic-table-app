@@ -68,12 +68,12 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
       {!isFullScreen && <>
         <div className="flex flex-wrap items-end justify-between gap-4 py-6 sm:py-9">
           <div className="grid grid-cols-[auto_minmax(0,1fr)] items-stretch gap-3 sm:gap-4">
-            <span className="aspect-[128/119]">
-              <Icons.Azure aria-hidden="true" viewBox="0 4.46 128 119.1" className="block h-0 min-h-full w-auto max-w-none" />
+            <span className="aspect-[128/119] h-12 self-center sm:h-16 lg:h-[4.5rem]">
+              <Icons.Azure aria-hidden="true" viewBox="0 4.46 128 119.1" className="block h-full w-full" />
             </span>
             <div>
               <h1 className="text-[clamp(1.45rem,7vw,1.7rem)] font-semibold leading-none sm:text-[clamp(1.7rem,4vw,3.55rem)] tracking-[-0.055em]">Azure Periodic Table</h1>
-              <p className="mt-0.5 text-sm text-muted-foreground">by Infracodebase</p>
+              <p className="mt-0.5 text-sm text-muted-foreground">Find naming rules, code examples, and private endpoint details for Azure resources.</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">

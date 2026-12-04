@@ -4,7 +4,7 @@ export function infracodebaseUrl(placement: 'table' | 'service' | 'code_examples
 
 export const siteConfig = {
   title: 'Infracodebase',
-  url: 'https://azureperiodictable.com/',
+  url: 'https://www.azureperiodictable.com/',
   github: 'https://github.com/jsoconno/azure-periodic-table-app',
   twitter: 'https://twitter.com/reillyjodonnell',
   linkedin: 'https://www.linkedin.com/in/justin-o-connor-67376483/',

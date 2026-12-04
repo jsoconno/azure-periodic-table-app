@@ -1,3 +1,4 @@
+import { catalogMetadata } from '@/lib/catalog-metadata';
 import { columns } from '@/app/data/azure';
 import { getPrivateEndpoints } from '@/app/data/private-endpoints';
 import ServicePage from '@/components/service-page';
@@ -18,7 +19,8 @@ export async function generateMetadata({ params }: RouteProps) {
   const service = services.find(item => item.id === id);
   if (!service) notFound();
   const title = `${service.name} | Azure Periodic Table by Infracodebase`;
-  return { title, description: service.description, openGraph: { title, description: service.description } };
+  const description = service.lifecycle ? service.lifecycle + ' ' + service.description : service.description;
+  return catalogMetadata(title, description, `/resource/${id}`);
 }
 
 export default async function Page({ params }: RouteProps) {
