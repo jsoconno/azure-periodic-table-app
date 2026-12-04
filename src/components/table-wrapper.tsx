@@ -23,7 +23,6 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<Categories | ''>('');
   const [preferredView, setPreferredView] = useState<'Table' | 'List' | null>(null);
-  const [highlighted, setHighlighted] = useState<string | null>(null);
   const search = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const pathname = usePathname();
@@ -81,7 +80,7 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
               if (e.key === 'Escape') setQuery('');
             }} className="h-full min-w-0 flex-1 bg-transparent text-base" placeholder="Search Azure resources..." />
           </label>
-          <div className={view === 'Table' && matches.length ? 'xl:hidden' : ''}><CategorySelector value={category} onChange={setCategory} /></div>
+          <div className={view === 'Table' ? 'xl:hidden' : ''}><CategorySelector value={category} onChange={setCategory} /></div>
           <div role="group" aria-label="Service view" className="ml-auto flex rounded-lg border bg-muted p-0.5">
             {(['Table', 'List'] as const).map(mode => {
               const Icon = mode === 'Table' ? Grid : List;
@@ -90,30 +89,29 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
           </div>
           <button type="button" onClick={toggleFullScreen} aria-label={isFullScreen ? 'Exit fullscreen' : 'Enter fullscreen'} className="hidden h-11 w-11 items-center justify-center rounded-lg border md:flex">{isFullScreen ? <Shrink size={16}/> : <Expand size={16}/>}</button>
         </div>
-        <div className="flex flex-wrap items-center gap-3 py-3">
-          <p role="status" className="font-mono text-xs text-muted-foreground">{matches.length} {matches.length === 1 ? 'service' : 'services'}{category && ` · ${category}`}</p>
+        <div className="flex min-h-[68px] flex-wrap items-center gap-x-3 py-2">
+          <p role="status" className="font-mono text-xs text-muted-foreground">{matches.length ? `${matches.length} ${matches.length === 1 ? 'service' : 'services'}` : 'No matching services'}{category && ` · ${category}`}</p>
           {filtered && <button className="inline-flex min-h-11 items-center gap-1 text-sm underline" onClick={reset}><X size={14} />Clear filters</button>}
           <div className="ml-auto hidden items-center gap-1 sm:flex"><Share /><Download /></div>
         </div>
-        {!matches.length ? <div className="rounded-xl border bg-muted px-5 py-10 text-center"><h2 className="font-semibold">No matching services</h2><p className="mt-1 text-sm text-muted-foreground">Try another name, abbreviation, or category.</p></div> : <>
-          {(view === 'List' || filtered) && <ul aria-label="Matching services" className={`service-list ${view === 'Table' ? 'mb-4 max-h-64 overflow-y-auto' : ''}`}>
-            {matches.map(item => <li key={item.id}><Link prefetch={false} scroll={false} href={`/resource/${item.id}`} onFocus={() => setHighlighted(item.id)} onBlur={() => setHighlighted(null)} onMouseEnter={() => setHighlighted(item.id)} onMouseLeave={() => setHighlighted(null)} className="service-row">
-              <Image src={item.icon} alt="" width={24} height={24} className="h-6 w-6 object-contain" />
-              <span className="min-w-0 flex-1"><span className="block font-medium capitalize">{item.name}</span><span className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground"><CategoryDot category={item.category}/>{item.category}</span></span>
-              <code className="rounded-md bg-secondary px-2 py-1 text-xs">{item.slug}</code><ChevronRight size={15} aria-hidden="true" />
-            </Link></li>)}
-          </ul>}
-          {view === 'Table' && <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_10.5rem]">
-            <PeriodicTable matches={new Set(matches.map(item => item.id))} highlighted={highlighted} />
-            <fieldset className="hidden xl:block">
-              <legend className="mb-2 px-2 font-mono text-xs text-muted-foreground">Categories</legend>
-              {(['', ...Object.values(Categories)] as const).map(value => <button key={value} type="button" aria-pressed={category === value} onClick={() => setCategory(value === category ? '' : value)} className="category-option">
-                {value ? <CategoryDot category={value} /> : <Grid size={12}/>}
-                {value || 'All categories'}
-              </button>)}
-            </fieldset>
-          </div>}
-        </>}
+        {!matches.length && view === 'List' && <div className="rounded-xl border bg-muted px-5 py-10 text-center"><h2 className="font-semibold">No matching services</h2><p className="mt-1 text-sm text-muted-foreground">Try another name, abbreviation, or category.</p></div>}
+        {view === 'List' && matches.length > 0 && <ul aria-label="Matching services" className="service-list">
+          {matches.map(item => <li key={item.id}><Link prefetch={false} scroll={false} href={`/resource/${item.id}`} className="service-row">
+            <Image src={item.icon} alt="" width={24} height={24} className="h-6 w-6 object-contain" />
+            <span className="min-w-0 flex-1"><span className="block font-medium capitalize">{item.name}</span><span className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground"><CategoryDot category={item.category}/>{item.category}</span></span>
+            <code className="rounded-md bg-secondary px-2 py-1 text-xs">{item.slug}</code><ChevronRight size={15} aria-hidden="true" />
+          </Link></li>)}
+        </ul>}
+        {view === 'Table' && <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_10.5rem]">
+          <PeriodicTable matches={new Set(matches.map(item => item.id))} />
+          <fieldset className="hidden xl:block">
+            <legend className="mb-2 px-2 font-mono text-xs text-muted-foreground">Categories</legend>
+            {(['', ...Object.values(Categories)] as const).map(value => <button key={value} type="button" aria-pressed={category === value} onClick={() => setCategory(value === category ? '' : value)} className="category-option">
+              {value ? <CategoryDot category={value} /> : <Grid size={12}/>}
+              {value || 'All categories'}
+            </button>)}
+          </fieldset>
+        </div>}
       </section>
     </main>
   );
