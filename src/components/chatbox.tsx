@@ -94,6 +94,75 @@ export function useServiceChat(serviceId: string) {
   return { userInput, setUserInput, botResponse, errorMessage, isLoading, suggestionsVisible, setSuggestionsVisible, handleKeyPress, handleChatSubmit, reset };
 }
 
+const ChatCode: CodeComponent = ({ inline, className, children }) => {
+  const [feedback, setFeedback] = useState<'Copy' | 'Copied' | 'Copy failed'>('Copy');
+  const reset = useRef<ReturnType<typeof setTimeout>>();
+  useEffect(() => () => clearTimeout(reset.current), []);
+
+  if (inline) return <code className="rounded bg-muted px-1">{children}</code>;
+
+  const language = /(?:^|\s)language-([^\s]+)/.exec(className ?? '')?.[1] ?? 'Code';
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(String(children));
+      setFeedback('Copied');
+    } catch {
+      setFeedback('Copy failed');
+    }
+    clearTimeout(reset.current);
+    reset.current = setTimeout(() => setFeedback('Copy'), 2000);
+  }
+
+  return (
+    <div className="my-3 min-w-0 overflow-hidden rounded-lg border bg-muted">
+      <div className="flex items-center justify-between gap-2 px-3 pt-1.5">
+        <span className="truncate font-mono text-xs text-muted-foreground">{language}</span>
+        <Button type="button" variant="ghost" size="sm" onClick={copy}
+          aria-label={feedback === 'Copy' ? 'Copy code' : feedback}
+          className="h-8 shrink-0 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground">
+          {feedback === 'Copied' ? <Icons.Check size={14} /> : <Icons.Copy size={14} />}
+          <span aria-live="polite">{feedback}</span>
+        </Button>
+      </div>
+      <pre className="m-0 overflow-x-auto bg-transparent px-3 pb-3 pt-1 font-mono text-sm leading-relaxed">
+        <code className={className}>{children}</code>
+      </pre>
+    </div>
+  );
+};
+
+// Custom Link Component
+const CustomLink: React.FC<
+  AnchorHTMLAttributes<HTMLAnchorElement> & ReactMarkdownProps
+> = ({ href, children, ...props }) => (
+  <URLBox href={href || '#'} text={String(children)} />
+);
+
+// Custom List Item Component
+const CustomListItem: React.FC<LiProps> = ({ children, ...props }) => (
+  <li className="list-disc list-outside ml-5" {...props}>
+    <span>{children}</span>
+  </li>
+);
+
+// Components Object
+const components: Components = {
+  ul: ({ children, ...props }) => (
+    <ul className="list-disc list-inside ml-5" {...props}>
+      {children}
+    </ul>
+  ),
+  ol: ({ children, ...props }) => (
+    <ol className="list-decimal list-inside ml-5" {...props}>
+      {children}
+    </ol>
+  ),
+  li: CustomListItem,
+  a: CustomLink,
+  pre: ({ children }) => <>{children}</>,
+  code: ChatCode,
+};
+
 export function ChatBox({ chat }: { chat: ReturnType<typeof useServiceChat> }) {
   const { userInput, setUserInput, botResponse, errorMessage, isLoading, suggestionsVisible, setSuggestionsVisible, handleKeyPress, handleChatSubmit } = chat;
   const transcript = useRef<HTMLDivElement>(null);
@@ -108,86 +177,6 @@ export function ChatBox({ chat }: { chat: ReturnType<typeof useServiceChat> }) {
     'Can you show me how to deploy this with Terraform?',
     'What is the pricing model of this service?',
   ];
-
-  // Custom Code Block Component
-  const CodeBlock: CodeComponent = ({
-    node,
-    inline,
-    className,
-    children,
-    ...props
-  }) => {
-    const [isCopied, setIsCopied] = useState(false);
-
-    const handleCopy = () => {
-      navigator.clipboard.writeText(String(children)).then(() => {
-        setIsCopied(true);
-        setTimeout(() => setIsCopied(false), 2000);
-      });
-    };
-
-    if (inline) {
-      return (
-        <code
-          className="bg-neutral-50 dark:bg-neutral-900 px-1 rounded"
-          {...props}
-        >
-          {children}
-        </code>
-      );
-    }
-
-    return (
-      <div className="relative my-4 w-full">
-        <pre className="overflow-x-auto rounded-lg bg-neutral-50 dark:bg-neutral-900 p-4 font-mono text-sm w-full max-w-full break-words">
-          <code className={className} {...props}>
-            {children}
-          </code>
-        </pre>
-        <Button variant="ghost"
-          size="icon" aria-label="Copy code" onClick={handleCopy}
-          className="absolute top-2 right-2 p-2 rounded bg-white dark:bg-black hover:bg-neutral-200 dark:hover:bg-neutral-700"
-        >
-          {isCopied ? (
-            <Icons.Check className="w-4 h-4" />
-          ) : (
-            <Icons.Copy className="w-4 h-4" />
-          )}
-        </Button>
-      </div>
-    );
-  };
-
-  // Custom Link Component
-  const CustomLink: React.FC<
-    AnchorHTMLAttributes<HTMLAnchorElement> & ReactMarkdownProps
-  > = ({ href, children, ...props }) => (
-    <URLBox href={href || '#'} text={String(children)} />
-  );
-
-  // Custom List Item Component
-  const CustomListItem: React.FC<LiProps> = ({ children, ...props }) => (
-    <li className="list-disc list-outside ml-5" {...props}>
-      <span>{children}</span>
-    </li>
-  );
-
-  // Components Object
-  const components: Components = {
-    ul: ({ children, ...props }) => (
-      <ul className="list-disc list-inside ml-5" {...props}>
-        {children}
-      </ul>
-    ),
-    ol: ({ children, ...props }) => (
-      <ol className="list-decimal list-inside ml-5" {...props}>
-        {children}
-      </ol>
-    ),
-    li: CustomListItem,
-    a: CustomLink,
-    code: CodeBlock,
-  };
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
