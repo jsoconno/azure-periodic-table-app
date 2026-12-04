@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+
 export default function ServiceOutline({ sections }: { sections: string[][] }) {
   const [active, setActive] = useState('overview');
   useEffect(() => {
@@ -20,11 +22,14 @@ export default function ServiceOutline({ sections }: { sections: string[][] }) {
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); };
   }, [sections]);
   return <nav aria-label="On this page" className="service-outline">
-    <label className="flex items-center justify-between gap-3 text-xs font-medium md:block">On this page
-      <select aria-label="Jump to section" value={active} onChange={e => { window.location.hash = e.target.value; }} className="rounded border bg-background px-2 py-2 text-sm md:hidden">
-        {sections.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-      </select>
-    </label>
+    <div className="flex items-center justify-between gap-3 text-xs font-medium md:block">On this page
+      <Select value={active} onValueChange={id => { window.location.hash = id; }}>
+        <SelectTrigger aria-label="Jump to section" className="w-auto gap-2 md:hidden"><SelectValue /></SelectTrigger>
+        <SelectContent>
+          {sections.map(([id, label]) => <SelectItem key={id} value={id}>{label}</SelectItem>)}
+        </SelectContent>
+      </Select>
+    </div>
     <div className="mt-3 hidden border-l md:block">{sections.map(([id, label]) =>
       <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined} className={'outline-link ' + (id.startsWith('code-') ? 'pl-7 text-xs' : 'pl-4 text-sm')}>{label}</a>
     )}</div>

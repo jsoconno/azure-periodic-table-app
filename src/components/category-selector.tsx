@@ -1,3 +1,4 @@
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Categories } from '@/app/constants';
 
 export const categoryColors: Record<Categories, string> = {
@@ -22,13 +23,18 @@ export function CategoryDot({ category }: { category: Categories }) {
 
 export function CategorySelector({ value, onChange }: { value: Categories | ''; onChange: (value: Categories | '') => void }) {
   return (
-    <label className="flex items-center gap-2 rounded-lg border bg-background px-3 text-sm">
-      {value && <CategoryDot category={value} />}
-      <span className="sr-only">Filter by category</span>
-      <select value={value} onChange={event => onChange(event.target.value as Categories | '')} className="h-11 min-w-0 flex-1 bg-background pr-1 font-medium">
-        <option value="">All categories</option>
-        {Object.values(Categories).map(category => <option key={category}>{category}</option>)}
-      </select>
-    </label>
+    <Select value={value || 'all'} onValueChange={next => onChange(next === 'all' ? '' : next as Categories)}>
+      <SelectTrigger aria-label="Filter by category" className="h-11 w-auto min-w-[9rem] gap-3 bg-background">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="all">All categories</SelectItem>
+        {Object.values(Categories).map(category => (
+          <SelectItem key={category} value={category} textValue={category}>
+            <span className="flex items-center gap-2"><CategoryDot category={category} />{category}</span>
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }
