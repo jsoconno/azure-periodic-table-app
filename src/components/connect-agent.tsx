@@ -23,7 +23,7 @@ export function ConnectAgent() {
     setEndpoint(new URL('/api/mcp', window.location.origin).href);
     track('MCP setup opened');
   } }}>
-    <DialogTrigger asChild><Button variant="outline" className="h-11 gap-2"><Icons.Mcp className="h-5 w-5 shrink-0" aria-hidden="true" />Connect our MCP</Button></DialogTrigger>
+    <DialogTrigger asChild><Button variant="outline" className="h-11 gap-2"><Icons.Mcp className="h-5 w-5 shrink-0" aria-hidden="true" />Connect to the MCP server</Button></DialogTrigger>
     <DialogContent className="grid-cols-[minmax(0,1fr)] max-h-[85dvh] w-[calc(100%-2rem)] overflow-y-auto sm:max-w-lg">
       <DialogHeader><DialogTitle>Connect to the Azure Periodic Table MCP server</DialogTitle>
         <DialogDescription>Give your agent read-only access to the Azure catalog over HTTPS. No account or API key required.</DialogDescription>
