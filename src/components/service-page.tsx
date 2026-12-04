@@ -1,8 +1,9 @@
 'use client';
 
 import Image from 'next/image';
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
+import Header from './header';
 
 import type { Item } from '@/app/data/azure';
 import { CategoryDot } from './category-selector';
@@ -14,12 +15,6 @@ import { Icons } from './ui/icons';
 import { ChatBox } from './chatbox';
 import { URLBox } from './ui/url-box';
 
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from './ui/sheet';
 import {
   Card,
   CardContent,
@@ -35,12 +30,8 @@ import {
 } from './ui/tabs';
 import { Label } from './ui/label';
 
-export default function Sidebar({ activeElement }: { activeElement: Item | null }) {
-  const [open, setOpen] = useState(true);
+export default function ServicePage({ activeElement }: { activeElement: Item }) {
   const isMobile = useMobile();
-  const navigate = useRouter();
-
-  if (!activeElement) return null;
 
   function toProperCase(text: string): string {
     return text
@@ -67,30 +58,29 @@ export default function Sidebar({ activeElement }: { activeElement: Item | null 
   };
 
   return (
-    <Sheet
-      open={open}
-      onOpenChange={() => {
-        setOpen(false);
-        setTimeout(() => {
-          navigate.replace('/');
-        }, 300);
-      }}
-    >
-      <SheetContent aria-describedby={undefined} className="service-sheet w-full overflow-y-auto p-4 sm:max-w-[720px] sm:p-7">
-        <SheetHeader className="text-left">
+    <main className="service-page mx-auto max-w-[1440px] px-4 pb-12 sm:px-8 lg:px-12">
+      <div className="border-b py-3"><Header /></div>
+      <Link href="/" className="my-3 inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft size={16} />Azure Periodic Table</Link>
+      <header className="space-y-3 pb-6">
           <div className="flex items-center gap-2 text-sm text-muted-foreground"><CategoryDot category={activeElement.category} />{activeElement.category}</div>
           <div className="flex items-center gap-3 pr-7">
             <Image width={34} height={34} alt="" src={`${prefix}${activeElement.icon}`} />
-            <SheetTitle className="text-3xl font-semibold tracking-tight">{toProperCase(activeElement.name)}</SheetTitle>
+            <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">{toProperCase(activeElement.name)}</h1>
           </div>
-          <p className="pt-1 text-sm leading-relaxed">{summary}</p>
-          {remainingDescription && <details className="text-sm text-muted-foreground">
+          <p className="max-w-3xl pt-1 leading-relaxed">{summary}</p>
+          {remainingDescription && <details className="max-w-3xl text-sm text-muted-foreground">
             <summary className="w-fit cursor-pointer underline underline-offset-2">More about this service</summary>
             <p className="mt-1 leading-relaxed">{remainingDescription}</p>
           </details>}
-        </SheetHeader>
-        <section aria-labelledby="naming-heading" className="my-4 rounded-xl border bg-muted p-4">
-          <h3 id="naming-heading" className="mb-3 text-sm font-semibold">Naming rules</h3>
+        <div className="flex flex-wrap items-center gap-2">
+          {activeElement.learnUrl && <URLBox href={activeElement.learnUrl} text="Microsoft Learn" />}
+          {activeElement.pricingReferenceUrl && <URLBox href={activeElement.pricingReferenceUrl} text="Pricing" />}
+          {activeElement.resource && activeElement.entity && <CopyBox text={`${activeElement.resource}/${activeElement.entity}`} />}
+        </div>
+      </header>
+      <div className="grid gap-6 border-t pt-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <section aria-labelledby="naming-heading" className="min-w-0 self-start rounded-xl border bg-muted p-5 lg:col-start-2 lg:row-start-1">
+          <h2 id="naming-heading" className="mb-3 text-sm font-semibold">Naming rules</h2>
           <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
             <div><dt>Abbreviation</dt><dd><CopyBox text={activeElement.slug} /></dd></div>
             <div><dt>Length</dt><dd className="font-mono">{activeElement.length}</dd></div>
@@ -98,12 +88,7 @@ export default function Sidebar({ activeElement }: { activeElement: Item | null 
             <div><dt>Uniqueness scope</dt><dd>{activeElement.scope || 'See service documentation'}</dd></div>
           </dl>
         </section>
-        <div className="mb-4 flex flex-wrap items-center gap-2">
-          {activeElement.learnUrl && <URLBox href={activeElement.learnUrl} text="Microsoft Learn" />}
-          {activeElement.pricingReferenceUrl && <URLBox href={activeElement.pricingReferenceUrl} text="Pricing" />}
-          {activeElement.resource && activeElement.entity && <CopyBox text={`${activeElement.resource}/${activeElement.entity}`} />}
-        </div>
-        <Tabs defaultValue="code">
+        <Tabs defaultValue="code" className="min-w-0 lg:col-start-1 lg:row-start-1">
           <TabsList aria-label="Service details" className="service-sections">
             <TabsTrigger value="code">Code</TabsTrigger>
             <TabsTrigger value="chat">Ask</TabsTrigger>
@@ -367,7 +352,7 @@ export default function Sidebar({ activeElement }: { activeElement: Item | null 
         )}
           </TabsContent>
         </Tabs>
-      </SheetContent>
-    </Sheet>
+      </div>
+    </main>
   );
 }

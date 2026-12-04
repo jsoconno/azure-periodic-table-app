@@ -16,7 +16,7 @@ export default function PeriodicTable({ matches }: { matches: Set<string> }) {
           </>;
           const style = { gridColumn: column + 1, gridRow: row + 1, '--category': categoryColors[item.category] } as CSSProperties;
           return matches.has(item.id)
-            ? <Link key={item.id} prefetch={false} scroll={false} href={`/resource/${item.id}`} aria-label={`${item.name}, ${item.slug}, ${item.category}`} title={`${item.name} · ${item.slug} · ${item.length} characters · ${item.category}`} style={style} className="service-tile">{content}</Link>
+            ? <Link key={item.id} prefetch={false} href={`/resource/${item.id}`} aria-label={`${item.name}, ${item.slug}, ${item.category}`} title={`${item.name} · ${item.slug} · ${item.length} characters · ${item.category}`} style={style} className="service-tile">{content}</Link>
             : <div key={item.id} aria-hidden="true" className="service-tile tile-muted" style={style}>{content}</div>;
         }))}
       </div>

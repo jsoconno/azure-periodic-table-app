@@ -82,7 +82,7 @@ a.service-tile:hover, a.service-tile:focus-visible { @apply border-foreground sh
 .tile-muted { opacity: .24; }
 .service-list { @apply divide-y rounded-xl border px-3; }
 .service-row { @apply flex min-h-14 items-center gap-3 rounded-sm px-1 py-2 hover:bg-muted; }
-.service-sheet dt { @apply mb-1 text-xs text-muted-foreground; }
+.service-page dt { @apply mb-1 text-xs text-muted-foreground; }
 .service-sections { @apply flex w-full flex-wrap justify-start gap-1 border-b bg-background p-0 pb-2; }
 .service-sections > button { @apply min-h-11 px-2 sm:px-4; }
 .service-sections > button[data-state=active] { @apply bg-primary text-primary-foreground; }

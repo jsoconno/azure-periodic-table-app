@@ -26,16 +26,26 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
   const search = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const pathname = usePathname();
-  const lastTrigger = useRef<HTMLElement | null>(null);
+  const returnPoint = useRef<{ href?: string; y: number; x: number } | null>(null);
+  const gridViewport = () => document.querySelector<HTMLElement>('[aria-label="Periodic table of Azure services"]');
+  function rememberPosition(href?: string) {
+    returnPoint.current = { href, y: window.scrollY, x: gridViewport()?.scrollLeft ?? 0 };
+  }
   useEffect(() => {
-    if (pathname === '/' && lastTrigger.current?.isConnected) {
-      lastTrigger.current.focus({ preventScroll: true });
-      lastTrigger.current = null;
-    }
+    const point = returnPoint.current;
+    if (pathname !== '/' || !point) return;
+    const target = point.href ? document.querySelector<HTMLElement>(`a[href="${CSS.escape(point.href)}"]`) : search.current;
+    const viewport = gridViewport();
+    if (viewport) viewport.scrollLeft = point.x;
+    window.scrollTo(0, point.y);
+    target?.focus({ preventScroll: true });
+    returnPoint.current = null;
   }, [pathname]);
   const mobile = useMobile();
   const view = preferredView ?? (mobile ? 'List' : 'Table');
   const { toggleFullScreen, isFullScreen } = useFullScreen();
+  if (pathname !== '/') return children;
+
   const term = query.trim().toLowerCase();
   const matches = services.filter(item => (!category || item.category === category) &&
     [item.name, item.id, item.slug, item.entity].some(value => value?.toLowerCase().includes(term)));
@@ -48,7 +58,6 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
 
   return (
     <main className="mx-auto max-w-[1680px] px-4 pb-10 sm:px-8 lg:px-12">
-      {children}
       {!isFullScreen && <>
         <div className="border-b py-3"><Header /></div>
         <div className="flex flex-wrap items-end justify-between gap-4 py-6 sm:py-9">
@@ -65,7 +74,7 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
       <section aria-label="Service directory" onClickCapture={event => {
         if (event.target instanceof Element) {
           const link = event.target.closest<HTMLAnchorElement>('a[href^="/resource/"]');
-          if (link) lastTrigger.current = link;
+          if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) rememberPosition(link.pathname);
         }
       }}>
         <div className="flex flex-wrap items-center gap-2 border-y py-3">
@@ -74,8 +83,8 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
             <span className="sr-only">Search Azure resources</span>
             <input ref={search} type="search" value={query} onChange={e => setQuery(e.target.value)} onKeyDown={e => {
               if (e.key === 'Enter' && matches.length === 1) {
-                lastTrigger.current = search.current;
-                router.push(`/resource/${matches[0].id}`, { scroll: false });
+                rememberPosition();
+                router.push(`/resource/${matches[0].id}`);
               }
               if (e.key === 'Escape') setQuery('');
             }} className="h-full min-w-0 flex-1 bg-transparent text-base" placeholder="Search Azure resources..." />
@@ -96,7 +105,7 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
         </div>
         {!matches.length && view === 'List' && <div className="rounded-xl border bg-muted px-5 py-10 text-center"><h2 className="font-semibold">No matching services</h2><p className="mt-1 text-sm text-muted-foreground">Try another name, abbreviation, or category.</p></div>}
         {view === 'List' && matches.length > 0 && <ul aria-label="Matching services" className="service-list">
-          {matches.map(item => <li key={item.id}><Link prefetch={false} scroll={false} href={`/resource/${item.id}`} className="service-row">
+          {matches.map(item => <li key={item.id}><Link prefetch={false} href={`/resource/${item.id}`} className="service-row">
             <Image src={item.icon} alt="" width={24} height={24} className="h-6 w-6 object-contain" />
             <span className="min-w-0 flex-1"><span className="block font-medium capitalize">{item.name}</span><span className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground"><CategoryDot category={item.category}/>{item.category}</span></span>
             <code className="rounded-md bg-secondary px-2 py-1 text-xs">{item.slug}</code><ChevronRight size={15} aria-hidden="true" />

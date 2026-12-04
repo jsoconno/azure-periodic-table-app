@@ -1,5 +1,5 @@
 import { columns } from '@/app/data/azure';
-import Sidebar from '@/components/sidebar';
+import ServicePage from '@/components/service-page';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { notFound } from 'next/navigation';
@@ -8,6 +8,18 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return columns.flatMap(column => column.items.map(({ id }) => ({ id })));
+}
+
+const services = columns.flatMap(column => column.items);
+type RouteProps = { params: Promise<{ id: string }> };
+
+export async function generateMetadata({ params }: RouteProps) {
+  const { id } = await params;
+  const service = services.find(item => item.id === id);
+  if (!service) notFound();
+  const name = service.name.replace(/\b\w/g, letter => letter.toUpperCase());
+  const title = `${name} | Azure Periodic Table by Infracodebase`;
+  return { title, description: service.description, openGraph: { title, description: service.description } };
 }
 
 async function readExample(id: string, directory: string, extension: string) {
@@ -19,14 +31,14 @@ async function readExample(id: string, directory: string, extension: string) {
   }
 }
 
-export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+export default async function Page({ params }: RouteProps) {
   const { id } = await params;
-  const service = columns.flatMap(column => column.items).find(item => item.id === id);
+  const service = services.find(item => item.id === id);
   if (!service) notFound();
   const [terraformCode, bicepCode, armCode] = await Promise.all([
     readExample(service.id, 'terraform', '.tf'),
     readExample(service.id, 'bicep', '.bicep'),
     readExample(service.id, 'arm', '.json'),
   ]);
-  return <Sidebar activeElement={{ ...service, terraformCode, bicepCode, armCode }} />;
+  return <ServicePage activeElement={{ ...service, terraformCode, bicepCode, armCode }} />;
 }
