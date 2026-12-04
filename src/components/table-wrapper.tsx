@@ -18,6 +18,7 @@ import { CategoryDot, CategorySelector } from './category-selector';
 import PeriodicTable from './periodic-table';
 import { Share } from './share';
 import { Download } from './download';
+import { ConnectAgent } from './connect-agent';
 import { Icons } from './ui/icons';
 
 const services = columns.flatMap(group => group.items).sort((a, b) => a.name.localeCompare(b.name));
@@ -85,7 +86,7 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
         }
       }}>
         <div className="flex flex-wrap items-center gap-2 pb-4 pt-1">
-          <div className="flex h-11 min-w-0 basis-[calc(100%-6.25rem)] items-center gap-2 rounded-lg border border-input bg-muted px-3 focus-within:ring-2 focus-within:ring-ring sm:basis-auto sm:min-w-[15rem] sm:flex-1">
+          <div className="flex h-11 min-w-0 basis-[calc(100%-11rem)] items-center gap-2 rounded-lg border border-input bg-muted px-3 focus-within:ring-2 focus-within:ring-ring sm:basis-auto sm:min-w-[15rem] sm:flex-1">
             <Search className="pointer-events-none shrink-0" size={17} aria-hidden="true" />
             <label htmlFor="service-search" className="sr-only">Search Azure resources</label>
             <Input id="service-search" ref={search} type="search" value={query} onChange={e => setQuery(e.target.value)} onKeyDown={e => {
@@ -106,7 +107,7 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
             })}
           </div>
           <Button variant="outline" size="icon" type="button" onClick={toggleFullScreen} aria-label={isFullScreen ? 'Exit fullscreen' : 'Enter fullscreen'} className="hidden h-11 w-11 items-center justify-center rounded-lg border md:flex">{isFullScreen ? <Shrink size={16}/> : <Expand size={16}/>}</Button>
-          <div className="order-1 flex items-center gap-1 sm:order-none"><Share /><Download /></div>
+          <div className="order-1 flex items-center gap-1 sm:order-none"><ConnectAgent /><Share /><Download /></div>
         </div>
         {!matches.length && view === 'List' && <div className="rounded-xl border bg-muted px-5 py-10 text-center"><h2 className="font-semibold">No matching services</h2><p className="mt-1 text-sm text-muted-foreground">Try another name, abbreviation, or category.</p></div>}
         {view === 'List' && matches.length > 0 && <ul aria-label="Matching services" className="service-list">
