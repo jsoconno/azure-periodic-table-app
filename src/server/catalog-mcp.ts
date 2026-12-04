@@ -13,7 +13,9 @@ function result(data: Record<string, unknown>) {
   return { structuredContent: data, content: [{ type: 'text' as const, text: JSON.stringify(data) }] };
 }
 
-export function createCatalogServer() {
+type CatalogTool = 'search_resources' | 'get_resource';
+
+export function createCatalogServer(onLookup: (tool: CatalogTool) => void) {
   const server = new McpServer({ name: 'azure-periodic-table', version: '1.0.0' });
   server.registerTool('search_resources', {
     description: 'Find Azure catalog entries by name, abbreviation, category or ARM type. Use a returned id with get_resource.',
@@ -29,6 +31,7 @@ export function createCatalogServer() {
         words.every(w => searchable.includes(w)) ? 1 : 0;
       return { item, score };
     }).filter(row => row.score).sort((a, b) => b.score - a.score || a.item.name.localeCompare(b.item.name));
+    onLookup('search_resources');
     return result({ total: ranked.length, matches: ranked.slice(0, limit).map(({ item }) => ({
       id: item.id, name: item.name, category: item.category, abbreviation: item.slug, url: page(item.id),
     })) });
@@ -48,6 +51,7 @@ export function createCatalogServer() {
     const clouds = networking?.clouds ?? {};
     const records = cloud ? { [cloud]: clouds[cloud] ?? [] } : clouds;
     const exampleCode = example && !/^(Retired|Discontinued)/.test(item.lifecycle ?? '') ? await readExample(item.id, example) : '';
+    onLookup('get_resource');
     return result({
       id, name: item.name, category: item.category, description: item.description,
       armType: [item.resource, item.entity].filter(Boolean).join('/'), url: page(id),

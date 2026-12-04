@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { track } from '@vercel/analytics';
 import { Plug } from 'lucide-react';
 import { Button } from './ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
@@ -17,7 +18,10 @@ function Snippet({ label, text }: { label: string; text: string }) {
 
 export function ConnectAgent() {
   const [endpoint, setEndpoint] = useState(productionEndpoint);
-  return <Dialog onOpenChange={open => { if (open) setEndpoint(new URL('/api/mcp', window.location.origin).href); }}>
+  return <Dialog onOpenChange={open => { if (open) {
+    setEndpoint(new URL('/api/mcp', window.location.origin).href);
+    track('MCP setup opened');
+  } }}>
     <DialogTrigger asChild><Button variant="secondary" className="h-11 gap-2 px-2.5 lg:px-3"><Plug size={16} /><span className="lg:hidden">MCP</span><span className="hidden lg:inline">Connect AI</span></Button></DialogTrigger>
     <DialogContent className="max-h-[85dvh] w-[calc(100%-2rem)] overflow-y-auto sm:max-w-lg">
       <DialogHeader><DialogTitle>Connect your AI to the table</DialogTitle>
