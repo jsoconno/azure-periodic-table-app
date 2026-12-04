@@ -31,13 +31,9 @@ const URLBox: React.FC<URLBoxProps> = ({ href, text, className, icon, size = 'sm
     className
   );
 
-  const handleClick = () => {
-    window.open(href, '_blank', 'noopener,noreferrer');
-  };
-
   return (
     <span className="inline-flex items-center">
-      <a onClick={handleClick} className={boxClasses}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={boxClasses}>
         <span className="flex-grow">{text || href}</span>
         <span className={`ml-2 ${iconSize[size]}`}>{icon || <ExternalLink className={iconSize[size]} />}</span>
       </a>

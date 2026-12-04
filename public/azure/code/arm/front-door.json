@@ -96,7 +96,7 @@
           "patternsToMatch": [ "string" ],
           "routeConfiguration": {
             "@odata.type": "string"
-            // For remaining properties, see RouteConfiguration objects
+
           },
           "rulesEngine": {
             "id": "string"

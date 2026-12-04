@@ -4,8 +4,9 @@ on:
   pull_request:
     branches:
       - main
-    paths:
-      - 'src/**'
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -26,3 +27,8 @@ jobs:
       - name: Linting
         run: yarn run lint
 
+      - name: Test chat quotas
+        run: yarn test
+
+      - name: Build
+        run: yarn build

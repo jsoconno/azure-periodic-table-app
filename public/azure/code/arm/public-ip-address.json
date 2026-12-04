@@ -37,7 +37,7 @@
         "tag": "string"
       }
     ],
-    "linkedPublicIPAddress": { public-ip-address-object },
+    "linkedPublicIPAddress": {},
       "extendedLocation": {
         "name": "string",
         "type": "EdgeZone"
@@ -80,7 +80,7 @@
     "publicIPPrefix": {
       "id": "string"
     },
-    "servicePublicIPAddress": { public-ip-address-object },
+    "servicePublicIPAddress": {},
       "extendedLocation": {
         "name": "string",
         "type": "EdgeZone"

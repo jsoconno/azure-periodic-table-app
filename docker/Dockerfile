@@ -7,13 +7,14 @@ WORKDIR /usr/src/app
 COPY package.json yarn.lock ./
 
 # Install Node.js dependencies using Yarn
-RUN yarn install
+RUN yarn install --frozen-lockfile
 
 # Copy the rest of the application code to the container's working directory
 COPY . .
 
 # Run the build step for your application (if required)
-RUN yarn build
+RUN yarn build && chown -R node:node .next
+USER node
 
 # Expose port 3000 for your Node.js application
 EXPOSE 3000

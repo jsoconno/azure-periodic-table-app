@@ -48,7 +48,7 @@
           "properties": {
             "binding": {
               "type": "string"
-              // For remaining properties, see FunctionBinding objects
+
             },
             "inputs": [
               {
@@ -61,7 +61,7 @@
             }
           },
           "type": "string"
-          // For remaining properties, see FunctionProperties objects
+
         }
       }
     ],
@@ -75,13 +75,13 @@
           "partitionKey": "string",
           "serialization": {
             "type": "string"
-            // For remaining properties, see Serialization objects
+
           },
           "watermarkSettings": {
             "watermarkMode": "string"
           },
           "type": "string"
-          // For remaining properties, see InputProperties objects
+
         }
       }
     ],
@@ -98,11 +98,11 @@
         "properties": {
           "datasource": {
             "type": "string"
-            // For remaining properties, see OutputDataSource objects
+
           },
           "serialization": {
             "type": "string"
-            // For remaining properties, see Serialization objects
+
           },
           "sizeWindow": "int",
           "timeWindow": "string",

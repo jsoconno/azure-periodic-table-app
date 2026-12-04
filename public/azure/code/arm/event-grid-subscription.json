@@ -6,12 +6,12 @@
   "properties": {
     "deadLetterDestination": {
       "endpointType": "string"
-      // For remaining properties, see DeadLetterDestination objects
+
     },
     "deadLetterWithResourceIdentity": {
       "deadLetterDestination": {
         "endpointType": "string"
-        // For remaining properties, see DeadLetterDestination objects
+
       },
       "identity": {
         "type": "string",
@@ -21,7 +21,7 @@
     "deliveryWithResourceIdentity": {
       "destination": {
         "endpointType": "string"
-        // For remaining properties, see EventSubscriptionDestination objects
+
       },
       "identity": {
         "type": "string",
@@ -30,7 +30,7 @@
     },
     "destination": {
       "endpointType": "string"
-      // For remaining properties, see EventSubscriptionDestination objects
+
     },
     "eventDeliverySchema": "string",
     "expirationTimeUtc": "string",
@@ -39,7 +39,7 @@
         {
           "key": "string",
           "operatorType": "string"
-          // For remaining properties, see AdvancedFilter objects
+
         }
       ],
       "enableAdvancedFilteringOnArrays": "bool",

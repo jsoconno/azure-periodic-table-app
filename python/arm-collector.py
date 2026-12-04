@@ -1,3 +1,4 @@
+import json
 import re
 import os
 import requests
@@ -5,7 +6,7 @@ from bs4 import BeautifulSoup
 
 # Parameters
 template_type = "arm-template"  # Change to "arm" for ARM templates
-storage_location = "../public/code"  # Default storage location
+storage_location = "../public/azure/code"  # Default storage location
 
 # Constants
 HEADERS = {
@@ -32,6 +33,11 @@ def save_content(content, storage_location, file_name):
         return
 
     try:
+        json.loads(content)
+    except ValueError:
+        print(f"Skipping invalid JSON example for {file_name}")
+        return
+    try:
         os.makedirs(storage_location, exist_ok=True)
         full_path = os.path.join(storage_location, file_name)
         with open(full_path, 'w') as file:
@@ -44,14 +50,15 @@ print("Starting the script scraping script...")
 
 
 # Read the content of the data.ts file
-with open('../src/app/data.ts', 'r') as f:
+with open('../src/app/data/azure.ts', 'r') as f:
     tsx_content = f.read()
 
 # Define a pattern to match the entity objects, including the id
 pattern = re.compile(r"id: '(.*?)',.*?resource: '(.*?)',.*?entity: '(.*?)',", re.DOTALL)
 
 # Find all matches using the pattern
-matches = pattern.findall(tsx_content)
+matches = [match for record in re.split(r"(?=^\s*id: ')", tsx_content, flags=re.MULTILINE)
+           for match in pattern.findall(record)]
 
 # Iterate through the matches and process them
 for id, resource, entity in matches:

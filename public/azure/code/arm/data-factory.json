@@ -33,7 +33,7 @@
       "repositoryName": "string",
       "rootFolder": "string",
       "type": "string"
-      // For remaining properties, see FactoryRepoConfiguration objects
+
     }
   }
 }

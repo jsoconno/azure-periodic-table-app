@@ -19,6 +19,7 @@ resource symbolicname 'Microsoft.Logic/workflows@2019-05-01' = {
         ]
         openAuthenticationPolicies: {
           policies: {}
+        }
       }
       contents: {
         allowedCallerIpAddresses: [
@@ -28,6 +29,7 @@ resource symbolicname 'Microsoft.Logic/workflows@2019-05-01' = {
         ]
         openAuthenticationPolicies: {
           policies: {}
+        }
       }
       triggers: {
         allowedCallerIpAddresses: [
@@ -37,6 +39,7 @@ resource symbolicname 'Microsoft.Logic/workflows@2019-05-01' = {
         ]
         openAuthenticationPolicies: {
           policies: {}
+        }
       }
       workflowManagement: {
         allowedCallerIpAddresses: [
@@ -46,6 +49,7 @@ resource symbolicname 'Microsoft.Logic/workflows@2019-05-01' = {
         ]
         openAuthenticationPolicies: {
           policies: {}
+        }
       }
     }
     definition: any()

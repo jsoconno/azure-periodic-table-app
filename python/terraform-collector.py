@@ -1,7 +1,6 @@
 import re
 import os
 import requests
-import codecs
 import subprocess
 
 # Constants
@@ -10,17 +9,6 @@ NAMESPACE = "hashicorp"
 HEADERS = {
     'User-Agent': 'Mozilla/5.0'
 }
-
-def decode_escapes(s):
-    """
-    Decodes escape sequences like \n and \", handling errors gracefully.
-    """
-    try:
-        return codecs.decode(s, 'unicode_escape')
-    except Exception as e:
-        print(f"Error decoding escape sequences: {e}")
-        return s  # Return the original string if decoding fails
-
 
 def substitute_values(content, slug, substitutions):
     """
@@ -171,9 +159,6 @@ for cloud in cloud_platforms:
 
                     # Append tags if supported
                     content = append_tags_if_supported(markdown_content, content)
-
-                    # Decode escape sequences
-                    content = decode_escapes(content)
 
                     substitutions = {
                         "name": f'"{slug}${{local.naming_suffix}}"',

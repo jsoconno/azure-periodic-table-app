@@ -1,0 +1,7 @@
+.git
+.env
+.env.*
+.vercel
+.next
+node_modules
+python/venv

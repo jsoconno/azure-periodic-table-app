@@ -24,14 +24,14 @@
       "password": "string",
       "userName": "string",
       "type": "string"
-      // For remaining properties, see ConnectionInfo objects
+
     },
     "sourcePlatform": "string",
     "targetConnectionInfo": {
       "password": "string",
       "userName": "string",
       "type": "string"
-      // For remaining properties, see ConnectionInfo objects
+
     },
     "targetPlatform": "string"
   }

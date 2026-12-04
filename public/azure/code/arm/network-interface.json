@@ -146,7 +146,7 @@
                   "tag": "string"
                 }
               ],
-              "linkedPublicIPAddress": { public-ip-address-object },
+              "linkedPublicIPAddress": {},
               "migrationPhase": "string",
               "natGateway": {
                 "id": "string",
@@ -175,7 +175,7 @@
               "publicIPPrefix": {
                 "id": "string"
               },
-              "servicePublicIPAddress": { public-ip-address-object }
+              "servicePublicIPAddress": {}
             },
             "sku": {
               "name": "string",
@@ -364,7 +364,7 @@
                             "tag": "string"
                           }
                         ],
-                        "linkedPublicIPAddress": { public-ip-address-object },
+                        "linkedPublicIPAddress": {},
                         "migrationPhase": "string",
                         "natGateway": {
                           "id": "string",
@@ -393,7 +393,7 @@
                         "publicIPPrefix": {
                           "id": "string"
                         },
-                        "servicePublicIPAddress": { public-ip-address-object }
+                        "servicePublicIPAddress": {}
                       },
                       "sku": {
                         "name": "string",
@@ -544,7 +544,7 @@
                   },
                   "zones": [ "string" ]
                 },
-                "destinationNetworkInterfaceIPConfiguration": {
+                "destinationNetworkInterfaceIPConfiguration": {},
                 "destinationPort": "int"
               },
               "tags": {}
@@ -803,7 +803,7 @@
                       "tag": "string"
                     }
                   ],
-                  "linkedPublicIPAddress": { public-ip-address-object },
+                  "linkedPublicIPAddress": {},
                   "migrationPhase": "string",
                   "natGateway": {
                     "id": "string",
@@ -832,7 +832,7 @@
                   "publicIPPrefix": {
                     "id": "string"
                   },
-                  "servicePublicIPAddress": { public-ip-address-object }
+                  "servicePublicIPAddress": {}
                 },
                 "sku": {
                   "name": "string",

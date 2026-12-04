@@ -2,7 +2,8 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
 import { Item, columns } from '../app/data/azure';
 import PeriodicTable from '@/components/periodic-table';
 import Topbar from '@/components/topbar';
@@ -10,8 +11,7 @@ import { Categories } from '../app/constants';
 import useFullScreen from '@/custom-hooks/use-full-screen';
 import Header from '@/components/header';
 import { Icons } from '@/components/ui/icons';
-import { Label } from '@/components/ui/label';
-import useMobile from '@/custom-hooks/use-mobile';
+import { infracodebaseUrl } from '@/config';
 import { useRouter } from 'next/navigation';
 
 export default function TableWrapper({ children }: { children: JSX.Element }) {
@@ -20,37 +20,18 @@ export default function TableWrapper({ children }: { children: JSX.Element }) {
   const [textSearch, setTextSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState<Categories | null>(null);
   const { toggleFullScreen, isFullScreen } = useFullScreen();
-  const isMobile = useMobile();
 
   const navigate = useRouter();
 
-  // when there's one result left after user searches for an element, set that element as active element only if they hit enter
-  // to listen for keystroke it needs to be a usEffect
-  useEffect(() => {
-    function handleSearchEnter(e: KeyboardEvent) {
-      if (e.key === 'Enter') {
-        // filter elements by text search
-        const filteredElements = columns
-          .map((group) =>
-            group.items.filter(
-              (item) =>
-                item.name.toLowerCase().includes(textSearch.toLowerCase()) ||
-                item.slug.toLowerCase().includes(textSearch.toLowerCase())
-            )
-          )
-          .flat();
-
-        if (filteredElements.length === 1) {
-          // go to that element in the url
-          navigate.push(`/resource/${filteredElements[0].id}`);
-        }
-      }
-    }
-    window.addEventListener('keydown', handleSearchEnter);
-    return () => {
-      window.removeEventListener('keydown', handleSearchEnter);
-    };
-  }, [textSearch, navigate]);
+  function openSearchResult() {
+    const query = textSearch.trim().toLowerCase();
+    if (!query) return;
+    const matches = columns.flatMap(group => group.items).filter(item =>
+      (!activeCategory || item.category === activeCategory) &&
+      (item.name.toLowerCase().includes(query) || item.slug.toLowerCase().includes(query))
+    );
+    if (matches.length === 1) navigate.push(`/resource/${matches[0].id}`);
+  }
 
   return (
     <main
@@ -68,20 +49,27 @@ export default function TableWrapper({ children }: { children: JSX.Element }) {
                 <Icons.Azure className="h-12 w-12 md:h-16 md:w-16 self-center mr-4" />
                 <div className="flex flex-col">
                   <h1 className="md:text-4xl font-bold leading-tight tracking-tighter lg:leading-[1.1] text-2xl">
-                    The Azure Periodic Table
+                    Azure Periodic Table
                   </h1>
-                  <Label className="mt-2">
-                    {isMobile
-                      ? 'Supercharge your productivity in Azure.'
-                      : 'Bringing together core Azure content to supercharge your productivity.'}
-                  </Label>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    by Infracodebase
+                  </p>
+                  <a
+                    className="mt-2 inline-flex w-fit items-center gap-1 text-sm font-medium text-sky-700 underline decoration-sky-400/60 underline-offset-4 hover:decoration-current dark:text-sky-300"
+                    href={infracodebaseUrl('table')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Review infrastructure code with Infracodebase
+                    <ArrowUpRight aria-hidden="true" size={14} className="shrink-0" />
+                  </a>
                 </div>
               </div>
             </div>
           </>
         )}
 
-        <main
+        <section
           className={
             isFullScreen
               ? 'flex flex-col justify-center items-center w-full'
@@ -96,6 +84,7 @@ export default function TableWrapper({ children }: { children: JSX.Element }) {
             open={open}
             setActiveCategory={setActiveCategory}
             setOpen={setOpen}
+            openSearchResult={openSearchResult}
             setTextSearch={setTextSearch}
             toggleFullScreen={toggleFullScreen}
           />
@@ -108,7 +97,7 @@ export default function TableWrapper({ children }: { children: JSX.Element }) {
             setOpen={setOpen}
             zoomLevel={isFullScreen ? 2 : 0}
           />
-        </main>
+        </section>
       </div>
     </main>
   );

@@ -594,7 +594,7 @@ resource symbolicname 'Microsoft.Network/networkInterfaces@2023-04-01' = {
                     'string'
                   ]
                 }
-                destinationNetworkInterfaceIPConfiguration: {
+                destinationNetworkInterfaceIPConfiguration: {}
                 destinationPort: int
               }
               tags: {}

@@ -1,24 +1,19 @@
-import { ArrowsUpFromLine } from "lucide-react";
+export function infracodebaseUrl(placement: 'table' | 'code_examples') {
+  return `https://infracodebase.com/?utm_source=azure_periodic_table&utm_medium=referral&utm_campaign=${placement}`;
+}
 
 export const siteConfig = {
-  title: 'Onward Platforms',
+  title: 'Infracodebase',
   url: 'https://azureperiodictable.com/',
-  github: 'https://github.com/onwardplatforms/azure-periodic-table-app',
+  github: 'https://github.com/jsoconno/azure-periodic-table-app',
   twitter: 'https://twitter.com/reillyjodonnell',
   linkedin: 'https://www.linkedin.com/in/justin-o-connor-67376483/',
 };
 
-const twitterUsername = "Justin O'Connor";
-const encodedWebsite = encodeURIComponent(siteConfig.url);
-const encodedUsername = encodeURIComponent(twitterUsername);
-const hashtag = '%23AzurePeriodicTable';
-
 export const socialConfig = {
-  twitterUsername: 'reillyjodonnell',
-  linkedinUsername: 'justin-o-connor-67376483',
-  tweet: `Check%20out%20the%20Azure%20Resource%20Naming%20Convention%20Periodic%20Table!%20Created%20by%20${encodedUsername}%0A${encodedWebsite}%0A${hashtag}`,
+  tweet: encodeURIComponent('Azure Periodic Table by Infracodebase ' + siteConfig.url),
   twitter: 'https://twitter.com/intent/tweet?text=',
-  linkedin: `https://www.linkedin.com/shareArticle?mini=true&url=${siteConfig.url}`,
+  linkedin: 'https://www.linkedin.com/shareArticle?mini=true&url=' + encodeURIComponent(siteConfig.url),
 };
 
 export const colorConfig = {

@@ -96,7 +96,7 @@
                   "tag": "string"
                 }
               ],
-              "linkedPublicIPAddress": { public-ip-address-object },
+              "linkedPublicIPAddress": {},
               "migrationPhase": "string",
               "natGateway": {
                 "id": "string",
@@ -125,7 +125,7 @@
               "publicIPPrefix": {
                 "id": "string"
               },
-              "servicePublicIPAddress": { public-ip-address-object }
+              "servicePublicIPAddress": {}
             },
             "sku": {
               "name": "string",

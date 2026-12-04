@@ -16,6 +16,7 @@ import { Categories } from '@/app/constants';
 
 export default function Topbar({
   setTextSearch,
+  openSearchResult,
   toggleFullScreen,
   isFullScreen,
   setOpen,
@@ -23,7 +24,8 @@ export default function Topbar({
   activeCategory,
   setActiveCategory,
 }: {
-  setTextSearch: Function;
+  setTextSearch: (value: string) => void;
+  openSearchResult: () => void;
   toggleFullScreen: Function;
   isFullScreen: boolean;
   setOpen: Function;
@@ -39,7 +41,7 @@ export default function Topbar({
       </div>
 
       <div className="flex justify-center items-center w-full xl:w-auto">
-        <Search className="mx-2 flex-2" setTextSearch={setTextSearch} />
+        <Search openSearchResult={openSearchResult} className="mx-2 flex-2" setTextSearch={setTextSearch} />
         <div className="flex xl:hidden">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>

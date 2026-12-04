@@ -1,11 +1,11 @@
-# Azure Periodic Table
+# Azure Periodic Table by Infracodebase
 
 The Azure Periodic Table is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app). This application serves as an interactive and intuitive way to explore Azure resources. It offers details about each service, their naming restrictions and conventions, and provides useful code snippets in Terraform. Whether you are new to Azure or an experienced user, this project aims to be a helpful reference for managing and provisioning Azure resources.
 
 ## Pre-requisites
 
-- Node.js (v12.0.0 or higher)
-- npm (v6.0.0 or higher) or Yarn (v1.22.0 or higher)
+- Node.js 22.x
+- Yarn Classic 1.22.x
 
 If you don't have Yarn installed, you can install it by following the instructions on the official [Yarn website](https://classic.yarnpkg.com/en/docs/install), or install it via npm:
 
@@ -18,7 +18,7 @@ npm install -g yarn
 Before starting the server, install the necessary dependencies. Navigate to the project directory and run:
 
 ```bash
-yarn
+yarn install --frozen-lockfile
 ```
 
 ## Getting Started
@@ -81,3 +81,14 @@ docker run -d -p 3000:3000 <docker-imageid>
 ```bash
 docker ps -a
 ```
+
+
+## Service chat
+
+Set `OPENAI_API_KEY` in the server environment. For Vercel deployments, configure
+`UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for one shared Redis database.
+The API reserves capacity before contacting OpenAI. It admits five questions per
+visitor IP per clock minute and 20 per IP per UTC day. The OpenAI key’s monthly hard limit bounds total model spend.
+Each question is limited to 1,200 characters and each answer to 600 tokens.
+Chat returns HTTP 503 when it cannot check the shared counters. Loopback-only
+local development uses in-memory counters when Redis credentials are absent.

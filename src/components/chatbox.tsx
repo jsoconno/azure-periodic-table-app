@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -12,18 +12,20 @@ import { AnchorHTMLAttributes } from 'react';
 import { URLBox } from './ui/url-box';
 
 type ChatBoxProps = {
-  prompt: string;
+  serviceId: string;
 };
 
-export const ChatBox: React.FC<ChatBoxProps> = ({ prompt }) => {
+export const ChatBox: React.FC<ChatBoxProps> = ({ serviceId }) => {
   const [userInput, setUserInput] = useState<string>('');
   const [botResponse, setBotResponse] = useState<string>('');
-  const [requestCount, setRequestCount] = useState(0);
+  const [errorMessage, setErrorMessage] = useState('');
+  const pending = useRef<AbortController | null>(null);
+  useEffect(() => () => pending.current?.abort(), []);
   const [isLoading, setIsLoading] = useState(false);
   const [isStreaming, setIsStreaming] = useState(false);
   const [suggestionsVisible, setSuggestionsVisible] = useState(true);
 
-  const MAX_REQUESTS = 5;
+
 
   const questionSuggestions = [
     'What are the key features of this service?',
@@ -39,13 +41,10 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ prompt }) => {
   };
 
   const handleChatSubmit = async () => {
-    if (userInput.trim() === '') return;
-    if (requestCount >= MAX_REQUESTS) {
-      alert('You have reached the maximum number of requests.');
-      return;
-    }
-
-    setRequestCount(requestCount + 1);
+    if (!userInput.trim() || pending.current) return;
+    const controller = new AbortController();
+    pending.current = controller;
+    setErrorMessage('');
     setIsLoading(true);
     setIsStreaming(false);
     setBotResponse('');
@@ -57,71 +56,44 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ prompt }) => {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          model: 'gpt-4o',
-          messages: [
-            {
-              role: 'system',
-              content: prompt,
-            },
-            {
-              role: 'user',
-              content: userInput,
-            },
-          ],
-          temperature: 0.2,
-          max_tokens: 1000,
-          stream: true,
-        }),
+        signal: controller.signal,
+        body: JSON.stringify({ serviceId, question: userInput.trim() }),
       });
 
       if (!response.ok || !response.body) {
-        throw new Error(response.statusText);
+        const detail = await response.json().catch(() => null);
+        throw new Error(detail?.error || 'Chat is currently unavailable.');
       }
 
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder('utf-8');
-      let botMessageContent = '';
-
-      let doneReading = false;
+      const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+      let buffer = '';
+      let complete = false;
       setIsStreaming(true);
-      while (!doneReading) {
+      while (!complete) {
         const { value, done } = await reader.read();
-        if (done) break;
-
-        const chunkValue = decoder.decode(value);
-
-        const lines = chunkValue
-          .split(/\r?\n/)
-          .map((line) => line.trim())
-          .filter((line) => line !== '');
-
-        for (const line of lines) {
+        if (done) throw new Error('The reply was interrupted. Please try again.');
+        buffer += value;
+        const lines = buffer.split('\n');
+        buffer = lines.pop() || '';
+        for (const raw of lines) {
+          const line = raw.trim();
           if (line === 'data: [DONE]') {
-            doneReading = true;
+            complete = true;
             break;
           }
           if (line.startsWith('data: ')) {
-            const jsonStr = line.replace('data: ', '');
-            try {
-              const json = JSON.parse(jsonStr);
-              const content = json.choices[0].delta?.content;
-              if (content) {
-                botMessageContent += content;
-                setBotResponse(botMessageContent);
-              }
-            } catch (e) {
-              console.error('Error parsing JSON:', e);
-            }
+            const content = JSON.parse(line.slice(6)).choices?.[0]?.delta?.content;
+            if (typeof content === 'string') setBotResponse(previous => previous + content);
           }
         }
       }
+      setUserInput('');
     } catch (error) {
-      console.error('Error interacting with OpenAI API:', error);
+      if (!controller.signal.aborted) setErrorMessage(error instanceof Error ? error.message : 'Chat failed.');
     } finally {
+      pending.current = null;
       setIsLoading(false);
       setIsStreaming(false);
-      setUserInput('');
     }
   };
 
@@ -212,12 +184,15 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ prompt }) => {
           type="text"
           value={userInput}
           onChange={(e) => setUserInput(e.target.value)}
-          onKeyPress={handleKeyPress}
+          maxLength={1200}
+          aria-label="Ask about this Azure service"
+          onKeyDown={handleKeyPress}
           placeholder="Type your message..."
           disabled={isLoading}
         />
         <Button
           variant="secondary"
+          aria-label="Send question"
           onClick={handleChatSubmit}
           disabled={isLoading}
         >
@@ -225,6 +200,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ prompt }) => {
         </Button>
       </div>
 
+      {errorMessage && <p role="alert" className="text-sm">{errorMessage}</p>}
       {suggestionsVisible && (
         <div className="space-y-2">
           <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -258,6 +234,8 @@ export const ChatBox: React.FC<ChatBoxProps> = ({ prompt }) => {
           <CardContent>
             <div className="prose dark:prose-invert mt-6 space-y-6 w-full">
               <ReactMarkdown
+                skipHtml
+                disallowedElements={['img', 'input']}
                 remarkPlugins={[remarkGfm]}
                 components={components}
               >

@@ -34,7 +34,7 @@
     "inputSchema": "string",
     "inputSchemaMapping": {
       "inputSchemaMappingType": "string"
-      // For remaining properties, see InputSchemaMapping objects
+
     },
     "minimumTlsVersionAllowed": "string",
     "publicNetworkAccess": "string"

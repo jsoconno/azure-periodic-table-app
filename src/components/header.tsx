@@ -1,11 +1,12 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Button } from './ui/button';
 import { Icons } from './ui/icons';
-import { siteConfig } from '@/config';
+import { infracodebaseUrl, siteConfig } from '@/config';
 import { useTheme } from 'next-themes';
 import { themes } from '@/lib/utils';
 import { useState } from 'react';
-import { Sheet, SheetContent } from './ui/sheet';
+import { Sheet, SheetContent, SheetTitle } from './ui/sheet';
 
 export default function Header() {
   const { theme, setTheme } = useTheme();
@@ -13,7 +14,8 @@ export default function Header() {
   return (
     <nav className="flex w-full">
       <Sheet open={open} onOpenChange={() => setOpen((prev) => !prev)}>
-        <SheetContent>
+        <SheetContent aria-describedby={undefined}>
+          <SheetTitle className="sr-only">Navigation</SheetTitle>
           <div className="flex flex-col w-full justify-center items-center">
             <Link
               className="flex w-full my-2 justify-start items-center"
@@ -69,14 +71,13 @@ export default function Header() {
         </SheetContent>
       </Sheet>
 
-      <div className="flex justify-start items-center">
-        <Icons.Logo className="h-5 w-5 text-black dark:text-white mr-2" />
-        <span className="font-bold text-xl text-black dark:text-white">
-          {siteConfig.title}
-        </span>
-      </div>
+      <a href={infracodebaseUrl('table')} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-semibold">
+        <Image src="/infracodebase-light.svg" alt="" width={28} height={28} className="dark:hidden" />
+        <Image src="/infracodebase-dark.png" alt="" width={28} height={28} className="hidden dark:block" />
+        {siteConfig.title}
+      </a>
       <div className="flex ml-auto md:hidden">
-        <Button onClick={() => setOpen((prev) => !prev)} variant={'ghost'}>
+        <Button aria-label="Open navigation" onClick={() => setOpen((prev) => !prev)} variant={'ghost'}>
           <Icons.Menu className="h-5 w-5 fill-current" />
         </Button>
       </div>

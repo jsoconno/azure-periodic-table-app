@@ -16,7 +16,7 @@ export default function ConditionalLink({
 }: ConditionalLinkProps) {
   if (showLink) {
     return (
-      <Link href={href} {...props}>
+      <Link prefetch={false} href={href} {...props}>
         {children}
       </Link>
     );

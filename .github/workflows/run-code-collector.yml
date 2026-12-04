@@ -3,13 +3,11 @@ name: Update Code Snippets
 on:
   schedule:
     - cron: '0 0 * * 0'  # Runs every Sunday at midnight
-  pull_request:
-    branches:
-      - main
-    paths:
-      - 'python/**'
-  
   workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
 
 jobs:
   update-snippets:
@@ -21,7 +19,7 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v3
 
-    - name: Set up Python ${{ matrix.python-version }}
+    - name: Set up Python
       uses: actions/setup-python@v4
       with:
         python-version: 3.x
@@ -30,6 +28,8 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+    - uses: hashicorp/setup-terraform@v3
 
     - name: Execute terraform-collector.py
       run: python3 terraform-collector.py
@@ -44,14 +44,8 @@ jobs:
           echo "changed=true" >> $GITHUB_OUTPUT
         fi
 
-    - name: List changed files
-      id: list-changes
-      run: |
-        CHANGED_FILES=$(git diff --name-only HEAD | tr '\n' ' ')
-        echo "CHANGED_FILES=$CHANGED_FILES" >> $GITHUB_ENV
-
     - name: Commit and push
-      if: steps.git-diff.outputs.changed == 'true' && github.event_name != 'pull_request'
+      if: steps.git-diff.outputs.changed == 'true'
       run: |
         git config user.name "GitHub Action Bot"
         git config user.email "github.bot@onwardplatforms.com"
@@ -61,12 +55,11 @@ jobs:
         git push --force --set-upstream origin automated-code-snippet-update
 
     - name: Create pull request
-      if: github.event_name != 'pull_request'
+      if: steps.git-diff.outputs.changed == 'true'
       run: |
-        # Check if a PR already exists
-        if ! gh pr list --base main --head automated-code-snippet-update > /dev/null 2>&1; then
-          # Create a new PR
-          gh pr create --base main --head automated-code-snippet-update --title "Automated update of code snippets" --body "${{ env.CHANGED_FILES }}"
+        existing=$(gh pr list --base main --head automated-code-snippet-update --json number --jq 'length')
+        if [ "$existing" = 0 ]; then
+          gh pr create --base main --head automated-code-snippet-update --title "Update code snippets" --body "Refresh infrastructure examples from provider documentation."
         fi
       env:
         GH_TOKEN: ${{ github.token }}

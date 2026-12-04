@@ -5,7 +5,7 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import Script from 'next/script';
-import Head from 'next/head';
+import { Analytics } from '@vercel/analytics/next';
 import TableWrapper from '@/components/table-wrapper';
 
 declare global {
@@ -18,7 +18,9 @@ declare global {
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'The Azure Periodic Table',
+  title: 'Azure Periodic Table by Infracodebase',
+  metadataBase: new URL('https://www.azureperiodictable.com'),
+  openGraph: { title: 'Azure Periodic Table by Infracodebase', images: ['/periodic-table.png'] },
   description:
     'An essential resource for cloud developers, engineers, architects, and consultants seeking to understand Azure services. It provides links to Microsoft Learn documentation, examples of infrastructure as code using Terraform, Bicep, and ARM templates, as well as direct links to the Azure Portal for managing and deploying new resources.',
 };
@@ -29,41 +31,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" style={{ width: '100%' }}>
-      <Head>
-        <title>Azure Periodic Table</title>
-        <meta property="og:title" content="Azure Periodic Table" key="title" />
-        <meta
-          property="og:image"
-          content="https://azure-periodic-table.onwardplatforms.com/periodic-table.png"
-        />
-        <meta property="og:image:alt" content="The Azure Periodic Table" />
-        <meta
-          property="twitter:image"
-          content="https://azure-periodic-table.onwardplatforms.com/periodic-table.png"
-        />
-        <meta property="twitter:image:alt" content="The Azure Periodic Table" />
-      </Head>
-      <Script
-        async
-        strategy="afterInteractive"
-        src={`https://www.googletagmanager.com/gtag/js?id=${process.env.GA_TRACKING_ID}`}
-      />
-      <Script id="google-analytics" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){window.dataLayer.push(arguments);}
-          gtag('js', new Date());
-
-          gtag('config', ${process.env.GA_TRACKING_ID});
-        `}
-      </Script>
+    <html suppressHydrationWarning lang="en" style={{ width: '100%' }}>
       <body className={inter.className} style={{ width: '100%' }}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <TableWrapper>
             <>{children}</>
           </TableWrapper>
         </ThemeProvider>
+        <Analytics />
+        {process.env.GA_TRACKING_ID && /^G-[A-Z0-9]+$/.test(process.env.GA_TRACKING_ID) && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${process.env.GA_TRACKING_ID}`} />
+            <Script id="google-analytics">{`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${process.env.GA_TRACKING_ID}');`}</Script>
+          </>
+        )}
       </body>
     </html>
   );

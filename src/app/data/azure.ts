@@ -3033,7 +3033,7 @@ export const columns: ColumnType[] = [
         terraformUrl: '',
         restrictions: 'Alphanumerics, hyphens, spaces, and periods.',
         resource: 'Microsoft.Kusto',
-        entity: '/clusters/databases',
+        entity: 'clusters/databases',
         scope: 'cluster',
         icon: '/azure/icons/Data/Azure Data Explorer Cluster.png',
         terraformCode: ``,

@@ -11,6 +11,6 @@
     "capacity": "int",
     "name": "string"
   },
-  "kind": "string",
-  // For remaining properties, see environments objects
+  "kind": "string"
+
 }

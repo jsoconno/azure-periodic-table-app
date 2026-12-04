@@ -342,7 +342,7 @@
         "keyVaultNetworkAccess": "string",
         "keyVaultResourceId": "string"
       },
-      "customCATrustCertificates": [ object ],
+      "customCATrustCertificates": [],
       "defender": {
         "logAnalyticsWorkspaceResourceId": "string",
         "securityMonitoring": {

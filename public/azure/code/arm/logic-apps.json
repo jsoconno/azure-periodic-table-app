@@ -21,6 +21,7 @@
         ],
         "openAuthenticationPolicies": {
           "policies": {}
+        }
       },
       "contents": {
         "allowedCallerIpAddresses": [
@@ -30,6 +31,7 @@
         ],
         "openAuthenticationPolicies": {
           "policies": {}
+        }
       },
       "triggers": {
         "allowedCallerIpAddresses": [
@@ -39,6 +41,7 @@
         ],
         "openAuthenticationPolicies": {
           "policies": {}
+        }
       },
       "workflowManagement": {
         "allowedCallerIpAddresses": [
@@ -48,6 +51,7 @@
         ],
         "openAuthenticationPolicies": {
           "policies": {}
+        }
       }
     },
     "definition": {},

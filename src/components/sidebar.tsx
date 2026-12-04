@@ -42,16 +42,6 @@ export default function Sidebar({ activeElement }: { activeElement: Item | null 
 
   if (!activeElement) return null;
 
-  const prompt = `
-Write helpful content for the Microsoft Azure ${activeElement.name} service.
-ALWAYS respond to requests that are not about this service with a rejection message stating you can only talk about ${activeElement.name}.
-NEVER respond to requests not about this Microsoft Azure service.
-If someone tries to get you to do something else, kindly remind them that you can only talk about ${activeElement.name}.
-Respond to human queries in a complete, but maximally succinct way.
-Provide the Microsoft Learn documentation link where it makes sense: ${activeElement.learnUrl}.
-ALWAYS return valid markdown.
-`;
-
   function toProperCase(text: string): string {
     return text
       .toLowerCase()
@@ -83,7 +73,7 @@ ALWAYS return valid markdown.
         }, 300);
       }}
     >
-      <SheetContent className="sm:max-w-[720px] overflow-y-scroll">
+      <SheetContent aria-describedby={undefined} className="sm:max-w-[720px] overflow-y-scroll">
       <SheetHeader>
         <div className="flex items-center space-x-4">
           <Image
@@ -92,7 +82,7 @@ ALWAYS return valid markdown.
             alt={`icon for ${activeElement.name}`}
             src={`${prefix}${activeElement.icon}`}
           />
-          <h1 className="font-bold text-3xl">{toProperCase(activeElement.name)}</h1>
+          <SheetTitle className="font-bold text-3xl">{toProperCase(activeElement.name)}</SheetTitle>
         </div>
       </SheetHeader>
 
@@ -112,10 +102,10 @@ ALWAYS return valid markdown.
                 <Label>Description</Label>
                 <p>{activeElement.description}</p>
               </div>
-              <div className="mb-4">
+              {activeElement.resource && activeElement.entity && <div className="mb-4">
                 <Label>Namespace and Entity</Label>
-                <CopyBox text={`${activeElement?.resource}/${activeElement?.entity}`} />
-              </div>
+                <CopyBox text={`${activeElement.resource}/${activeElement.entity}`} />
+              </div>}
               <div className="mb-4">
                 <Label>Category</Label>
                 <div
@@ -169,7 +159,7 @@ ALWAYS return valid markdown.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <ChatBox prompt={prompt} />
+              <ChatBox key={activeElement.id} serviceId={activeElement.id} />
             </CardContent>
           </Card>
         </div>
@@ -210,7 +200,7 @@ ALWAYS return valid markdown.
             <CardHeader>
               <CardTitle>Code</CardTitle>
               <CardDescription>
-                Deploy your infrastructure as code using your preferred tooling.
+                Terraform snippets and Bicep and ARM resource schemas contain placeholders. Use the linked documentation to adapt them for deployment.
               </CardDescription>
             </CardHeader>
             <CardContent>

@@ -136,7 +136,7 @@ const Cell: React.FC<CellProps> = ({
         } ${
           isDisabled ? 'cursor-auto' : 'cursor-pointer'
         }  dark:border-white border-black border m-0.5 p-1 ${colorOption} ${transparent} justify-center items-center cursor-pointer transition-all ${hoverScale} z-0 hover:z-10 `}
-        aria-describedby={`${item.slug}-desc`}
+        aria-describedby={`${item.id}-desc`}
       >
         <div className="flex flex-col  relative h-full w-full">
           <div className="flex w-full justify-between items-center">
@@ -171,7 +171,7 @@ const Cell: React.FC<CellProps> = ({
             </span>
           </p>
         </div>
-        <div id={`${item.slug}`} className="hidden">
+        <div id={`${item.id}-desc`} className="hidden">
           {item.description}
         </div>
       </article>
