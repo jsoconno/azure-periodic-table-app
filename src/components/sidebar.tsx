@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 import type { Item } from '@/app/data/azure';
-import { categoryData } from './periodic-table';
+import { CategoryDot } from './category-selector';
 import { prefix } from '@/prefix';
 import useMobile from '@/custom-hooks/use-mobile';
 import CodeSnippet from './code-snippet';
@@ -50,6 +50,9 @@ export default function Sidebar({ activeElement }: { activeElement: Item | null 
       .join(' ');
   }
 
+  const summary = activeElement.description.match(/^.*?[.!?](?=\s+[A-Z])/)?.[0] || activeElement.description;
+  const remainingDescription = activeElement.description.slice(summary.length).trim();
+
   const hasPrivateEndpointData = (element: Item) => {
     const { dnsConfiguration } = element;
     if (!dnsConfiguration) return false;
@@ -73,76 +76,41 @@ export default function Sidebar({ activeElement }: { activeElement: Item | null 
         }, 300);
       }}
     >
-      <SheetContent aria-describedby={undefined} className="sm:max-w-[720px] overflow-y-scroll">
-      <SheetHeader>
-        <div className="flex items-center space-x-4">
-          <Image
-            width={44}
-            height={44}
-            alt={`icon for ${activeElement.name}`}
-            src={`${prefix}${activeElement.icon}`}
-          />
-          <SheetTitle className="font-bold text-3xl">{toProperCase(activeElement.name)}</SheetTitle>
+      <SheetContent aria-describedby={undefined} className="service-sheet w-full overflow-y-auto p-4 sm:max-w-[720px] sm:p-7">
+        <SheetHeader className="text-left">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground"><CategoryDot category={activeElement.category} />{activeElement.category}</div>
+          <div className="flex items-center gap-3 pr-7">
+            <Image width={34} height={34} alt="" src={`${prefix}${activeElement.icon}`} />
+            <SheetTitle className="text-3xl font-semibold tracking-tight">{toProperCase(activeElement.name)}</SheetTitle>
+          </div>
+          <p className="pt-1 text-sm leading-relaxed">{summary}</p>
+          {remainingDescription && <details className="text-sm text-muted-foreground">
+            <summary className="w-fit cursor-pointer underline underline-offset-2">More about this service</summary>
+            <p className="mt-1 leading-relaxed">{remainingDescription}</p>
+          </details>}
+        </SheetHeader>
+        <section aria-labelledby="naming-heading" className="my-4 rounded-xl border bg-muted p-4">
+          <h3 id="naming-heading" className="mb-3 text-sm font-semibold">Naming rules</h3>
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+            <div><dt>Abbreviation</dt><dd><CopyBox text={activeElement.slug} /></dd></div>
+            <div><dt>Length</dt><dd className="font-mono">{activeElement.length}</dd></div>
+            <div><dt>Allowed characters</dt><dd>{activeElement.restrictions}</dd></div>
+            <div><dt>Uniqueness scope</dt><dd>{activeElement.scope || 'See service documentation'}</dd></div>
+          </dl>
+        </section>
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          {activeElement.learnUrl && <URLBox href={activeElement.learnUrl} text="Microsoft Learn" />}
+          {activeElement.pricingReferenceUrl && <URLBox href={activeElement.pricingReferenceUrl} text="Pricing" />}
+          {activeElement.resource && activeElement.entity && <CopyBox text={`${activeElement.resource}/${activeElement.entity}`} />}
         </div>
-      </SheetHeader>
-
-
-
-        {/* General Card */}
-        <div className="my-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>General</CardTitle>
-              <CardDescription>
-                General information about the service.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="mb-4">
-                <Label>Description</Label>
-                <p>{activeElement.description}</p>
-              </div>
-              {activeElement.resource && activeElement.entity && <div className="mb-4">
-                <Label>Namespace and Entity</Label>
-                <CopyBox text={`${activeElement.resource}/${activeElement.entity}`} />
-              </div>}
-              <div className="mb-4">
-                <Label>Category</Label>
-                <div
-                  className={`flex items-center py-1 px-2 w-fit rounded my-2 text-white ${
-                    categoryData.find((item) => item.name === activeElement.category)?.color
-                  }`}
-                >
-                  {activeElement.category}
-                </div>
-              </div>
-              <div className="mb-4">
-                <Label>References</Label>
-                <div className="flex flex-wrap">
-                  {activeElement?.learnUrl && (
-                    <URLBox
-                      href={activeElement.learnUrl}
-                      text={isMobile ? 'Learn' : 'Microsoft Learn'}
-                      size="md"
-                      className="mr-4 mb-2"
-                      icon={<Icons.Microsoft width={20} height={20} />}
-                    />
-                  )}
-                  {activeElement?.pricingReferenceUrl && (
-                    <URLBox
-                      href={activeElement.pricingReferenceUrl}
-                      text={isMobile ? 'Cost' : 'Resource Cost'}
-                      size="md"
-                      className="mr-4 mb-2"
-                      icon={<Icons.Microsoft width={20} height={20} />}
-                    />
-                  )}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
+        <Tabs defaultValue="code">
+          <TabsList aria-label="Service details" className="service-sections">
+            <TabsTrigger value="code">Code</TabsTrigger>
+            <TabsTrigger value="chat">Ask</TabsTrigger>
+            <TabsTrigger value="utilities">Utilities</TabsTrigger>
+            {hasPrivateEndpointData(activeElement) && <TabsTrigger value="endpoints">Private endpoints</TabsTrigger>}
+          </TabsList>
+          <TabsContent value="chat" forceMount className="data-[state=inactive]:hidden">
         {/* Chat Card */}
         <div className="my-6">
           <Card>
@@ -164,43 +132,15 @@ export default function Sidebar({ activeElement }: { activeElement: Item | null 
           </Card>
         </div>
 
-        {/* Naming Card */}
-        <div className="my-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Naming</CardTitle>
-              <CardDescription>
-                The conventions, rules, and restrictions for naming this service.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="mb-4">
-                <Label>Naming Convention</Label>
-                <CopyBox text={activeElement.slug} />
-              </div>
-              <div className="mb-4">
-                <Label>Length</Label>
-                <p>{activeElement?.length}</p>
-              </div>
-              <div className="mb-4">
-                <Label>Valid Characters</Label>
-                <p>{activeElement?.restrictions}</p>
-              </div>
-              <div className="mb-4">
-                <Label>Scope</Label>
-                <p>{activeElement?.scope}</p>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
+          </TabsContent>
+          <TabsContent value="code">
         {/* Code Card */}
         <div className="my-6">
           <Card>
             <CardHeader>
               <CardTitle>Code</CardTitle>
               <CardDescription>
-                Terraform snippets and Bicep and ARM resource schemas contain placeholders. Use the linked documentation to adapt them for deployment.
+                Choose a language. Replace placeholders before deployment.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -251,7 +191,8 @@ export default function Sidebar({ activeElement }: { activeElement: Item | null 
           </Card>
         </div>
 
-        {/* Utilities Card */}
+          </TabsContent>
+          <TabsContent value="utilities">
         <div className="my-6">
           <Card>
             <CardHeader>
@@ -290,7 +231,8 @@ export default function Sidebar({ activeElement }: { activeElement: Item | null 
           </Card>
         </div>
 
-        {/* Private Endpoints Card */}
+          </TabsContent>
+          <TabsContent value="endpoints">
         {hasPrivateEndpointData(activeElement) && (
           <div className="my-6">
             <Card>
@@ -423,6 +365,8 @@ export default function Sidebar({ activeElement }: { activeElement: Item | null 
             </Card>
           </div>
         )}
+          </TabsContent>
+        </Tabs>
       </SheetContent>
     </Sheet>
   );

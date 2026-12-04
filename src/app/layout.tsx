@@ -3,7 +3,7 @@
 import { ThemeProvider } from '@/components/theme-provider';
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { DM_Sans, JetBrains_Mono } from 'next/font/google';
 import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/next';
 import TableWrapper from '@/components/table-wrapper';
@@ -15,7 +15,8 @@ declare global {
   }
 }
 
-const inter = Inter({ subsets: ['latin'] });
+const sans = DM_Sans({ subsets: ['latin'], display: 'swap' });
+const mono = JetBrains_Mono({ subsets: ['latin'], display: 'swap', variable: '--font-code' });
 
 export const metadata: Metadata = {
   title: 'Azure Periodic Table by Infracodebase',
@@ -32,7 +33,7 @@ export default function RootLayout({
 }) {
   return (
     <html suppressHydrationWarning lang="en" style={{ width: '100%' }}>
-      <body className={inter.className} style={{ width: '100%' }}>
+      <body className={`${sans.className} ${mono.variable}`} style={{ width: '100%' }}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <TableWrapper>
             <>{children}</>

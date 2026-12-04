@@ -1,45 +1,34 @@
-/* src/components/category-selector.tsx */
-
 import { Categories } from '@/app/constants';
 
-export type CategoryData = {
-  name: Categories;
-  color: string;
-}[];
-
-export const CategorySelector = ({
-  activeCategory,
-  setActiveCategory,
-  categoryData,
-}: {
-  activeCategory: Categories | null;
-  setActiveCategory: Function;
-  categoryData: CategoryData;
-}) => {
-  return (
-    <div className="hidden xl:flex flex-shrink flex-wrap overflow-hidden xl:flex-col  w-auto text-white mx-auto">
-      {categoryData.map((item, i) => {
-        const isActive =
-          activeCategory === null || activeCategory === item.name;
-        return (
-          <div
-            key={i}
-            className={` flex-row-reverse flex-wrap md:flex-row lg:flex-nowrap lg:flex items-center dark:text-white text-stone-800 justify-end cursor-pointer filter transition-colors ${
-              isActive ? 'brightness-100' : 'brightness-75'
-            }  hover:brightness-90`}
-            onClick={() =>
-              setActiveCategory((prev: string) =>
-                prev === item.name ? null : item.name
-              )
-            }
-          >
-            <span className="mr-2 whitespace-nowrap">{item.name}</span>
-            <div
-              className={`mx-1 lg:mx-0 w-6 h-6 rounded my-1 ${item.color}`}
-            ></div>
-          </div>
-        );
-      })}
-    </div>
-  );
+export const categoryColors: Record<Categories, string> = {
+  [Categories.GENERAL]: '#87929d',
+  [Categories.NETWORKING]: '#e66464',
+  [Categories.COMPUTEANDWEB]: '#e68b45',
+  [Categories.CONTAINERS]: '#dfb234',
+  [Categories.DATABASES]: '#96b93c',
+  [Categories.STORAGE]: '#38ae6b',
+  [Categories.AIANDML]: '#2da7ae',
+  [Categories.ANALYTICSANDIOT]: '#4f95d7',
+  [Categories.VIRTUALDESKTOP]: '#727ace',
+  [Categories.DEVTOOLS]: '#a278d1',
+  [Categories.INTEGRATION]: '#c276bd',
+  [Categories.MIGRATION]: '#ce78a1',
+  [Categories.MANAGEMENT]: '#da7890',
 };
+
+export function CategoryDot({ category }: { category: Categories }) {
+  return <span aria-hidden="true" className="inline-block h-2.5 w-2.5 shrink-0 rounded-sm" style={{ backgroundColor: categoryColors[category] }} />;
+}
+
+export function CategorySelector({ value, onChange }: { value: Categories | ''; onChange: (value: Categories | '') => void }) {
+  return (
+    <label className="flex items-center gap-2 rounded-lg border bg-background px-3 text-sm">
+      {value && <CategoryDot category={value} />}
+      <span className="sr-only">Filter by category</span>
+      <select value={value} onChange={event => onChange(event.target.value as Categories | '')} className="h-11 min-w-0 flex-1 bg-background pr-1 font-medium">
+        <option value="">All categories</option>
+        {Object.values(Categories).map(category => <option key={category}>{category}</option>)}
+      </select>
+    </label>
+  );
+}

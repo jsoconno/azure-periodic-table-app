@@ -4,73 +4,92 @@
 
 @layer base {
   :root {
+    color-scheme: light;
+
     --background: 0 0% 100%;
     --foreground: 240 10% 3.9%;
-
-    --card: 0 0% 100%;
+    --card: 0 0% 94%;
     --card-foreground: 240 10% 3.9%;
-
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 3.9%;
-
     --primary: 240 5.9% 10%;
     --primary-foreground: 0 0% 98%;
-
     --secondary: 240 4.8% 95.9%;
     --secondary-foreground: 240 5.9% 10%;
-
-    --muted: 240 4.8% 95.9%;
+    --muted: 240 4.8% 97%;
     --muted-foreground: 240 3.8% 46.1%;
-
     --accent: 240 4.8% 95.9%;
     --accent-foreground: 240 5.9% 10%;
-
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 359 100% 61%;   /* Accents/Red #FF383C */
     --destructive-foreground: 0 0% 98%;
-
+    --success: 135 59% 49%;        /* Accents/Green #34C759 */
+    --success-foreground: 0 0% 98%;
+    --warning: 48 100% 50%;        /* Accents/Yellow #FFCC00 */
+    --warning-foreground: 240 10% 4%;
     --border: 240 5.9% 90%;
     --input: 240 5.9% 90%;
-    --ring: 240 10% 3.9%;
-
-    --radius: 0.5rem;
+    --ring: 240 5.9% 10%;
+    --radius: 0.75rem;
+    --highlight-border: 208 100% 50%;   /* Accents/Blue #0088FF */
+    --highlight-background: 208 100% 50%;
   }
 
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
+    color-scheme: dark;
 
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 62.8% 30.6%;
+    --background: 210 11% 11%;   /* #191C1F */
+    --foreground: 210 10% 96%;   /* #F4F5F5 */
+    --card: 216 14% 14%;         /* #1F2329 — matches the composer surface */
+    --card-foreground: 210 10% 96%;
+    --popover: 216 17% 18%;      /* raised, a step above the card */
+    --popover-foreground: 210 10% 96%;
+    --primary: 210 10% 96%;      /* ink — white on dark */
+    --primary-foreground: 210 11% 11%;
+    --secondary: 218 15% 20%;
+    --secondary-foreground: 210 10% 96%;
+    --muted: 218 16% 17%;
+    --muted-foreground: 210 7% 65%; /* #A1A7AD */
+    --accent: 218 15% 20%;
+    --accent-foreground: 210 10% 96%;
+    --destructive: 359 100% 61%;   /* Accents/Red #FF383C */
     --destructive-foreground: 0 0% 98%;
-
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
+    --success: 135 59% 49%;        /* Accents/Green #34C759 */
+    --success-foreground: 0 0% 98%;
+    --warning: 48 100% 50%;        /* Accents/Yellow #FFCC00 */
+    --warning-foreground: 210 11% 11%;
+    --border: 218 14% 25%;
+    --input: 218 14% 25%;
+    --ring: 210 11% 70%;
+    --highlight-border: 208 100% 50%;   /* Accents/Blue #0088FF */
+    --highlight-background: 208 100% 50%;
   }
+
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased; }
+  button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { @apply outline outline-2 outline-offset-2 outline-ring; }
+  code, pre, .font-mono { font-family: var(--font-code), monospace; }
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background;
-  }
+.view-button { @apply inline-flex h-10 items-center gap-2 rounded-md px-3 text-sm font-medium text-muted-foreground; }
+.view-button[aria-pressed=true] { @apply bg-primary text-primary-foreground; }
+.service-grid { display: grid; min-width: 1030px; gap: 4px; padding: 3px; }
+.service-tile { @apply relative flex h-[82px] min-w-0 flex-col gap-1 overflow-hidden rounded-md border px-1.5 pb-1 pt-2;
+  background: color-mix(in srgb, var(--category) 8%, hsl(var(--background)));
+  border-top: 3px solid var(--category);
 }
+.service-tile:hover, .service-tile:focus-visible, .tile-highlight { @apply border-foreground shadow-sm; }
+.tile-name { @apply text-[11px] leading-[1.14] capitalize; overflow-wrap: anywhere; }
+.tile-muted { opacity: .24; }
+.service-list { @apply divide-y rounded-xl border px-3; }
+.service-row { @apply flex min-h-14 items-center gap-3 rounded-sm px-1 py-2 hover:bg-muted; }
+.service-sheet dt { @apply mb-1 text-xs text-muted-foreground; }
+.service-sections { @apply flex w-full flex-wrap justify-start gap-1 border-b bg-background p-0 pb-2; }
+.service-sections > button { @apply min-h-11 px-2 sm:px-4; }
+.service-sections > button[data-state=active] { @apply bg-primary text-primary-foreground; }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+.nav-icon { @apply inline-flex h-11 w-11 items-center justify-center rounded-lg hover:bg-muted; }
+.category-option { @apply flex min-h-9 w-full items-center gap-2 rounded-lg px-2 text-left text-sm hover:bg-muted; }
+.category-option[aria-pressed=true] { @apply bg-secondary font-semibold; }

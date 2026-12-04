@@ -1,63 +1,31 @@
-import type { Dispatch, SetStateAction } from 'react';
-import { Column } from './column';
-import { CategorySelector, type CategoryData } from './category-selector';
-import { Item, columns } from '@/app/data/azure';
-import { Categories } from '@/app/constants';
-import { colorConfig } from '@/config';
+import type { CSSProperties } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { columns } from '@/app/data/azure';
+import { categoryColors } from './category-selector';
 
-export const categoryData: CategoryData = [
-  { name: Categories.GENERAL, color: colorConfig.gray },
-  { name: Categories.NETWORKING, color: colorConfig.red },
-  { name: Categories.COMPUTEANDWEB, color: colorConfig.orange },
-  { name: Categories.CONTAINERS, color: colorConfig.yellow },
-  { name: Categories.DATABASES, color: colorConfig.lime },
-  { name: Categories.STORAGE, color: colorConfig.green },
-  { name: Categories.AIANDML, color: colorConfig.cyan },
-  { name: Categories.ANALYTICSANDIOT, color: colorConfig.blue },
-  { name: Categories.VIRTUALDESKTOP, color: colorConfig.indigo },
-  { name: Categories.DEVTOOLS, color: colorConfig.violet },
-  { name: Categories.INTEGRATION, color: colorConfig.fuchsia },
-  { name: Categories.MIGRATION, color: colorConfig.pink },
-  { name: Categories.MANAGEMENT, color: colorConfig.rose },
-];
-
-export default function PeriodicTable({
-  setOpen,
-  setActiveElement,
-  activeCategory,
-  setActiveCategory,
-  textSearch,
-  zoomLevel,
-}: {
-  setOpen: Dispatch<SetStateAction<boolean>>;
-  activeCategory: Categories | null;
-  setActiveCategory: Dispatch<SetStateAction<Categories | null>>;
-  setActiveElement: Dispatch<SetStateAction<Item | null>>;
-  textSearch: string;
-  zoomLevel: 0 | 1 | 2;
-}) {
+export default function PeriodicTable({ matches, highlighted }: { matches: Set<string>; highlighted: string | null }) {
   return (
-    <div className="flex-col-reverse p-4 flex w-full xl:flex-row lg:flex text-white justify-center  items-start py-6 overflow-scroll xl:overflow-visible flex-nowrap">
-      <div className="flex justify-start md:justify-center items-start ml-0 xl:ml-auto">
-        {columns.map((group, i) => (
-          <Column
-            select={() => setOpen(true)}
-            activeCategory={activeCategory}
-            setActiveCategory={setActiveCategory}
-            key={i}
-            items={group.items}
-            textSearch={textSearch}
-            setActiveElement={setActiveElement}
-            categoryData={categoryData}
-            zoomLevel={zoomLevel}
-          />
+    <div className="overflow-x-auto pb-2" aria-label="Periodic table of Azure services">
+      <div className="service-grid" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}>
+        {columns.map(({ items }) => (
+          <div className="flex min-w-0 flex-col gap-1" key={items[0].id}>
+            {items.map(item => {
+              const content = <>
+                <span className="flex items-center justify-between gap-0.5">
+                  <span className="min-w-0 truncate font-mono text-sm font-semibold tracking-tight">{item.slug}</span>
+                  <Image alt="" src={item.icon} width={13} height={13} className="shrink-0 object-contain" />
+                </span>
+                <span className="tile-name">{item.name}</span>
+              </>;
+              const style = { '--category': categoryColors[item.category] } as CSSProperties;
+              return matches.has(item.id)
+                ? <Link key={item.id} prefetch={false} scroll={false} href={`/resource/${item.id}`} aria-label={`${item.name}, ${item.slug}, ${item.category}`} title={`${item.name} · ${item.slug} · ${item.length} characters · ${item.category}`} style={style} className={`service-tile ${highlighted === item.id ? 'tile-highlight' : ''}`}>{content}</Link>
+                : <div key={item.id} aria-hidden="true" className="service-tile tile-muted" style={style}>{content}</div>;
+            })}
+          </div>
         ))}
       </div>
-      <CategorySelector
-        activeCategory={activeCategory}
-        setActiveCategory={setActiveCategory}
-        categoryData={categoryData}
-      />
     </div>
   );
 }
