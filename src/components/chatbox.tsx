@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import ReactMarkdown, { Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Icons } from '@/components/ui/icons';
-import { LoadingSpinner } from '@/components/ui/loading-spinner';
+import Image from 'next/image';
 import { ReactMarkdownProps } from 'react-markdown/lib/complex-types';
 import { CodeComponent, LiProps } from 'react-markdown/lib/ast-to-react';
 import { AnchorHTMLAttributes } from 'react';
@@ -218,12 +218,6 @@ export function ChatBox({ chat }: { chat: ReturnType<typeof useServiceChat> }) {
           </div>
         )}
 
-        {isLoading && !botResponse && (
-          <div className="flex justify-center items-center">
-            <LoadingSpinner size={32} className="text-primary" />
-          </div>
-        )}
-
         {botResponse && (
           <div className="prose dark:prose-invert mt-6 space-y-6 w-full">
                 <ReactMarkdown
@@ -237,7 +231,18 @@ export function ChatBox({ chat }: { chat: ReturnType<typeof useServiceChat> }) {
           </div>
         )}
       </div>
-      <div className="flex shrink-0 space-x-2">
+      <div className="relative flex shrink-0 gap-2">
+        <div role="status" className="pointer-events-none absolute bottom-full left-3">
+          {isLoading && !botResponse && !errorMessage && (
+            <span className="flex items-center gap-1.5 overflow-hidden text-xs font-medium text-muted-foreground">
+              <span aria-hidden="true" className="translate-y-1 motion-safe:animate-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-300">
+                <Image src="/infracodebase-light.svg" alt="" width={22} height={22} className="dark:hidden" />
+                <Image src="/infracodebase-dark.png" alt="" width={22} height={22} className="hidden dark:block" />
+              </span>
+              Thinking…
+            </span>
+          )}
+        </div>
         <Input
           type="text"
           value={userInput}
