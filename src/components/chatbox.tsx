@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { CodeBlockHeader } from './code-block-header';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import ReactMarkdown, { Components } from 'react-markdown';
@@ -95,35 +96,12 @@ export function useServiceChat(serviceId: string) {
 }
 
 const ChatCode: CodeComponent = ({ inline, className, children }) => {
-  const [feedback, setFeedback] = useState<'Copy' | 'Copied' | 'Copy failed'>('Copy');
-  const reset = useRef<ReturnType<typeof setTimeout>>();
-  useEffect(() => () => clearTimeout(reset.current), []);
-
   if (inline) return <code className="rounded bg-muted px-1">{children}</code>;
 
   const language = /(?:^|\s)language-([^\s]+)/.exec(className ?? '')?.[1] ?? 'Code';
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(String(children));
-      setFeedback('Copied');
-    } catch {
-      setFeedback('Copy failed');
-    }
-    clearTimeout(reset.current);
-    reset.current = setTimeout(() => setFeedback('Copy'), 2000);
-  }
-
   return (
     <div className="my-3 min-w-0 overflow-hidden rounded-lg border bg-muted">
-      <div className="flex items-center justify-between gap-2 px-3 pt-1.5">
-        <span className="truncate font-mono text-xs text-muted-foreground">{language}</span>
-        <Button type="button" variant="ghost" size="sm" onClick={copy}
-          aria-label={feedback === 'Copy' ? 'Copy code' : feedback}
-          className="h-8 shrink-0 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground">
-          {feedback === 'Copied' ? <Icons.Check size={14} /> : <Icons.Copy size={14} />}
-          <span aria-live="polite">{feedback}</span>
-        </Button>
-      </div>
+      <CodeBlockHeader language={language} text={String(children)} />
       <pre className="m-0 overflow-x-auto bg-transparent px-3 pb-3 pt-1 font-mono text-sm leading-relaxed">
         <code className={className}>{children}</code>
       </pre>
