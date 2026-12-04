@@ -34,14 +34,15 @@ def main():
     if not prs:
         print("No pending catalog refresh.")
         return
-    pr, = prs
+    summary, = prs
+    path = f"pulls/{summary['number']}"
+    pr = api(path)
     head = pr["head"]["sha"]
     base = api("git/ref/heads/main")["object"]["sha"]
     if (pr["user"]["login"] != "github-actions[bot]" or pr["head"]["repo"]["full_name"] != REPO
             or pr["draft"] or [p["sha"] for p in api("commits/" + head)["parents"]] != [base]):
         sys.exit("The PR is outside the automatic review scope.")
     run = reviewed_run(head, base)
-    path = f"pulls/{pr['number']}"
     files = json.loads(gh("api", "--paginate", "--slurp", f"repos/{REPO}/{path}/files?per_page=100"))
     files = [entry for page in files for entry in page]
     if not files or len(files) != pr["changed_files"]:
