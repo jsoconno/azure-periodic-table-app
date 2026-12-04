@@ -55,10 +55,7 @@ export default function ServicePage({ activeElement: service }: { activeElement:
               <h1 className="text-4xl font-semibold capitalize tracking-tight sm:text-5xl">{service.name}</h1>
             </div>
             <p className="max-w-[70ch] text-base leading-7 text-muted-foreground">{service.description}</p>
-            <div className="flex flex-wrap items-center gap-3">
-              <ServiceAssistant key={service.id} service={service} />
-              {resource && <CopyBox text={resource} />}
-            </div>
+            {resource && <CopyBox text={resource} />}
           </header>
           <section id="naming">
             <h2>Naming rules</h2>
@@ -100,5 +97,6 @@ export default function ServicePage({ activeElement: service }: { activeElement:
         </article>
       </div>
     </main>
+    <ServiceAssistant key={service.id} service={service} />
   </>;
 }

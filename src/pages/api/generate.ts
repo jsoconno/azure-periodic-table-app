@@ -53,6 +53,9 @@ export default async function generate(req: NextApiRequest, res: NextApiResponse
       return res.status(502).json({ error: 'Chat is temporarily unavailable.' });
     }
     res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store, no-transform');
+    res.setHeader('X-Accel-Buffering', 'no');
+    res.flushHeaders();
     await pipeline(Readable.from(upstream.body as unknown as AsyncIterable<Uint8Array>), res);
   } catch {
     if (!res.headersSent && !res.destroyed) res.status(502).json({ error: 'Chat was interrupted. Please try again.' });

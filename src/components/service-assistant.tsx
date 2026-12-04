@@ -14,18 +14,13 @@ export default function ServiceAssistant({ service, choices }: { service?: Servi
   const [selection, setSelection] = useState('');
   const chat = useServiceChat(service?.id ?? selection);
   const opener = useRef<HTMLButtonElement | null>(null);
-  return <Dialog>
-    {service && <DialogTrigger asChild>
-      <Button className="h-11 gap-2" onClick={event => { opener.current = event.currentTarget; }}>
-        <MessageCircle size={17} />Chat about this service
-      </Button>
-    </DialogTrigger>}
+  return <Dialog modal={false}>
     <DialogTrigger asChild>
-      <Button className="fixed bottom-4 right-4 z-40 h-11 gap-2 rounded-lg shadow-lg sm:bottom-6 sm:right-6" onClick={event => { opener.current = event.currentTarget; }}>
+      <Button className="chat-launcher fixed bottom-4 right-4 z-40 h-11 gap-2 rounded-lg shadow-lg sm:bottom-6 sm:right-6" onClick={event => { opener.current = event.currentTarget; }}>
         <MessageCircle size={17} />Ask AI
       </Button>
     </DialogTrigger>
-    <DialogContent aria-describedby={undefined} placement="corner" onEscapeKeyDown={event => {
+    <DialogContent aria-describedby={undefined} placement="corner" className="chat-dock" onInteractOutside={event => event.preventDefault()} onEscapeKeyDown={event => {
       if (pickerOpen) {
         event.preventDefault();
         setPickerOpen(false);
@@ -34,8 +29,8 @@ export default function ServiceAssistant({ service, choices }: { service?: Servi
       event.preventDefault();
       opener.current?.focus({ preventScroll: true });
     }}>
-      <div className="border-b px-5 py-5"><DialogTitle>Service assistant</DialogTitle></div>
-      <div className="p-5">
+      <div className="shrink-0 border-b px-4 py-4"><DialogTitle>Service assistant</DialogTitle></div>
+      <div className="flex min-h-0 flex-1 flex-col gap-2 p-4">
         {service ? <p className="text-sm font-medium capitalize">{service.name}</p> : <div className="text-sm">
           <label htmlFor="assistant-service">Azure service</label>
           <Select open={pickerOpen} onOpenChange={setPickerOpen} value={selection} onValueChange={value => { chat.reset(); setSelection(value); }}>

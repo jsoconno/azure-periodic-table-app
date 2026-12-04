@@ -105,3 +105,14 @@ a.service-tile:hover, a.service-tile:focus-visible { @apply border-foreground sh
 }
 .reference-directory { @apply grid gap-x-8 sm:grid-cols-2; }
 .reference-directory a { @apply grid min-h-12 grid-cols-[1.5rem_1fr_auto] gap-3 border-b no-underline hover:underline; }
+
+.chat-dock {
+  @apply fixed bottom-[4.5rem] right-4 flex flex-col overflow-hidden;
+  height: min(28rem, 48dvh);
+}
+body:has(.chat-launcher[data-state=open]) main { padding-bottom: calc(min(28rem, 48dvh) + 6rem); }
+@media (min-width: 1200px) {
+  body:has(.chat-launcher[data-state=open]) { padding-right: 24rem; }
+  body:has(.chat-launcher[data-state=open]) main { padding-bottom: 6rem; }
+  .chat-dock { top: 4.5rem; bottom: 5rem; width: 22rem; height: auto; max-height: none; }
+}

@@ -17,7 +17,6 @@ export function useServiceChat(serviceId: string) {
   const pending = useRef<AbortController | null>(null);
   useEffect(() => () => pending.current?.abort(), []);
   const [isLoading, setIsLoading] = useState(false);
-  const [isStreaming, setIsStreaming] = useState(false);
   const [suggestionsVisible, setSuggestionsVisible] = useState(true);
 
   const handleKeyPress = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -32,7 +31,6 @@ export function useServiceChat(serviceId: string) {
     pending.current = controller;
     setErrorMessage('');
     setIsLoading(true);
-    setIsStreaming(false);
     setBotResponse('');
     setSuggestionsVisible(false); // Hide suggestions after submitting
 
@@ -54,7 +52,6 @@ export function useServiceChat(serviceId: string) {
       const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
       let buffer = '';
       let complete = false;
-      setIsStreaming(true);
       while (!complete) {
         const { value, done } = await reader.read();
         if (done) throw new Error('The reply was interrupted. Please try again.');
@@ -80,7 +77,6 @@ export function useServiceChat(serviceId: string) {
       if (pending.current === controller) {
         pending.current = null;
         setIsLoading(false);
-        setIsStreaming(false);
       }
     }
   };
@@ -93,14 +89,19 @@ export function useServiceChat(serviceId: string) {
     setErrorMessage('');
     setSuggestionsVisible(true);
     setIsLoading(false);
-    setIsStreaming(false);
   }
 
-  return { userInput, setUserInput, botResponse, errorMessage, isLoading, isStreaming, suggestionsVisible, setSuggestionsVisible, handleKeyPress, handleChatSubmit, reset };
+  return { userInput, setUserInput, botResponse, errorMessage, isLoading, suggestionsVisible, setSuggestionsVisible, handleKeyPress, handleChatSubmit, reset };
 }
 
 export function ChatBox({ chat }: { chat: ReturnType<typeof useServiceChat> }) {
-  const { userInput, setUserInput, botResponse, errorMessage, isLoading, isStreaming, suggestionsVisible, setSuggestionsVisible, handleKeyPress, handleChatSubmit } = chat;
+  const { userInput, setUserInput, botResponse, errorMessage, isLoading, suggestionsVisible, setSuggestionsVisible, handleKeyPress, handleChatSubmit } = chat;
+  const transcript = useRef<HTMLDivElement>(null);
+  const followReply = useRef(true);
+  useEffect(() => {
+    if (!botResponse) followReply.current = true;
+    if (followReply.current && transcript.current) transcript.current.scrollTop = transcript.current.scrollHeight;
+  }, [botResponse]);
   const questionSuggestions = [
     'What are the key features of this service?',
     'What are some common CLI commands to work with this service?',
@@ -189,8 +190,54 @@ export function ChatBox({ chat }: { chat: ReturnType<typeof useServiceChat> }) {
   };
 
   return (
-    <div className="flex flex-col my-4 space-y-4 w-full">
-      <div className="flex space-x-2">
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
+      <div ref={transcript} className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain" onScroll={event => {
+        const el = event.currentTarget;
+        followReply.current = el.scrollHeight - el.scrollTop - el.clientHeight < 28;
+      }}>
+        {errorMessage && <p role="alert" className="text-sm">{errorMessage}</p>}
+        {suggestionsVisible && (
+          <div className="space-y-2">
+            <p className="text-sm text-gray-600 dark:text-gray-400">
+              Suggested questions:
+            </p>
+            <div className="flex flex-col gap-2">
+              {questionSuggestions.map((question, index) => (
+                <Button variant="ghost"
+                  key={index}
+                  className="h-auto w-fit whitespace-normal px-1 text-left py-1 text-sm underline decoration-border underline-offset-4 hover:decoration-current"
+                  onClick={() => {
+                    setUserInput(question);
+                    setSuggestionsVisible(false); // Hide suggestions after selection
+                  }}
+                >
+                  {question}
+                </Button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {isLoading && !botResponse && (
+          <div className="flex justify-center items-center">
+            <LoadingSpinner size={32} className="text-primary" />
+          </div>
+        )}
+
+        {botResponse && (
+          <div className="prose dark:prose-invert mt-6 space-y-6 w-full">
+                <ReactMarkdown
+                  skipHtml
+                  disallowedElements={['img', 'input']}
+                  remarkPlugins={[remarkGfm]}
+                  components={components}
+                >
+                  {botResponse}
+                </ReactMarkdown>
+          </div>
+        )}
+      </div>
+      <div className="flex shrink-0 space-x-2">
         <Input
           type="text"
           value={userInput}
@@ -198,7 +245,7 @@ export function ChatBox({ chat }: { chat: ReturnType<typeof useServiceChat> }) {
           maxLength={1200}
           aria-label="Ask about this Azure service"
           onKeyDown={handleKeyPress}
-          placeholder="Type your message..."
+          placeholder="Ask about this service…"
           disabled={isLoading}
         />
         <Button
@@ -211,49 +258,6 @@ export function ChatBox({ chat }: { chat: ReturnType<typeof useServiceChat> }) {
         </Button>
       </div>
 
-      {errorMessage && <p role="alert" className="text-sm">{errorMessage}</p>}
-      {suggestionsVisible && (
-        <div className="space-y-2">
-          <p className="text-sm text-gray-600 dark:text-gray-400">
-            Suggested questions:
-          </p>
-          <div className="flex flex-col gap-2">
-            {questionSuggestions.map((question, index) => (
-              <Button variant="ghost"
-                key={index}
-                className="h-auto w-fit whitespace-normal px-1 text-left py-1 text-sm underline decoration-border underline-offset-4 hover:decoration-current"
-                onClick={() => {
-                  setUserInput(question);
-                  setSuggestionsVisible(false); // Hide suggestions after selection
-                }}
-              >
-                {question}
-              </Button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {isLoading && !isStreaming && (
-        <div className="flex justify-center items-center">
-          <LoadingSpinner size={32} className="text-primary" />
-        </div>
-      )}
-
-      {botResponse && (
-
-            <div className="prose dark:prose-invert mt-6 space-y-6 w-full">
-              <ReactMarkdown
-                skipHtml
-                disallowedElements={['img', 'input']}
-                remarkPlugins={[remarkGfm]}
-                components={components}
-              >
-                {botResponse}
-              </ReactMarkdown>
-            </div>
-
-      )}
     </div>
   );
 };
