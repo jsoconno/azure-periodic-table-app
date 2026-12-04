@@ -74,6 +74,25 @@
 .view-button[aria-pressed=true] { @apply bg-primary text-primary-foreground; }
 .table-viewport { max-height: clamp(20rem, 67dvh, 58rem); overflow: auto; }
 .service-grid { --tile-size: clamp(96px, 6.7vw, 105px); display: grid; width: max-content; gap: 18px; padding: 3px; }
+body:fullscreen, body::backdrop { background-color: hsl(var(--background)); }
+.fullscreen-directory {
+  @apply flex flex-col bg-background text-foreground;
+  height: 100dvh;
+  padding: 0 clamp(1rem, 2vw, 2.5rem) 1rem;
+}
+.fullscreen-body { @apply flex min-h-0 flex-1 flex-col; }
+.fullscreen-toolbar { @apply flex shrink-0 flex-wrap items-center gap-2 border-b py-3; }
+.fullscreen-toolbar > h1 + div { max-width: 32rem; }
+.fullscreen-body > .table-viewport, .fullscreen-body > .service-list {
+  @apply mt-4 min-h-0 flex-1 overflow-auto overscroll-contain;
+  max-height: none;
+  scrollbar-gutter: stable;
+}
+.fullscreen-body .service-grid {
+  --tile-size: clamp(96px, calc((96vw - 8rem) / 13), 132px);
+  margin-inline: auto;
+  padding-bottom: 3rem;
+}
 .service-tile { @apply relative flex min-w-0 flex-col gap-1 rounded-md border px-1.5 py-1; height: var(--tile-size);
   background: color-mix(in srgb, var(--category) 8%, hsl(var(--background)));
   border-top: 6px solid var(--category);

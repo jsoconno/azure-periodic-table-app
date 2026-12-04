@@ -49,6 +49,9 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
   const mobile = useMobile();
   const view = preferredView ?? (mobile ? 'List' : 'Table');
   const { toggleFullScreen, isFullScreen } = useFullScreen();
+  useEffect(() => {
+    if (pathname !== '/' && document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+  }, [pathname]);
   if (pathname !== '/') return children;
 
   const term = query.trim().toLowerCase();
@@ -64,7 +67,7 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
   return (
     <>
     {!isFullScreen && <Header />}
-    <main className="mx-auto max-w-[1680px] px-4 pb-10 sm:px-8 lg:px-12">
+    <main className={isFullScreen ? 'fullscreen-directory' : 'mx-auto max-w-[1680px] px-4 pb-10 sm:px-8 lg:px-12'}>
       {!isFullScreen && <>
         <div className="flex flex-wrap items-end justify-between gap-4 py-6 sm:py-9">
           <div className="grid grid-cols-[auto_minmax(0,1fr)] items-stretch gap-3 sm:gap-4">
@@ -84,13 +87,16 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
           </div>
         </div>
       </>}
-      <section aria-label="Service directory" onClickCapture={event => {
+      <section aria-label="Service directory" className={isFullScreen ? 'fullscreen-body' : undefined} onClickCapture={event => {
         if (event.target instanceof Element) {
           const link = event.target.closest<HTMLAnchorElement>('a[href^="/resource/"]');
           if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) rememberPosition(link.pathname);
         }
       }}>
-        <div className="flex flex-wrap items-center gap-2 pb-4 pt-1">
+        <div className={isFullScreen ? 'fullscreen-toolbar' : 'flex flex-wrap items-center gap-2 pb-4 pt-1'}>
+          {isFullScreen && <h1 className="mr-auto flex items-center gap-2 whitespace-nowrap text-xl font-semibold tracking-tight">
+            <Icons.Azure viewBox="0 4.46 128 119.1" className="h-7 w-7" aria-hidden="true" />Azure Periodic Table
+          </h1>}
           <div className="flex h-11 min-w-0 basis-[calc(100%-6.25rem)] items-center gap-2 rounded-lg border border-input bg-muted px-3 focus-within:ring-2 focus-within:ring-ring sm:basis-auto sm:min-w-[15rem] sm:flex-1">
             <Search className="pointer-events-none shrink-0" size={17} aria-hidden="true" />
             <label htmlFor="service-search" className="sr-only">Search Azure resources</label>
@@ -111,8 +117,8 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
               return <Button variant="ghost" key={mode} type="button" aria-pressed={mode === view} onClick={() => setPreferredView(mode)} className="view-button"><Icon size={15} />{mode}</Button>;
             })}
           </div>
-          <Button variant="outline" size="icon" type="button" onClick={toggleFullScreen} aria-label={isFullScreen ? 'Exit fullscreen' : 'Enter fullscreen'} className="hidden h-11 w-11 items-center justify-center rounded-lg border md:flex">{isFullScreen ? <Shrink size={16}/> : <Expand size={16}/>}</Button>
-          <div className="order-1 flex items-center gap-1 sm:order-none"><Share /><Download /></div>
+          <Button variant="outline" size="icon" type="button" onClick={toggleFullScreen} aria-label={isFullScreen ? 'Exit fullscreen' : 'Enter fullscreen'} className={isFullScreen ? 'h-11 w-auto gap-2 px-3' : 'hidden h-11 w-11 items-center justify-center rounded-lg border md:flex'}>{isFullScreen ? <><Shrink size={16}/>Exit fullscreen</> : <Expand size={16}/>}</Button>
+          {!isFullScreen && <div className="order-1 flex items-center gap-1 sm:order-none"><Share /><Download /></div>}
         </div>
         {!matches.length && view === 'List' && <div className="rounded-xl border bg-muted px-5 py-10 text-center"><h2 className="font-semibold">No matching services</h2><p className="mt-1 text-sm text-muted-foreground">Try another name, abbreviation, or category.</p></div>}
         {view === 'List' && matches.length > 0 && <ul aria-label="Matching services" className="service-list">
