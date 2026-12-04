@@ -50,6 +50,7 @@ jobs:
           yarn lint
           yarn test
           yarn build
+          python python/check-catalog-links.py
           yarn start -H 127.0.0.1 -p 4176 > "$RUNNER_TEMP/server.log" 2>&1 &
           trap 'kill $! || true' EXIT
           curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4176/ -o /dev/null
