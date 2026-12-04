@@ -22,7 +22,7 @@ export default function ServiceAssistant({ service, choices }: { service?: Servi
   }
   return <>
     <Button ref={opener} type="button" aria-expanded={open} aria-controls={open ? panelId : undefined}
-      className="chat-launcher fixed bottom-4 right-4 z-40 h-11 gap-2 rounded-lg shadow-lg sm:bottom-6 sm:right-6"
+      className="fixed bottom-4 right-4 z-40 h-11 gap-2 rounded-lg shadow-lg sm:bottom-6 sm:right-6"
       onClick={() => setOpen(previous => !previous)}>
       <MessageCircle size={17} />Ask AI
     </Button>
