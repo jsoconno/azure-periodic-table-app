@@ -1,25 +1,19 @@
 {
-  "type": "Microsoft.Blueprint/blueprintAssignments",
-  "apiVersion": "2018-11-01-preview",
-  "name": "string",
-  "location": "string",
-  "scope": "string",
-  "identity": {
-    "principalId": "string",
-    "tenantId": "string",
-    "type": "string",
-    "userAssignedIdentities": {}
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "resourceId": {
+      "type": "string",
+      "metadata": {
+        "description": "Full resource ID of the existing Microsoft.Blueprint/blueprintAssignments resource."
+      }
+    }
   },
-  "properties": {
-    "blueprintId": "string",
-    "description": "string",
-    "displayName": "string",
-    "locks": {
-      "excludedPrincipals": [ "string" ],
-      "mode": "string"
-    },
-    "parameters": {},
-    "resourceGroups": {},
-    "scope": "string"
+  "resources": [],
+  "outputs": {
+    "name": {
+      "type": "string",
+      "value": "[reference(parameters('resourceId'), '2018-11-01-preview', 'Full').name]"
+    }
   }
 }

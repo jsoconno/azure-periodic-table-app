@@ -1,8 +1,21 @@
-resource "azurerm_cdn_profile" "main" {
-  name                = "cdnp-${local.naming_suffix}"
-  location            = azurerm_resource_group.main.location
-  resource_group_name = azurerm_resource_group.main.name
-  sku                 = "Standard_Verizon"
+terraform {
+  required_providers {
+    azapi = {
+      source  = "Azure/azapi"
+      version = "~> 2.0"
+    }
+  }
+}
 
-  tags = var.tags
+variable "resource_id" {
+  type = string
+}
+
+data "azapi_resource" "existing" {
+  type        = "Microsoft.Cdn/profiles@2026-10-01"
+  resource_id = var.resource_id
+}
+
+output "name" {
+  value = data.azapi_resource.existing.name
 }

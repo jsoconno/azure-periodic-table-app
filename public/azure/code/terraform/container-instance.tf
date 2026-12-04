@@ -13,13 +13,13 @@ resource "azurerm_container_group" "main" {
     memory = "1.5"
 
     ports {
-      port     = 443
+      port     = 80
       protocol = "TCP"
     }
   }
 
   container {
-    name   = "ci${local.naming_suffix}"
+    name   = "sidecar"
     image  = "mcr.microsoft.com/azuredocs/aci-tutorial-sidecar"
     cpu    = "0.5"
     memory = "1.5"

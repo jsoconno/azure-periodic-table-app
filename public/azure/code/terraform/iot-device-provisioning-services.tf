@@ -5,7 +5,7 @@ resource "azurerm_iothub_dps" "main" {
   allocation_policy   = "Hashed"
 
   sku {
-    name     = "provs-${local.naming_suffix}"
+    name     = "S1"
     capacity = "1"
   }
 }

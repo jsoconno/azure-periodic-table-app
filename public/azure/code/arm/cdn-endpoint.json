@@ -1,115 +1,19 @@
 {
-  "type": "Microsoft.Cdn/profiles/endpoints",
-  "apiVersion": "2022-11-01-preview",
-  "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "resourceId": {
+      "type": "string",
+      "metadata": {
+        "description": "Full resource ID of the existing Microsoft.Cdn/profiles/endpoints resource."
+      }
+    }
   },
-  "properties": {
-    "contentTypesToCompress": [ "string" ],
-    "defaultOriginGroup": {
-      "id": "string"
-    },
-    "deliveryPolicy": {
-      "description": "string",
-      "rules": [
-        {
-          "actions": [
-            {
-              "name": "string"
-
-            }
-          ],
-          "conditions": [
-            {
-              "name": "string"
-
-            }
-          ],
-          "name": "string",
-          "order": "int"
-        }
-      ]
-    },
-    "geoFilters": [
-      {
-        "action": "string",
-        "countryCodes": [ "string" ],
-        "relativePath": "string"
-      }
-    ],
-    "isCompressionEnabled": "bool",
-    "isHttpAllowed": "bool",
-    "isHttpsAllowed": "bool",
-    "optimizationType": "string",
-    "originGroups": [
-      {
-        "name": "string",
-        "properties": {
-          "healthProbeSettings": {
-            "probeIntervalInSeconds": "int",
-            "probePath": "string",
-            "probeProtocol": "string",
-            "probeRequestType": "string"
-          },
-          "origins": [
-            {
-              "id": "string"
-            }
-          ],
-          "responseBasedOriginErrorDetectionSettings": {
-            "httpErrorRanges": [
-              {
-                "begin": "int",
-                "end": "int"
-              }
-            ],
-            "responseBasedDetectedErrorTypes": "string",
-            "responseBasedFailoverThresholdPercentage": "int"
-          },
-          "trafficRestorationTimeToHealedOrNewEndpointsInMinutes": "int"
-        }
-      }
-    ],
-    "originHostHeader": "string",
-    "originPath": "string",
-    "origins": [
-      {
-        "name": "string",
-        "properties": {
-          "enabled": "bool",
-          "hostName": "string",
-          "httpPort": "int",
-          "httpsPort": "int",
-          "originHostHeader": "string",
-          "priority": "int",
-          "privateLinkAlias": "string",
-          "privateLinkApprovalMessage": "string",
-          "privateLinkLocation": "string",
-          "privateLinkResourceId": "string",
-          "weight": "int"
-        }
-      }
-    ],
-    "probePath": "string",
-    "queryStringCachingBehavior": "string",
-    "urlSigningKeys": [
-      {
-        "keyId": "string",
-        "keySourceParameters": {
-          "resourceGroupName": "string",
-          "secretName": "string",
-          "secretVersion": "string",
-          "subscriptionId": "string",
-          "typeName": "KeyVaultSigningKeyParameters",
-          "vaultName": "string"
-        }
-      }
-    ],
-    "webApplicationFirewallPolicyLink": {
-      "id": "string"
+  "resources": [],
+  "outputs": {
+    "name": {
+      "type": "string",
+      "value": "[reference(parameters('resourceId'), '2026-10-01', 'Full').name]"
     }
   }
 }

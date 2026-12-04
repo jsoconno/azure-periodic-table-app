@@ -1,0 +1,2630 @@
+{
+  "microsoft.machinelearningservices/workspaces": {
+    "Commercial": [
+      {
+        "groups": [
+          "amlworkspace"
+        ],
+        "zones": [
+          "privatelink.api.azureml.ms",
+          "privatelink.notebooks.azure.net"
+        ],
+        "forwarders": [
+          "api.azureml.ms",
+          "notebooks.azure.net",
+          "instances.ml.azure.ms",
+          "aznbcontent.net",
+          "inference.ml.azure.com"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "amlworkspace"
+        ],
+        "zones": [
+          "privatelink.api.ml.azure.us",
+          "privatelink.notebooks.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "api.ml.azure.us",
+          "notebooks.usgovcloudapi.net",
+          "instances.ml.azure.us",
+          "aznbcontent.net",
+          "inference.ml.azure.us"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "amlworkspace"
+        ],
+        "zones": [
+          "privatelink.api.ml.azure.cn",
+          "privatelink.notebooks.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "api.ml.azure.cn",
+          "notebooks.chinacloudapi.cn",
+          "instances.azureml.cn",
+          "aznbcontent.net",
+          "inference.ml.azure.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.machinelearningservices/registries": {
+    "Commercial": [
+      {
+        "groups": [
+          "amlregistry"
+        ],
+        "zones": [
+          "privatelink.api.azureml.ms"
+        ],
+        "forwarders": [
+          "api.azureml.ms"
+        ]
+      }
+    ]
+  },
+  "microsoft.cognitiveservices/accounts": {
+    "Commercial": [
+      {
+        "groups": [
+          "account"
+        ],
+        "zones": [
+          "privatelink.cognitiveservices.azure.com",
+          "privatelink.openai.azure.com",
+          "privatelink.services.ai.azure.com"
+        ],
+        "forwarders": [
+          "cognitiveservices.azure.com",
+          "openai.azure.com",
+          "services.ai.azure.com"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "account"
+        ],
+        "zones": [
+          "privatelink.cognitiveservices.azure.us"
+        ],
+        "forwarders": [
+          "cognitiveservices.azure.us"
+        ]
+      }
+    ]
+  },
+  "microsoft.botservice/botservices": {
+    "Commercial": [
+      {
+        "groups": [
+          "Bot"
+        ],
+        "zones": [
+          "privatelink.directline.botframework.com"
+        ],
+        "forwarders": [
+          "directline.botframework.com"
+        ]
+      },
+      {
+        "groups": [
+          "Token"
+        ],
+        "zones": [
+          "privatelink.token.botframework.com"
+        ],
+        "forwarders": [
+          "token.botframework.com"
+        ]
+      }
+    ]
+  },
+  "microsoft.synapse/workspaces": {
+    "Commercial": [
+      {
+        "groups": [
+          "Sql"
+        ],
+        "zones": [
+          "privatelink.sql.azuresynapse.net"
+        ],
+        "forwarders": [
+          "sql.azuresynapse.net"
+        ]
+      },
+      {
+        "groups": [
+          "SqlOnDemand"
+        ],
+        "zones": [
+          "privatelink.sql.azuresynapse.net"
+        ],
+        "forwarders": [
+          "sql.azuresynapse.net"
+        ]
+      },
+      {
+        "groups": [
+          "Dev"
+        ],
+        "zones": [
+          "privatelink.dev.azuresynapse.net"
+        ],
+        "forwarders": [
+          "dev.azuresynapse.net"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "Sql"
+        ],
+        "zones": [
+          "privatelink.sql.azuresynapse.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "sql.azuresynapse.usgovcloudapi.net"
+        ]
+      },
+      {
+        "groups": [
+          "SqlOnDemand"
+        ],
+        "zones": [
+          "privatelink.sql.azuresynapse.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "{workspaceName}-ondemand.sql.azuresynapse.usgovcloudapi.net"
+        ]
+      },
+      {
+        "groups": [
+          "Dev"
+        ],
+        "zones": [
+          "privatelink.dev.azuresynapse.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "dev.azuresynapse.usgovcloudapi.net"
+        ]
+      }
+    ]
+  },
+  "microsoft.synapse/privatelinkhubs": {
+    "Commercial": [
+      {
+        "groups": [
+          "Web"
+        ],
+        "zones": [
+          "privatelink.azuresynapse.net"
+        ],
+        "forwarders": [
+          "azuresynapse.net"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "Web"
+        ],
+        "zones": [
+          "privatelink.azuresynapse.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "azuresynapse.usgovcloudapi.net"
+        ]
+      }
+    ]
+  },
+  "microsoft.eventhub/namespaces": {
+    "Commercial": [
+      {
+        "groups": [
+          "namespace"
+        ],
+        "zones": [
+          "privatelink.servicebus.windows.net",
+          "privatelink.eventhubs.azure.net"
+        ],
+        "forwarders": [
+          "servicebus.windows.net",
+          "eventhubs.azure.net"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "namespace"
+        ],
+        "zones": [
+          "privatelink.servicebus.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "servicebus.usgovcloudapi.net"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "namespace"
+        ],
+        "zones": [
+          "privatelink.servicebus.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "servicebus.chinacloudapi.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.servicebus/namespaces": {
+    "Commercial": [
+      {
+        "groups": [
+          "namespace"
+        ],
+        "zones": [
+          "privatelink.servicebus.windows.net",
+          "privatelink.servicebus.azure.net"
+        ],
+        "forwarders": [
+          "servicebus.windows.net",
+          "servicebus.azure.net"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "namespace"
+        ],
+        "zones": [
+          "privatelink.servicebus.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "servicebus.usgovcloudapi.net"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "namespace"
+        ],
+        "zones": [
+          "privatelink.servicebus.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "servicebus.chinacloudapi.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.datafactory/factories": {
+    "Commercial": [
+      {
+        "groups": [
+          "dataFactory"
+        ],
+        "zones": [
+          "privatelink.datafactory.azure.net"
+        ],
+        "forwarders": [
+          "datafactory.azure.net"
+        ]
+      },
+      {
+        "groups": [
+          "portal"
+        ],
+        "zones": [
+          "privatelink.adf.azure.com"
+        ],
+        "forwarders": [
+          "adf.azure.com"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "dataFactory"
+        ],
+        "zones": [
+          "privatelink.datafactory.azure.us"
+        ],
+        "forwarders": [
+          "datafactory.azure.us"
+        ]
+      },
+      {
+        "groups": [
+          "portal"
+        ],
+        "zones": [
+          "privatelink.adf.azure.us"
+        ],
+        "forwarders": [
+          "adf.azure.us"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "dataFactory"
+        ],
+        "zones": [
+          "privatelink.datafactory.azure.cn"
+        ],
+        "forwarders": [
+          "datafactory.azure.cn"
+        ]
+      },
+      {
+        "groups": [
+          "portal"
+        ],
+        "zones": [
+          "privatelink.adf.azure.cn"
+        ],
+        "forwarders": [
+          "adf.azure.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.hdinsight/clusters": {
+    "Commercial": [
+      {
+        "groups": [
+          "gateway",
+          "headnode"
+        ],
+        "zones": [
+          "privatelink.azurehdinsight.net"
+        ],
+        "forwarders": [
+          "azurehdinsight.net"
+        ]
+      }
+    ]
+  },
+  "microsoft.kusto/clusters": {
+    "Commercial": [
+      {
+        "groups": [
+          "cluster"
+        ],
+        "zones": [
+          "privatelink.{regionName}.kusto.windows.net",
+          "privatelink.blob.core.windows.net",
+          "privatelink.queue.core.windows.net",
+          "privatelink.table.core.windows.net"
+        ],
+        "forwarders": [
+          "{regionName}.kusto.windows.net",
+          "blob.core.windows.net",
+          "queue.core.windows.net",
+          "table.core.windows.net"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "cluster"
+        ],
+        "zones": [
+          "privatelink.{regionName}.kusto.windows.cn"
+        ],
+        "forwarders": [
+          "{regionName}.kusto.windows.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.powerbi/privatelinkservicesforpowerbi": {
+    "Commercial": [
+      {
+        "groups": [
+          "tenant"
+        ],
+        "zones": [
+          "privatelink.analysis.windows.net",
+          "privatelink.pbidedicated.windows.net",
+          "privatelink.prod.powerquery.microsoft.com"
+        ],
+        "forwarders": [
+          "analysis.windows.net",
+          "pbidedicated.windows.net",
+          "prod.powerquery.microsoft.com"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "tenant"
+        ],
+        "zones": [
+          "privatelink.analysis.usgovcloudapi.net",
+          "privatelink.pbidedicated.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "analysis.usgovcloudapi.net",
+          "pbidedicated.usgovcloudapi.net"
+        ]
+      }
+    ]
+  },
+  "microsoft.databricks/workspaces": {
+    "Commercial": [
+      {
+        "groups": [
+          "databricks_ui_api",
+          "browser_authentication"
+        ],
+        "zones": [
+          "privatelink.azuredatabricks.net"
+        ],
+        "forwarders": [
+          "azuredatabricks.net"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "databricks_ui_api",
+          "browser_authentication"
+        ],
+        "zones": [
+          "privatelink.databricks.azure.us"
+        ],
+        "forwarders": [
+          "databricks.azure.us"
+        ]
+      }
+    ]
+  },
+  "microsoft.fabric/privatelinkservicesforfabric": {
+    "Commercial": [
+      {
+        "groups": [
+          "workspace"
+        ],
+        "zones": [
+          "privatelink.fabric.microsoft.com"
+        ],
+        "forwarders": [
+          "fabric.microsoft.com"
+        ]
+      }
+    ]
+  },
+  "microsoft.batch/batchaccounts": {
+    "Commercial": [
+      {
+        "groups": [
+          "batchAccount"
+        ],
+        "zones": [
+          "privatelink.batch.azure.com"
+        ],
+        "forwarders": [
+          "{regionName}.batch.azure.com"
+        ]
+      },
+      {
+        "groups": [
+          "nodeManagement"
+        ],
+        "zones": [
+          "privatelink.batch.azure.com"
+        ],
+        "forwarders": [
+          "{regionName}.service.batch.azure.com"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "batchAccount"
+        ],
+        "zones": [
+          "privatelink.batch.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "{regionName}.batch.usgovcloudapi.net"
+        ]
+      },
+      {
+        "groups": [
+          "nodeManagement"
+        ],
+        "zones": [
+          "privatelink.batch.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "{regionName}.service.batch.usgovcloudapi.net"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "batchAccount"
+        ],
+        "zones": [
+          "privatelink.batch.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "{region}.batch.chinacloudapi.cn"
+        ]
+      },
+      {
+        "groups": [
+          "nodeManagement"
+        ],
+        "zones": [
+          "privatelink.batch.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "{region}.service.batch.chinacloudapi.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.desktopvirtualization/workspaces": {
+    "Commercial": [
+      {
+        "groups": [
+          "global"
+        ],
+        "zones": [
+          "privatelink-global.wvd.microsoft.com"
+        ],
+        "forwarders": [
+          "wvd.microsoft.com"
+        ]
+      },
+      {
+        "groups": [
+          "feed"
+        ],
+        "zones": [
+          "privatelink.wvd.microsoft.com"
+        ],
+        "forwarders": [
+          "wvd.microsoft.com"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "global"
+        ],
+        "zones": [
+          "privatelink-global.wvd.azure.us"
+        ],
+        "forwarders": [
+          "wvd.azure.us"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "global"
+        ],
+        "zones": [
+          "privatelink-global.wvd.azure.cn"
+        ],
+        "forwarders": [
+          "wvd.azure.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.desktopvirtualization/hostpools": {
+    "Commercial": [
+      {
+        "groups": [
+          "connection"
+        ],
+        "zones": [
+          "privatelink.wvd.microsoft.com"
+        ],
+        "forwarders": [
+          "wvd.microsoft.com"
+        ]
+      }
+    ]
+  },
+  "microsoft.containerservice/managedclusters": {
+    "Commercial": [
+      {
+        "groups": [
+          "management"
+        ],
+        "zones": [
+          "privatelink.{regionName}.azmk8s.io",
+          "{subzone}.privatelink.{regionName}.azmk8s.io"
+        ],
+        "forwarders": [
+          "{regionName}.azmk8s.io"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "management"
+        ],
+        "zones": [
+          "privatelink.{regionName}.azmk8s.io",
+          "{subzone}.privatelink.{regionName}.azmk8s.io"
+        ],
+        "forwarders": [
+          "{regionName}.azmk8s.io"
+        ]
+      }
+    ]
+  },
+  "microsoft.app/managedenvironments": {
+    "Commercial": [
+      {
+        "groups": [
+          "managedEnvironments"
+        ],
+        "zones": [
+          "privatelink.{regionName}.azurecontainerapps.io"
+        ],
+        "forwarders": [
+          "azurecontainerapps.io"
+        ]
+      }
+    ]
+  },
+  "microsoft.containerregistry/registries": {
+    "Commercial": [
+      {
+        "groups": [
+          "registry"
+        ],
+        "zones": [
+          "privatelink.azurecr.io",
+          "{regionName}.data.privatelink.azurecr.io"
+        ],
+        "forwarders": [
+          "azurecr.io",
+          "{regionName}.data.azurecr.io"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "registry"
+        ],
+        "zones": [
+          "privatelink.azurecr.us",
+          "{regionName}.privatelink.azurecr.us"
+        ],
+        "forwarders": [
+          "azurecr.us",
+          "{regionName}.azurecr.us"
+        ]
+      }
+    ]
+  },
+  "microsoft.sql/servers": {
+    "Commercial": [
+      {
+        "groups": [
+          "sqlServer"
+        ],
+        "zones": [
+          "privatelink.database.windows.net"
+        ],
+        "forwarders": [
+          "database.windows.net"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "sqlServer"
+        ],
+        "zones": [
+          "privatelink.database.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "database.usgovcloudapi.net"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "sqlServer"
+        ],
+        "zones": [
+          "privatelink.database.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "database.chinacloudapi.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.sql/managedinstances": {
+    "Commercial": [
+      {
+        "groups": [
+          "managedInstance"
+        ],
+        "zones": [
+          "privatelink.{dnsPrefix}.database.windows.net"
+        ],
+        "forwarders": [
+          "{dnsPrefix}.database.windows.net"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "managedInstance"
+        ],
+        "zones": [
+          "privatelink.{dnsPrefix}.database.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "{dnsPrefix}.database.usgovcloudapi.net"
+        ]
+      }
+    ]
+  },
+  "microsoft.documentdb/databaseaccounts": {
+    "Commercial": [
+      {
+        "groups": [
+          "Sql"
+        ],
+        "zones": [
+          "privatelink.documents.azure.com"
+        ],
+        "forwarders": [
+          "documents.azure.com"
+        ]
+      },
+      {
+        "groups": [
+          "SqlDedicated"
+        ],
+        "zones": [
+          "privatelink.sqlx.cosmos.azure.com"
+        ],
+        "forwarders": [
+          "sqlx.cosmos.azure.com"
+        ]
+      },
+      {
+        "groups": [
+          "MongoDB"
+        ],
+        "zones": [
+          "privatelink.mongo.cosmos.azure.com"
+        ],
+        "forwarders": [
+          "mongo.cosmos.azure.com"
+        ]
+      },
+      {
+        "groups": [
+          "Cassandra"
+        ],
+        "zones": [
+          "privatelink.cassandra.cosmos.azure.com"
+        ],
+        "forwarders": [
+          "cassandra.cosmos.azure.com"
+        ]
+      },
+      {
+        "groups": [
+          "Gremlin"
+        ],
+        "zones": [
+          "privatelink.gremlin.cosmos.azure.com"
+        ],
+        "forwarders": [
+          "gremlin.cosmos.azure.com"
+        ]
+      },
+      {
+        "groups": [
+          "Table"
+        ],
+        "zones": [
+          "privatelink.table.cosmos.azure.com"
+        ],
+        "forwarders": [
+          "table.cosmos.azure.com"
+        ]
+      },
+      {
+        "groups": [
+          "Analytical"
+        ],
+        "zones": [
+          "privatelink.analytics.cosmos.azure.com"
+        ],
+        "forwarders": [
+          "analytics.cosmos.azure.com"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "Sql"
+        ],
+        "zones": [
+          "privatelink.documents.azure.us"
+        ],
+        "forwarders": [
+          "documents.azure.us"
+        ]
+      },
+      {
+        "groups": [
+          "MongoDB"
+        ],
+        "zones": [
+          "privatelink.mongo.cosmos.azure.us"
+        ],
+        "forwarders": [
+          "mongo.cosmos.azure.us"
+        ]
+      },
+      {
+        "groups": [
+          "Cassandra"
+        ],
+        "zones": [
+          "privatelink.cassandra.cosmos.azure.us"
+        ],
+        "forwarders": [
+          "cassandra.cosmos.azure.us"
+        ]
+      },
+      {
+        "groups": [
+          "Gremlin"
+        ],
+        "zones": [
+          "privatelink.gremlin.cosmos.azure.us"
+        ],
+        "forwarders": [
+          "gremlin.cosmos.azure.us"
+        ]
+      },
+      {
+        "groups": [
+          "Table"
+        ],
+        "zones": [
+          "privatelink.table.cosmos.azure.us"
+        ],
+        "forwarders": [
+          "table.cosmos.azure.us"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "Sql"
+        ],
+        "zones": [
+          "privatelink.documents.azure.cn"
+        ],
+        "forwarders": [
+          "documents.azure.cn"
+        ]
+      },
+      {
+        "groups": [
+          "MongoDB"
+        ],
+        "zones": [
+          "privatelink.mongo.cosmos.azure.cn"
+        ],
+        "forwarders": [
+          "mongo.cosmos.azure.cn"
+        ]
+      },
+      {
+        "groups": [
+          "Cassandra"
+        ],
+        "zones": [
+          "privatelink.cassandra.cosmos.azure.cn"
+        ],
+        "forwarders": [
+          "cassandra.cosmos.azure.cn"
+        ]
+      },
+      {
+        "groups": [
+          "Gremlin"
+        ],
+        "zones": [
+          "privatelink.gremlin.cosmos.azure.cn"
+        ],
+        "forwarders": [
+          "gremlin.cosmos.azure.cn"
+        ]
+      },
+      {
+        "groups": [
+          "Table"
+        ],
+        "zones": [
+          "privatelink.table.cosmos.azure.cn"
+        ],
+        "forwarders": [
+          "table.cosmos.azure.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.dbforpostgresql/servergroupsv2": {
+    "Commercial": [
+      {
+        "groups": [
+          "coordinator"
+        ],
+        "zones": [
+          "privatelink.postgres.cosmos.azure.com"
+        ],
+        "forwarders": [
+          "postgres.cosmos.azure.com"
+        ]
+      }
+    ]
+  },
+  "microsoft.documentdb/mongoclusters": {
+    "Commercial": [
+      {
+        "groups": [
+          "MongoCluster"
+        ],
+        "zones": [
+          "privatelink.mongocluster.cosmos.azure.com"
+        ],
+        "forwarders": [
+          "mongocluster.cosmos.azure.com"
+        ]
+      }
+    ]
+  },
+  "microsoft.dbforpostgresql/servers": {
+    "Commercial": [
+      {
+        "groups": [
+          "postgresqlServer"
+        ],
+        "zones": [
+          "privatelink.postgres.database.azure.com"
+        ],
+        "forwarders": [
+          "postgres.database.azure.com"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "postgresqlServer"
+        ],
+        "zones": [
+          "privatelink.postgres.database.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "postgres.database.usgovcloudapi.net"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "postgresqlServer"
+        ],
+        "zones": [
+          "privatelink.postgres.database.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "postgres.database.chinacloudapi.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.dbforpostgresql/flexibleservers": {
+    "Commercial": [
+      {
+        "groups": [
+          "postgresqlServer"
+        ],
+        "zones": [
+          "privatelink.postgres.database.azure.com"
+        ],
+        "forwarders": [
+          "postgres.database.azure.com"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "postgresqlServer"
+        ],
+        "zones": [
+          "privatelink.postgres.database.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "postgres.database.usgovcloudapi.net"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "postgresqlServer"
+        ],
+        "zones": [
+          "privatelink.postgres.database.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "postgres.database.chinacloudapi.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.dbformysql/servers": {
+    "Commercial": [
+      {
+        "groups": [
+          "mysqlServer"
+        ],
+        "zones": [
+          "privatelink.mysql.database.azure.com"
+        ],
+        "forwarders": [
+          "mysql.database.azure.com"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "mysqlServer"
+        ],
+        "zones": [
+          "privatelink.mysql.database.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "mysql.database.usgovcloudapi.net"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "mysqlServer"
+        ],
+        "zones": [
+          "privatelink.mysql.database.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "mysql.database.chinacloudapi.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.dbformysql/flexibleservers": {
+    "Commercial": [
+      {
+        "groups": [
+          "mysqlServer"
+        ],
+        "zones": [
+          "privatelink.mysql.database.azure.com"
+        ],
+        "forwarders": [
+          "mysql.database.azure.com"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "mysqlServer"
+        ],
+        "zones": [
+          "privatelink.mysql.database.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "mysql.database.usgovcloudapi.net"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "mysqlServer"
+        ],
+        "zones": [
+          "privatelink.mysql.database.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "mysql.database.chinacloudapi.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.dbformariadb/servers": {
+    "Commercial": [
+      {
+        "groups": [
+          "mariadbServer"
+        ],
+        "zones": [
+          "privatelink.mariadb.database.azure.com"
+        ],
+        "forwarders": [
+          "mariadb.database.azure.com"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "mariadbServer"
+        ],
+        "zones": [
+          "privatelink.mariadb.database.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "mariadb.database.usgovcloudapi.net"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "mariadbServer"
+        ],
+        "zones": [
+          "privatelink.mariadb.database.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "mariadb.database.chinacloudapi.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.cache/redis": {
+    "Commercial": [
+      {
+        "groups": [
+          "redisCache"
+        ],
+        "zones": [
+          "privatelink.redis.cache.windows.net"
+        ],
+        "forwarders": [
+          "redis.cache.windows.net"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "redisCache"
+        ],
+        "zones": [
+          "privatelink.redis.cache.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "redis.cache.usgovcloudapi.net"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "redisCache"
+        ],
+        "zones": [
+          "privatelink.redis.cache.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "redis.cache.chinacloudapi.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.cache/redisenterprise": {
+    "Commercial": [
+      {
+        "groups": [
+          "redisEnterprise"
+        ],
+        "zones": [
+          "privatelink.redisenterprise.cache.azure.net"
+        ],
+        "forwarders": [
+          "{cachename}.{region}.redisenterprise.cache.azure.net"
+        ],
+        "product": "Azure Cache for Redis Enterprise"
+      },
+      {
+        "groups": [
+          "redisEnterprise"
+        ],
+        "zones": [
+          "privatelink.redis.azure.net"
+        ],
+        "forwarders": [
+          "{region}.redis.azure.net"
+        ],
+        "product": "Azure Managed Redis"
+      }
+    ]
+  },
+  "microsoft.hybridcompute/privatelinkscopes": {
+    "Commercial": [
+      {
+        "groups": [
+          "hybridcompute"
+        ],
+        "zones": [
+          "privatelink.his.arc.azure.com",
+          "privatelink.guestconfiguration.azure.com",
+          "privatelink.dp.kubernetesconfiguration.azure.com"
+        ],
+        "forwarders": [
+          "his.arc.azure.com",
+          "guestconfiguration.azure.com",
+          "dp.kubernetesconfiguration.azure.com"
+        ]
+      }
+    ]
+  },
+  "microsoft.eventgrid/topics": {
+    "Commercial": [
+      {
+        "groups": [
+          "topic"
+        ],
+        "zones": [
+          "privatelink.eventgrid.azure.net"
+        ],
+        "forwarders": [
+          "eventgrid.azure.net"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "topic"
+        ],
+        "zones": [
+          "privatelink.eventgrid.azure.us"
+        ],
+        "forwarders": [
+          "eventgrid.azure.us"
+        ]
+      }
+    ]
+  },
+  "microsoft.eventgrid/domains": {
+    "Commercial": [
+      {
+        "groups": [
+          "domain"
+        ],
+        "zones": [
+          "privatelink.eventgrid.azure.net"
+        ],
+        "forwarders": [
+          "eventgrid.azure.net"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "domain"
+        ],
+        "zones": [
+          "privatelink.eventgrid.azure.us"
+        ],
+        "forwarders": [
+          "eventgrid.azure.us"
+        ]
+      }
+    ]
+  },
+  "microsoft.eventgrid/namespaces": {
+    "Commercial": [
+      {
+        "groups": [
+          "topic"
+        ],
+        "zones": [
+          "privatelink.eventgrid.azure.net"
+        ],
+        "forwarders": [
+          "eventgrid.azure.net"
+        ]
+      },
+      {
+        "groups": [
+          "topicSpace"
+        ],
+        "zones": [
+          "privatelink.ts.eventgrid.azure.net"
+        ],
+        "forwarders": [
+          "eventgrid.azure.net"
+        ]
+      }
+    ]
+  },
+  "microsoft.eventgrid/partnernamespaces": {
+    "Commercial": [
+      {
+        "groups": [
+          "partnernamespace"
+        ],
+        "zones": [
+          "privatelink.eventgrid.azure.net"
+        ],
+        "forwarders": [
+          "eventgrid.azure.net"
+        ]
+      }
+    ]
+  },
+  "microsoft.apimanagement/service": {
+    "Commercial": [
+      {
+        "groups": [
+          "Gateway"
+        ],
+        "zones": [
+          "privatelink.azure-api.net"
+        ],
+        "forwarders": [
+          "azure-api.net"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "Gateway"
+        ],
+        "zones": [
+          "privatelink.azure-api.us"
+        ],
+        "forwarders": [
+          "azure-api.us"
+        ]
+      }
+    ]
+  },
+  "microsoft.healthcareapis/workspaces": {
+    "Commercial": [
+      {
+        "groups": [
+          "healthcareworkspace"
+        ],
+        "zones": [
+          "privatelink.azurehealthcareapis.com",
+          "privatelink.dicom.azurehealthcareapis.com"
+        ],
+        "forwarders": [
+          "workspace.azurehealthcareapis.com",
+          "fhir.azurehealthcareapis.com",
+          "dicom.azurehealthcareapis.com"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "healthcareworkspace"
+        ],
+        "zones": [
+          "privatelink.workspace.azurehealthcareapis.us",
+          "privatelink.fhir.azurehealthcareapis.us",
+          "privatelink.dicom.azurehealthcareapis.us"
+        ],
+        "forwarders": [
+          "workspace.azurehealthcareapis.us",
+          "fhir.azurehealthcareapis.us",
+          "dicom.azurehealthcareapis.us"
+        ]
+      }
+    ]
+  },
+  "microsoft.devices/iothubs": {
+    "Commercial": [
+      {
+        "groups": [
+          "iotHub"
+        ],
+        "zones": [
+          "privatelink.azure-devices.net",
+          "privatelink.servicebus.windows.net"
+        ],
+        "forwarders": [
+          "azure-devices.net",
+          "servicebus.windows.net"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "iotHub"
+        ],
+        "zones": [
+          "privatelink.azure-devices.us",
+          "privatelink.servicebus.windows.us"
+        ],
+        "forwarders": [
+          "azure-devices.us",
+          "servicebus.usgovcloudapi.net"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "iotHub"
+        ],
+        "zones": [
+          "privatelink.azure-devices.cn",
+          "privatelink.servicebus.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "azure-devices.cn",
+          "servicebus.chinacloudapi.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.devices/provisioningservices": {
+    "Commercial": [
+      {
+        "groups": [
+          "iotDps"
+        ],
+        "zones": [
+          "privatelink.azure-devices-provisioning.net"
+        ],
+        "forwarders": [
+          "azure-devices-provisioning.net"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "iotDps"
+        ],
+        "zones": [
+          "privatelink.azure-devices-provisioning.us"
+        ],
+        "forwarders": [
+          "azure-devices-provisioning.us"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "iotDps"
+        ],
+        "zones": [
+          "privatelink.azure-devices-provisioning.cn"
+        ],
+        "forwarders": [
+          "azure-devices-provisioning.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.deviceupdate/accounts": {
+    "Commercial": [
+      {
+        "groups": [
+          "DeviceUpdate"
+        ],
+        "zones": [
+          "privatelink.api.adu.microsoft.com"
+        ],
+        "forwarders": [
+          "api.adu.microsoft.com"
+        ]
+      }
+    ]
+  },
+  "microsoft.iotcentral/iotapps": {
+    "Commercial": [
+      {
+        "groups": [
+          "iotApp"
+        ],
+        "zones": [
+          "privatelink.azureiotcentral.com",
+          "privatelink.azure-devices.net",
+          "privatelink.servicebus.windows.net",
+          "privatelink.azure-devices-provisioning.net"
+        ],
+        "forwarders": [
+          "azureiotcentral.com",
+          "privatelink.azure-devices.net",
+          "privatelink.servicebus.windows.net",
+          "privatelink.azure-devices-provisioning.net"
+        ]
+      }
+    ]
+  },
+  "microsoft.digitaltwins/digitaltwinsinstances": {
+    "Commercial": [
+      {
+        "groups": [
+          "API"
+        ],
+        "zones": [
+          "privatelink.digitaltwins.azure.net"
+        ],
+        "forwarders": [
+          "digitaltwins.azure.net"
+        ]
+      }
+    ]
+  },
+  "microsoft.media/mediaservices": {
+    "Commercial": [
+      {
+        "groups": [
+          "keydelivery",
+          "liveevent",
+          "streamingendpoint"
+        ],
+        "zones": [
+          "privatelink.media.azure.net"
+        ],
+        "forwarders": [
+          "media.azure.net"
+        ]
+      }
+    ]
+  },
+  "microsoft.videoindexer/accounts": {
+    "Commercial": [
+      {
+        "groups": [
+          "account"
+        ],
+        "zones": [
+          "privatelink.api.videoindexer.ai"
+        ],
+        "forwarders": [
+          "api.videoindexer.ai"
+        ]
+      }
+    ]
+  },
+  "microsoft.automation/automationaccounts": {
+    "Commercial": [
+      {
+        "groups": [
+          "Webhook",
+          "DSCAndHybridWorker"
+        ],
+        "zones": [
+          "privatelink.azure-automation.net"
+        ],
+        "forwarders": [
+          "{regionCode}.azure-automation.net"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "Webhook",
+          "DSCAndHybridWorker"
+        ],
+        "zones": [
+          "privatelink.azure-automation.us"
+        ],
+        "forwarders": [
+          "azure-automation.us"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "Webhook",
+          "DSCAndHybridWorker"
+        ],
+        "zones": [
+          "privatelink.azure-automation.cn"
+        ],
+        "forwarders": [
+          "azure-automation.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.recoveryservices/vaults": {
+    "Commercial": [
+      {
+        "groups": [
+          "AzureBackup"
+        ],
+        "zones": [
+          "privatelink.{regionCode}.backup.windowsazure.com",
+          "privatelink.blob.core.windows.net",
+          "privatelink.queue.core.windows.net"
+        ],
+        "forwarders": [
+          "{regionCode}.backup.windowsazure.com",
+          "blob.core.windows.net",
+          "queue.core.windows.net"
+        ]
+      },
+      {
+        "groups": [
+          "AzureBackup_secondary"
+        ],
+        "zones": [
+          "privatelink.{regionCode}.backup.windowsazure.com",
+          "privatelink.blob.core.windows.net",
+          "privatelink.queue.core.windows.net"
+        ],
+        "forwarders": [
+          "{regionCode}.backup.windowsazure.com",
+          "blob.core.windows.net",
+          "queue.core.windows.net"
+        ]
+      },
+      {
+        "groups": [
+          "AzureSiteRecovery"
+        ],
+        "zones": [
+          "privatelink.siterecovery.windowsazure.com"
+        ],
+        "forwarders": [
+          "{regionCode}.siterecovery.windowsazure.com"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "AzureBackup"
+        ],
+        "zones": [
+          "privatelink.{regionCode}.backup.windowsazure.us"
+        ],
+        "forwarders": [
+          "{regionCode}.backup.windowsazure.us"
+        ]
+      },
+      {
+        "groups": [
+          "AzureSiteRecovery"
+        ],
+        "zones": [
+          "privatelink.siterecovery.windowsazure.us"
+        ],
+        "forwarders": [
+          "{regionCode}.siterecovery.windowsazure.us"
+        ]
+      }
+    ]
+  },
+  "microsoft.insights/privatelinkscopes": {
+    "Commercial": [
+      {
+        "groups": [
+          "azuremonitor"
+        ],
+        "zones": [
+          "privatelink.monitor.azure.com",
+          "privatelink.oms.opinsights.azure.com",
+          "privatelink.ods.opinsights.azure.com",
+          "privatelink.agentsvc.azure-automation.net",
+          "privatelink.blob.core.windows.net"
+        ],
+        "forwarders": [
+          "monitor.azure.com",
+          "oms.opinsights.azure.com",
+          "ods.opinsights.azure.com",
+          "agentsvc.azure-automation.net",
+          "blob.core.windows.net",
+          "services.visualstudio.com",
+          "applicationinsights.azure.com"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "azuremonitor"
+        ],
+        "zones": [
+          "privatelink.monitor.azure.us",
+          "privatelink.adx.monitor.azure.us",
+          "privatelink.oms.opinsights.azure.us",
+          "privatelink.ods.opinsights.azure.us",
+          "privatelink.agentsvc.azure-automation.us",
+          "privatelink.blob.core.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "monitor.azure.us",
+          "adx.monitor.azure.us",
+          "oms.opinsights.azure.us",
+          "ods.opinsights.azure.us",
+          "agentsvc.azure-automation.us",
+          "blob.core.usgovcloudapi.net"
+        ]
+      }
+    ]
+  },
+  "microsoft.purview/accounts": {
+    "Commercial": [
+      {
+        "groups": [
+          "account"
+        ],
+        "zones": [
+          "privatelink.purview.azure.com"
+        ],
+        "forwarders": [
+          "purview.azure.com"
+        ]
+      },
+      {
+        "groups": [
+          "portal"
+        ],
+        "zones": [
+          "privatelink.purviewstudio.azure.com"
+        ],
+        "forwarders": [
+          "purviewstudio.azure.com"
+        ]
+      },
+      {
+        "groups": [
+          "platform"
+        ],
+        "zones": [
+          "privatelink.purview-service.microsoft.com"
+        ],
+        "forwarders": [
+          "purview-service.microsoft.com"
+        ]
+      }
+    ]
+  },
+  "microsoft.migrate/migrateprojects": {
+    "Commercial": [
+      {
+        "groups": [
+          "Default"
+        ],
+        "zones": [
+          "privatelink.prod.migration.windowsazure.com"
+        ],
+        "forwarders": [
+          "prod.migration.windowsazure.com"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "Default"
+        ],
+        "zones": [
+          "privatelink.prod.migration.windowsazure.us"
+        ],
+        "forwarders": [
+          "prod.migration.windowsazure.us"
+        ]
+      }
+    ]
+  },
+  "microsoft.migrate/assessmentprojects": {
+    "Commercial": [
+      {
+        "groups": [
+          "Default"
+        ],
+        "zones": [
+          "privatelink.prod.migration.windowsazure.com"
+        ],
+        "forwarders": [
+          "prod.migration.windowsazure.com"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "Default"
+        ],
+        "zones": [
+          "privatelink.prod.migration.windowsazure.us"
+        ],
+        "forwarders": [
+          "prod.migration.windowsazure.us"
+        ]
+      }
+    ]
+  },
+  "microsoft.authorization/resourcemanagementprivatelinks": {
+    "Commercial": [
+      {
+        "groups": [
+          "ResourceManagement"
+        ],
+        "zones": [
+          "privatelink.azure.com"
+        ],
+        "forwarders": [
+          "azure.com"
+        ]
+      }
+    ]
+  },
+  "microsoft.dashboard/grafana": {
+    "Commercial": [
+      {
+        "groups": [
+          "grafana"
+        ],
+        "zones": [
+          "privatelink.grafana.azure.com"
+        ],
+        "forwarders": [
+          "grafana.azure.com"
+        ]
+      }
+    ]
+  },
+  "microsoft.monitor/accounts": {
+    "Commercial": [
+      {
+        "groups": [
+          "prometheusMetrics"
+        ],
+        "zones": [
+          "privatelink.{region}.prometheus.monitor.azure.com"
+        ],
+        "forwarders": [
+          "{region}.prometheus.monitor.azure.com"
+        ]
+      }
+    ]
+  },
+  "microsoft.keyvault/vaults": {
+    "Commercial": [
+      {
+        "groups": [
+          "vault"
+        ],
+        "zones": [
+          "privatelink.vaultcore.azure.net"
+        ],
+        "forwarders": [
+          "vault.azure.net",
+          "vaultcore.azure.net"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "vault"
+        ],
+        "zones": [
+          "privatelink.vaultcore.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "vault.usgovcloudapi.net",
+          "vaultcore.usgovcloudapi.net"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "vault"
+        ],
+        "zones": [
+          "privatelink.vaultcore.azure.cn"
+        ],
+        "forwarders": [
+          "vaultcore.azure.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.keyvault/managedhsms": {
+    "Commercial": [
+      {
+        "groups": [
+          "managedhsm"
+        ],
+        "zones": [
+          "privatelink.managedhsm.azure.net"
+        ],
+        "forwarders": [
+          "managedhsm.azure.net"
+        ]
+      }
+    ]
+  },
+  "microsoft.appconfiguration/configurationstores": {
+    "Commercial": [
+      {
+        "groups": [
+          "configurationStores"
+        ],
+        "zones": [
+          "privatelink.azconfig.io"
+        ],
+        "forwarders": [
+          "azconfig.io"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "configurationStores"
+        ],
+        "zones": [
+          "privatelink.azconfig.azure.us"
+        ],
+        "forwarders": [
+          "azconfig.azure.us"
+        ]
+      }
+    ]
+  },
+  "microsoft.attestation/attestationproviders": {
+    "Commercial": [
+      {
+        "groups": [
+          "standard"
+        ],
+        "zones": [
+          "privatelink.attest.azure.net"
+        ],
+        "forwarders": [
+          "attest.azure.net"
+        ]
+      }
+    ]
+  },
+  "microsoft.storage/storageaccounts": {
+    "Commercial": [
+      {
+        "groups": [
+          "blob",
+          "blob_secondary"
+        ],
+        "zones": [
+          "privatelink.blob.core.windows.net"
+        ],
+        "forwarders": [
+          "blob.core.windows.net"
+        ]
+      },
+      {
+        "groups": [
+          "table",
+          "table_secondary"
+        ],
+        "zones": [
+          "privatelink.table.core.windows.net"
+        ],
+        "forwarders": [
+          "table.core.windows.net"
+        ]
+      },
+      {
+        "groups": [
+          "queue",
+          "queue_secondary"
+        ],
+        "zones": [
+          "privatelink.queue.core.windows.net"
+        ],
+        "forwarders": [
+          "queue.core.windows.net"
+        ]
+      },
+      {
+        "groups": [
+          "file"
+        ],
+        "zones": [
+          "privatelink.file.core.windows.net"
+        ],
+        "forwarders": [
+          "file.core.windows.net"
+        ]
+      },
+      {
+        "groups": [
+          "web",
+          "web_secondary"
+        ],
+        "zones": [
+          "privatelink.web.core.windows.net"
+        ],
+        "forwarders": [
+          "web.core.windows.net"
+        ]
+      },
+      {
+        "groups": [
+          "dfs",
+          "dfs_secondary"
+        ],
+        "zones": [
+          "privatelink.dfs.core.windows.net"
+        ],
+        "forwarders": [
+          "dfs.core.windows.net"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "blob",
+          "blob_secondary"
+        ],
+        "zones": [
+          "privatelink.blob.core.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "blob.core.usgovcloudapi.net"
+        ]
+      },
+      {
+        "groups": [
+          "table",
+          "table_secondary"
+        ],
+        "zones": [
+          "privatelink.table.core.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "table.core.usgovcloudapi.net"
+        ]
+      },
+      {
+        "groups": [
+          "queue",
+          "queue_secondary"
+        ],
+        "zones": [
+          "privatelink.queue.core.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "queue.core.usgovcloudapi.net"
+        ]
+      },
+      {
+        "groups": [
+          "file",
+          "file_secondary"
+        ],
+        "zones": [
+          "privatelink.file.core.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "file.core.usgovcloudapi.net"
+        ]
+      },
+      {
+        "groups": [
+          "web",
+          "web_secondary"
+        ],
+        "zones": [
+          "privatelink.web.core.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "web.core.usgovcloudapi.net"
+        ]
+      },
+      {
+        "groups": [
+          "dfs",
+          "dfs_secondary"
+        ],
+        "zones": [
+          "privatelink.dfs.core.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "dfs.core.usgovcloudapi.net"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "blob",
+          "blob_secondary"
+        ],
+        "zones": [
+          "privatelink.blob.core.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "blob.core.chinacloudapi.cn"
+        ]
+      },
+      {
+        "groups": [
+          "table",
+          "table_secondary"
+        ],
+        "zones": [
+          "privatelink.table.core.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "table.core.chinacloudapi.cn"
+        ]
+      },
+      {
+        "groups": [
+          "queue",
+          "queue_secondary"
+        ],
+        "zones": [
+          "privatelink.queue.core.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "queue.core.chinacloudapi.cn"
+        ]
+      },
+      {
+        "groups": [
+          "file",
+          "file_secondary"
+        ],
+        "zones": [
+          "privatelink.file.core.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "file.core.chinacloudapi.cn"
+        ]
+      },
+      {
+        "groups": [
+          "web",
+          "web_secondary"
+        ],
+        "zones": [
+          "privatelink.web.core.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "web.core.chinacloudapi.cn"
+        ]
+      },
+      {
+        "groups": [
+          "dfs",
+          "dfs_secondary"
+        ],
+        "zones": [
+          "privatelink.dfs.core.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "dfs.core.chinacloudapi.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.storagesync/storagesyncservices": {
+    "Commercial": [
+      {
+        "groups": [
+          "afs"
+        ],
+        "zones": [
+          "privatelink.afs.azure.net"
+        ],
+        "forwarders": [
+          "afs.azure.net"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "afs"
+        ],
+        "zones": [
+          "privatelink.afs.azure.cn"
+        ],
+        "forwarders": [
+          "afs.azure.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.compute/diskaccesses": {
+    "Commercial": [
+      {
+        "groups": [
+          "disks"
+        ],
+        "zones": [
+          "privatelink.blob.core.windows.net"
+        ],
+        "forwarders": [
+          "blob.core.windows.net"
+        ]
+      }
+    ]
+  },
+  "microsoft.elasticsan/elasticsans": {
+    "Commercial": [
+      {
+        "groups": [
+          "volumegroup"
+        ],
+        "zones": [
+          "privatelink.blob.core.windows.net"
+        ],
+        "forwarders": [
+          "blob.storage.azure.net"
+        ]
+      }
+    ]
+  },
+  "microsoft.fileshares/fileshares": {
+    "Commercial": [
+      {
+        "groups": [
+          "FileShare"
+        ],
+        "zones": [
+          "privatelink.file.core.windows.net"
+        ],
+        "forwarders": [
+          "file.storage.azure.net"
+        ]
+      }
+    ]
+  },
+  "microsoft.search/searchservices": {
+    "Commercial": [
+      {
+        "groups": [
+          "searchService"
+        ],
+        "zones": [
+          "privatelink.search.windows.net"
+        ],
+        "forwarders": [
+          "search.windows.net"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "searchService"
+        ],
+        "zones": [
+          "privatelink.search.azure.us"
+        ],
+        "forwarders": [
+          "search.azure.us"
+        ]
+      }
+    ]
+  },
+  "microsoft.relay/namespaces": {
+    "Commercial": [
+      {
+        "groups": [
+          "namespace"
+        ],
+        "zones": [
+          "privatelink.servicebus.windows.net"
+        ],
+        "forwarders": [
+          "servicebus.windows.net"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "namespace"
+        ],
+        "zones": [
+          "privatelink.servicebus.usgovcloudapi.net"
+        ],
+        "forwarders": [
+          "servicebus.usgovcloudapi.net"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "namespace"
+        ],
+        "zones": [
+          "privatelink.servicebus.chinacloudapi.cn"
+        ],
+        "forwarders": [
+          "servicebus.chinacloudapi.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.web/sites": {
+    "Commercial": [
+      {
+        "groups": [
+          "sites"
+        ],
+        "zones": [
+          "privatelink.azurewebsites.net",
+          "scm.privatelink.azurewebsites.net"
+        ],
+        "forwarders": [
+          "azurewebsites.net",
+          "scm.azurewebsites.net"
+        ]
+      }
+    ],
+    "Government": [
+      {
+        "groups": [
+          "sites"
+        ],
+        "zones": [
+          "privatelink.azurewebsites.us",
+          "scm.privatelink.azurewebsites.us"
+        ],
+        "forwarders": [
+          "azurewebsites.us",
+          "scm.azurewebsites.us"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "sites"
+        ],
+        "zones": [
+          "privatelink.chinacloudsites.cn"
+        ],
+        "forwarders": [
+          "chinacloudsites.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.signalrservice/signalr": {
+    "Commercial": [
+      {
+        "groups": [
+          "signalr"
+        ],
+        "zones": [
+          "privatelink.service.signalr.net"
+        ],
+        "forwarders": [
+          "service.signalr.net"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "signalR"
+        ],
+        "zones": [
+          "privatelink.signalr.azure.cn"
+        ],
+        "forwarders": [
+          "service.signalr.azure.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.web/staticsites": {
+    "Commercial": [
+      {
+        "groups": [
+          "staticSites"
+        ],
+        "zones": [
+          "privatelink.azurestaticapps.net",
+          "privatelink.{partitionId}.azurestaticapps.net"
+        ],
+        "forwarders": [
+          "azurestaticapps.net",
+          "{partitionId}.azurestaticapps.net"
+        ]
+      }
+    ]
+  },
+  "microsoft.maps/accounts": {
+    "Commercial": [
+      {
+        "groups": [
+          "account"
+        ],
+        "zones": [
+          "privatelink.account.maps.azure.com"
+        ],
+        "forwarders": [
+          "account.maps.azure.com"
+        ]
+      }
+    ]
+  },
+  "microsoft.signalrservice/webpubsub": {
+    "Commercial": [
+      {
+        "groups": [
+          "webpubsub"
+        ],
+        "zones": [
+          "privatelink.webpubsub.azure.com"
+        ],
+        "forwarders": [
+          "webpubsub.azure.com"
+        ]
+      }
+    ]
+  },
+  "microsoft.hdinsight": {
+    "Government": [
+      {
+        "groups": [
+          "gateway",
+          "headnode"
+        ],
+        "zones": [
+          "privatelink.azurehdinsight.us"
+        ],
+        "forwarders": [
+          "azurehdinsight.us"
+        ]
+      }
+    ],
+    "China": [
+      {
+        "groups": [
+          "gateway",
+          "headnode"
+        ],
+        "zones": [
+          "privatelink.azurehdinsight.cn"
+        ],
+        "forwarders": [
+          "azurehdinsight.cn"
+        ]
+      }
+    ]
+  },
+  "microsoft.desktopvirtualization/workspaces microsoft.desktopvirtualization/hostpools": {
+    "Government": [
+      {
+        "groups": [
+          "feed",
+          "connection"
+        ],
+        "zones": [
+          "privatelink.wvd.azure.us"
+        ],
+        "forwarders": [
+          "wvd.azure.us"
+        ]
+      }
+    ]
+  },
+  "microsoft.purview": {
+    "Government": [
+      {
+        "groups": [
+          "account"
+        ],
+        "zones": [
+          "privatelink.purview.azure.us"
+        ],
+        "forwarders": [
+          "purview.azure.us"
+        ]
+      },
+      {
+        "groups": [
+          "portal"
+        ],
+        "zones": [
+          "privatelink.purviewstudio.azure.us"
+        ],
+        "forwarders": [
+          "purview.azure.com",
+          "purviewstudio.azure.us"
+        ]
+      }
+    ]
+  },
+  "microsoft.desktopvirtualization/workspaces and microsoft.desktopvirtualization/hostpools": {
+    "China": [
+      {
+        "groups": [
+          "feed",
+          "connection"
+        ],
+        "zones": [
+          "privatelink.wvd.azure.cn"
+        ],
+        "forwarders": [
+          "wvd.azure.cn"
+        ]
+      }
+    ]
+  }
+}

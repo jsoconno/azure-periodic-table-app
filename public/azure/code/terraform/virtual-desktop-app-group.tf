@@ -1,5 +1,5 @@
 resource "azurerm_virtual_desktop_application_group" "remoteapp" {
-  name                = "vdag-${local.naming_suffix}"
+  name                = "vdag-remote-${local.naming_suffix}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
 
@@ -10,7 +10,7 @@ resource "azurerm_virtual_desktop_application_group" "remoteapp" {
 }
 
 resource "azurerm_virtual_desktop_application_group" "desktopapp" {
-  name                = "vdag-${local.naming_suffix}"
+  name                = "vdag-desktop-${local.naming_suffix}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
 

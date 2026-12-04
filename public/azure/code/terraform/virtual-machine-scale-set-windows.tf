@@ -1,10 +1,15 @@
+variable "administrator_password" {
+  type      = string
+  sensitive = true
+}
+
 resource "azurerm_windows_virtual_machine_scale_set" "main" {
   name                 = "vmss-${local.naming_suffix}"
   resource_group_name  = azurerm_resource_group.main.name
   location             = azurerm_resource_group.main.location
   sku                  = "Standard_F2"
   instances            = 1
-  admin_password       = "P@55w0rd1234!"
+  admin_password       = var.administrator_password
   admin_username       = "adminuser"
   computer_name_prefix = "vm-"
 

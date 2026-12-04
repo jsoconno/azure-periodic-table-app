@@ -1,11 +1,21 @@
-resource "azurerm_cdn_endpoint" "main" {
-  name                = "cdne-${local.naming_suffix}"
-  profile_name        = azurerm_cdn_profile.main.name
-  location            = azurerm_resource_group.main.location
-  resource_group_name = azurerm_resource_group.main.name
-
-  origin {
-    name      = "cdne-${local.naming_suffix}"
-    host_name = "www.contoso.com"
+terraform {
+  required_providers {
+    azapi = {
+      source  = "Azure/azapi"
+      version = "~> 2.0"
+    }
   }
+}
+
+variable "resource_id" {
+  type = string
+}
+
+data "azapi_resource" "existing" {
+  type        = "Microsoft.Cdn/profiles/endpoints@2026-10-01"
+  resource_id = var.resource_id
+}
+
+output "name" {
+  value = data.azapi_resource.existing.name
 }

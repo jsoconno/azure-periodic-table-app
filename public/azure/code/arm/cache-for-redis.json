@@ -1,47 +1,19 @@
 {
-  "type": "Microsoft.Cache/redis",
-  "apiVersion": "2022-06-01",
-  "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "resourceId": {
+      "type": "string",
+      "metadata": {
+        "description": "Full resource ID of the existing Microsoft.Cache/Redis resource."
+      }
+    }
   },
-  "identity": {
-    "type": "string",
-    "userAssignedIdentities": {}
-  },
-  "properties": {
-    "enableNonSslPort": "bool",
-    "minimumTlsVersion": "string",
-    "publicNetworkAccess": "string",
-    "redisConfiguration": {
-      "aof-backup-enabled": "string",
-      "aof-storage-connection-string-0": "string",
-      "aof-storage-connection-string-1": "string",
-      "authnotrequired": "string",
-      "maxfragmentationmemory-reserved": "string",
-      "maxmemory-delta": "string",
-      "maxmemory-policy": "string",
-      "maxmemory-reserved": "string",
-      "preferred-data-persistence-auth-method": "string",
-      "rdb-backup-enabled": "string",
-      "rdb-backup-frequency": "string",
-      "rdb-backup-max-snapshot-count": "string",
-      "rdb-storage-connection-string": "string"
-    },
-    "redisVersion": "string",
-    "replicasPerMaster": "int",
-    "replicasPerPrimary": "int",
-    "shardCount": "int",
-    "sku": {
-      "capacity": "int",
-      "family": "string",
-      "name": "string"
-    },
-    "staticIP": "string",
-    "subnetId": "string",
-    "tenantSettings": {}
-  },
-  "zones": [ "string" ]
+  "resources": [],
+  "outputs": {
+    "name": {
+      "type": "string",
+      "value": "[reference(parameters('resourceId'), '2024-11-01', 'Full').name]"
+    }
+  }
 }

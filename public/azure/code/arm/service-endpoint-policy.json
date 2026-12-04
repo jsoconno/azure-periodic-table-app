@@ -1,26 +1,19 @@
 {
-  "type": "Microsoft.Network/serviceEndpointPolicies",
-  "apiVersion": "2023-04-01",
-  "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
-  "properties": {
-    "contextualServiceEndpointPolicies": [ "string" ],
-    "serviceAlias": "string",
-    "serviceEndpointPolicyDefinitions": [
-      {
-        "id": "string",
-        "name": "string",
-        "properties": {
-          "description": "string",
-          "service": "string",
-          "serviceResources": [ "string" ]
-        },
-        "type": "string"
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "resourceId": {
+      "type": "string",
+      "metadata": {
+        "description": "Full resource ID of the existing Microsoft.Network/serviceEndpointPolicies resource."
       }
-    ]
+    }
+  },
+  "resources": [],
+  "outputs": {
+    "name": {
+      "type": "string",
+      "value": "[reference(parameters('resourceId'), '2026-05-01', 'Full').name]"
+    }
   }
 }

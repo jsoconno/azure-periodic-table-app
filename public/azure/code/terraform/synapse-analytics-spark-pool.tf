@@ -1,8 +1,14 @@
+variable "spark_version" {
+  description = "A Synapse Spark runtime supported in the workspace region."
+  type        = string
+}
+
 resource "azurerm_synapse_spark_pool" "main" {
   name                 = "synsp${local.naming_suffix}"
   synapse_workspace_id = azurerm_synapse_workspace.main.id
   node_size_family     = "MemoryOptimized"
   node_size            = "Small"
+  spark_version        = var.spark_version
   cache_size           = 100
 
   auto_scale {
@@ -12,21 +18,6 @@ resource "azurerm_synapse_spark_pool" "main" {
 
   auto_pause {
     delay_in_minutes = 15
-  }
-
-  library_requirement {
-    content  = <<EOF
-    appnope==0.1.0
-    beautifulsoup4==4.6.3
-    EOF
-    filename = "requirements.txt"
-  }
-
-  spark_config {
-    content  = <<EOF
-    spark.shuffle.spill                true
-    EOF
-    filename = "config.txt"
   }
 
   tags = var.tags

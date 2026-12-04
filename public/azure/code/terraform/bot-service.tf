@@ -1,10 +1,21 @@
-resource "azurerm_cognitive_account" "main" {
-  name                = "bot-${local.naming_suffix}"
-  location            = azurerm_resource_group.main.location
-  resource_group_name = azurerm_resource_group.main.name
-  kind                = "Face"
+terraform {
+  required_providers {
+    azapi = {
+      source  = "Azure/azapi"
+      version = "~> 2.0"
+    }
+  }
+}
 
-  sku_name = "S0"
+variable "resource_id" {
+  type = string
+}
 
-  tags = var.tags
+data "azapi_resource" "existing" {
+  type        = "Microsoft.BotService/botServices@2022-09-15"
+  resource_id = var.resource_id
+}
+
+output "name" {
+  value = data.azapi_resource.existing.name
 }

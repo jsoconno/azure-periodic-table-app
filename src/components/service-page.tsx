@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight, Calculator, CircleDollarSign, Terminal } from 'lucide-react';
+import type { getPrivateEndpoints } from '@/app/data/private-endpoints';
 import type { Item } from '@/app/data/azure';
 import { prefix } from '@/prefix';
 import Header from './header';
@@ -18,26 +19,21 @@ function ReferenceLink({ href, children, icon }: { href: string; children: strin
   return <a className="inline-flex items-center gap-1 text-sm font-medium underline decoration-border underline-offset-4 hover:decoration-current" href={href} target="_blank" rel="noopener noreferrer">{icon}{children}<ArrowUpRight size={14} /></a>;
 }
 
-const dnsFields = [
-  ['subresourceNames', 'Subresources'],
-  ['privateDnsZoneNames', 'Private DNS zones'],
-  ['publicDnsForwarderNames', 'Public DNS forwarders'],
-] as const;
+const cloudNames: Record<string, string> = { Commercial: 'Azure public cloud', Government: 'Azure Government', China: 'Azure operated by 21Vianet (China)' };
 
-export default function ServicePage({ activeElement: service }: { activeElement: Item }) {
+export default function ServicePage({ activeElement: service, endpoints }: { activeElement: Item; endpoints?: ReturnType<typeof getPrivateEndpoints> }) {
   const resource = service.resource && service.entity && `${service.resource}/${service.entity}`;
-  const templateDocs = resource && `https://learn.microsoft.com/en-us/azure/templates/${resource}`;
-  const examples = [
+  const templateDocs = resource && `https://learn.microsoft.com/en-us/azure/templates/${resource.toLowerCase()}`;
+  const retired = /^(Retired|Discontinued)/.test(service.lifecycle ?? '');
+  const examples = retired ? [] : [
     { name: 'Terraform', language: 'hcl', code: service.terraformCode, docs: service.terraformUrl },
     { name: 'Bicep', language: 'bicep', code: service.bicepCode, docs: templateDocs && templateDocs + '?pivots=deployment-language-bicep' },
     { name: 'ARM template', language: 'json', code: service.armCode, docs: templateDocs && templateDocs + '?pivots=deployment-language-arm-template' },
-  ];
-  const environments = Object.entries(service.dnsConfiguration ?? {}).filter(([, data]) =>
-    dnsFields.some(([key]) => data[key]?.length));
+  ].filter(example => example.code?.trim());
   const sections = [
-    ['overview', 'Overview'], ['naming', 'Naming rules'], ['examples', 'Code examples'],
+    ['overview', 'Overview'], ['naming', 'Naming rules'], ...(examples.length ? [['examples', 'Code examples']] : []),
     ...examples.map(example => ['code-' + example.language, example.name]),
-    ...(environments.length ? [['endpoints', 'Private endpoints']] : []),
+    ...(endpoints ? [['endpoints', 'Private endpoints']] : []),
     ['tools', 'Documentation and tools'],
   ];
 
@@ -52,7 +48,7 @@ export default function ServicePage({ activeElement: service }: { activeElement:
             <p className="flex items-center gap-2 text-sm text-muted-foreground"><CategoryDot category={service.category} />{service.category}</p>
             <div className="flex items-center gap-3">
               <Image width={48} height={48} alt="" src={prefix + service.icon} />
-              <h1 className="text-4xl font-semibold capitalize tracking-tight sm:text-5xl">{service.name}</h1>
+              <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{service.name}</h1>
             </div>
             <p className="max-w-[70ch] text-base leading-7 text-muted-foreground">{service.description}</p>
             {service.lifecycle && <p className="border-l-4 border-amber-500 pl-3 text-sm font-medium">{service.lifecycle}</p>}
@@ -66,25 +62,34 @@ export default function ServicePage({ activeElement: service }: { activeElement:
               <div><dt>Allowed characters</dt><dd className="[overflow-wrap:anywhere]">{service.restrictions}</dd></div>
               <div><dt>Uniqueness scope</dt><dd>{service.scope || 'See service documentation'}</dd></div>
             </dl>
+            <div className="mt-4"><ReferenceLink href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/resource-name-rules">Microsoft resource naming rules</ReferenceLink></div>
             {service.namingSource && <p className="mt-4 text-sm text-muted-foreground">{service.namingSource}{service.namingKey && <> · <a className="underline" href="https://registry.terraform.io/modules/Azure/avm-utl-naming/azure/0.3.0">AVM naming key</a> <code className="break-all">{service.namingKey}</code></>}</p>}
           </section>
-          <section id="examples">
+          {examples.length > 0 && <section id="examples">
             <h2>Code examples</h2>
-            <p className="mb-5 text-sm text-muted-foreground">{service.exampleNote || 'Replace placeholders before deployment.'}</p>
+            <p className="mb-5 text-sm text-muted-foreground">{service.exampleNote || 'Adapt the examples to your environment and supply referenced resources and variables.'}</p>
             <div className="space-y-7">{examples.map(example => <div key={example.name} id={'code-' + example.language}>
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3>{example.name}</h3>
                 {example.docs && <ReferenceLink href={example.docs}>{example.name + ' documentation'}</ReferenceLink>}
               </div>
+              {(example.code?.startsWith('resource symbolicname ') || (example.language === 'json' && /"name":\s*"string"/.test(example.code ?? '') && !(example.code ?? '').includes('"$schema"'))) &&
+                <p className="mb-2 text-sm text-muted-foreground">Resource schema excerpt. Type placeholders show the shape of the resource. Use the linked reference for current API versions and deployment syntax.</p>}
               <CodeSnippet codeString={example.code} language={example.language} />
             </div>)}</div>
-          </section>
-          {environments.length > 0 && <section id="endpoints"><h2>Private endpoints</h2>
-            {environments.map(([environment, data]) => <div key={environment} className="mb-6">
-              <h3 className="mb-3 capitalize">{environment}</h3>
-              <dl className="space-y-3">{dnsFields.map(([key, label]) => data[key]?.length > 0 && <div key={key}>
-                <dt>{label}</dt><dd className="flex flex-wrap gap-1">{data[key].map(value => <CopyBox key={value} text={value} />)}</dd>
-              </div>)}</dl>
+          </section>}
+          {endpoints && <section id="endpoints"><h2>Private endpoints</h2>
+            {endpoints.note && <div className="mb-4"><p className="mb-2">{endpoints.note.text}</p><ReferenceLink href={endpoints.note.url}>Service networking guidance</ReferenceLink></div>}
+            {endpoints.target && <><p className="mb-2 text-sm">{endpoints.related ? 'Configure the private endpoint on the related resource' : 'Private endpoint target'} <code className="break-all">{endpoints.target}</code>.</p>
+            <p className="mb-4 text-sm text-muted-foreground">Choose the group ID for the connection you need. Available groups and DNS records depend on the cloud, region, SKU, and enabled features.</p></>}
+            {Object.entries(endpoints.clouds).map(([cloud, rows]) => <div key={cloud} className="mb-6">
+              <h3>{cloudNames[cloud]}</h3>
+              {rows.map(row => <dl key={row.groups.join(',')} className="space-y-2 border-b py-3">
+                {([['Target subresources (group IDs)', row.groups], ['Private DNS zones', row.zones], ['Public DNS zones to forward', row.forwarders]] as const).filter(([, values]) => values.length > 0).map(([label, values]) => <div key={label}>
+                  <dt>{label}</dt><dd className="flex flex-wrap gap-1">{values.map(value => <CopyBox key={value} text={value} />)}</dd>
+                </div>)}
+              </dl>)}
             </div>)}
+            {endpoints.target && <ReferenceLink href="https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns">Microsoft private endpoint DNS reference and exceptions</ReferenceLink>}
           </section>}
           <section id="tools">
             <h2>Documentation and tools</h2>

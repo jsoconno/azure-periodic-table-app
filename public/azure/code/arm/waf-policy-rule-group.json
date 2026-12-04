@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "resourceId": {
+      "type": "string",
+      "metadata": {
+        "description": "Full resource ID of the existing Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies resource."
+      }
+    }
+  },
+  "resources": [],
+  "outputs": {
+    "managedRuleSets": {
+      "type": "array",
+      "value": "[reference(parameters('resourceId'), '2026-05-01', 'Full').properties.managedRules.managedRuleSets]"
+    }
+  }
+}

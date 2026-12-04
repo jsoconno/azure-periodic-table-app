@@ -1,21 +1,19 @@
 {
-  "type": "Microsoft.Purview/accounts",
-  "apiVersion": "2021-12-01",
-  "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "resourceId": {
+      "type": "string",
+      "metadata": {
+        "description": "Full resource ID of the existing Microsoft.Purview/accounts resource."
+      }
+    }
   },
-  "identity": {
-    "type": "string",
-    "userAssignedIdentities": {}
-  },
-  "properties": {
-    "cloudConnectors": {},
-    "managedEventHubState": "string",
-    "managedResourceGroupName": "string",
-    "managedResourcesPublicNetworkAccess": "string",
-    "publicNetworkAccess": "string"
+  "resources": [],
+  "outputs": {
+    "name": {
+      "type": "string",
+      "value": "[reference(parameters('resourceId'), '2021-12-01', 'Full').name]"
+    }
   }
 }

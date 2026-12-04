@@ -52,7 +52,7 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
 
   const term = query.trim().toLowerCase();
   const matches = services.filter(item => (!category || item.category === category) &&
-    [item.name, item.id, item.slug, item.entity].some(value => value?.toLowerCase().includes(term)));
+    [item.name, item.id, item.id.replaceAll('-', ' '), item.slug, item.entity, item.resource && [item.resource, item.entity].join('/')].some(value => value?.toLowerCase().includes(term)));
   const filtered = Boolean(term || category);
   function reset() {
     setQuery('');
@@ -112,7 +112,7 @@ export default function TableWrapper({ children }: { children: React.ReactNode }
         {view === 'List' && matches.length > 0 && <ul aria-label="Matching services" className="service-list">
           {matches.map(item => <li key={item.id}><Link prefetch={false} href={`/resource/${item.id}`} className="service-row">
             <Image src={item.icon} alt="" width={24} height={24} className="h-6 w-6 object-contain" />
-            <span className="min-w-0 flex-1"><span className="block font-medium capitalize">{item.name}</span><span className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground"><CategoryDot category={item.category}/>{item.category}</span></span>
+            <span className="min-w-0 flex-1"><span className="block font-medium">{item.name}</span><span className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground"><CategoryDot category={item.category}/>{item.category}</span></span>
             <code className="rounded-md bg-secondary px-2 py-1 text-xs">{item.slug}</code><ChevronRight size={15} aria-hidden="true" />
           </Link></li>)}
         </ul>}

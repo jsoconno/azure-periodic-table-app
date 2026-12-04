@@ -1,17 +1,26 @@
 {
-  "type": "Microsoft.EventHub/clusters",
-  "apiVersion": "2022-10-01-preview",
-  "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "name": {
+      "type": "string"
+    },
+    "namespaceName": {
+      "type": "string"
+    }
   },
-  "sku": {
-    "capacity": "int",
-    "name": "Dedicated"
-  },
-  "properties": {
-    "supportsScaling": "bool"
-  }
+  "resources": [
+    {
+      "type": "Microsoft.EventHub/namespaces/eventhubs",
+      "apiVersion": "2026-01-01",
+      "name": "[format('{0}/{1}', parameters('namespaceName'), parameters('name'))]",
+      "properties": {
+        "partitionCount": 2,
+        "retentionDescription": {
+          "cleanupPolicy": "Delete",
+          "retentionTimeInHours": 24
+        }
+      }
+    }
+  ]
 }

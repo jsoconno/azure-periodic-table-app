@@ -1,57 +1,19 @@
 {
-  "type": "Microsoft.Web/serverfarms",
-  "apiVersion": "2022-03-01",
-  "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
-  "sku": {
-    "capabilities": [
-      {
-        "name": "string",
-        "reason": "string",
-        "value": "string"
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "resourceId": {
+      "type": "string",
+      "metadata": {
+        "description": "Full resource ID of the existing Microsoft.HybridCompute/machines resource."
       }
-    ],
-    "capacity": "int",
-    "family": "string",
-    "locations": [ "string" ],
-    "name": "string",
-    "size": "string",
-    "skuCapacity": {
-      "default": "int",
-      "elasticMaximum": "int",
-      "maximum": "int",
-      "minimum": "int",
-      "scaleType": "string"
-    },
-    "tier": "string"
+    }
   },
-  "kind": "string",
-  "extendedLocation": {
-    "name": "string"
-  },
-  "properties": {
-    "elasticScaleEnabled": "bool",
-    "freeOfferExpirationTime": "string",
-    "hostingEnvironmentProfile": {
-      "id": "string"
-    },
-    "hyperV": "bool",
-    "isSpot": "bool",
-    "isXenon": "bool",
-    "kubeEnvironmentProfile": {
-      "id": "string"
-    },
-    "maximumElasticWorkerCount": "int",
-    "perSiteScaling": "bool",
-    "reserved": "bool",
-    "spotExpirationTime": "string",
-    "targetWorkerCount": "int",
-    "targetWorkerSizeId": "int",
-    "workerTierName": "string",
-    "zoneRedundant": "bool"
+  "resources": [],
+  "outputs": {
+    "name": {
+      "type": "string",
+      "value": "[reference(parameters('resourceId'), '2026-09-01', 'Full').name]"
+    }
   }
 }

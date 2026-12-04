@@ -11,7 +11,7 @@ resource "azurerm_virtual_network" "main" {
   }
 
   subnet {
-    name             = "vnet-${local.naming_suffix}"
+    name             = "workload"
     address_prefixes = ["10.0.2.0/24"]
     security_group   = azurerm_network_security_group.main.id
   }

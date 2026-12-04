@@ -79,7 +79,7 @@
   border-top: 6px solid var(--category);
 }
 a.service-tile:hover, a.service-tile:focus-visible { @apply border-foreground shadow-sm; }
-.tile-name { @apply text-[13px] leading-[1.12] capitalize; overflow-wrap: anywhere; }
+.tile-name { @apply text-[13px] leading-[1.12]; overflow-wrap: anywhere; }
 .tile-muted { opacity: .24; }
 .service-list { @apply divide-y overflow-hidden rounded-xl border; }
 .service-row { @apply flex min-h-14 items-center gap-3 px-4 py-2 hover:bg-muted focus-visible:bg-muted focus-visible:-outline-offset-2; }

@@ -1,15 +1,18 @@
-resource symbolicname 'Microsoft.EventHub/clusters@2022-10-01-preview' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    capacity: int
-    name: 'Dedicated'
-  }
+param name string
+param namespaceName string
+
+resource eventNamespace 'Microsoft.EventHub/namespaces@2026-01-01' existing = {
+  name: namespaceName
+}
+
+resource example 'Microsoft.EventHub/namespaces/eventhubs@2026-01-01' = {
+  name: name
+  parent: eventNamespace
   properties: {
-    supportsScaling: bool
+    partitionCount: 2
+    retentionDescription: {
+      cleanupPolicy: 'Delete'
+      retentionTimeInHours: 24
+    }
   }
 }

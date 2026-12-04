@@ -14,7 +14,7 @@ resource "azurerm_application_gateway" "network" {
   location            = azurerm_resource_group.main.location
 
   sku {
-    name     = "agw-${local.naming_suffix}"
+    name     = "Standard_v2"
     tier     = "Standard_v2"
     capacity = 2
   }

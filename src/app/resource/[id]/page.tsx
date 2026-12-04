@@ -1,4 +1,5 @@
 import { columns } from '@/app/data/azure';
+import { getPrivateEndpoints } from '@/app/data/private-endpoints';
 import ServicePage from '@/components/service-page';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -17,8 +18,7 @@ export async function generateMetadata({ params }: RouteProps) {
   const { id } = await params;
   const service = services.find(item => item.id === id);
   if (!service) notFound();
-  const name = service.name.replace(/\b\w/g, letter => letter.toUpperCase());
-  const title = `${name} | Azure Periodic Table by Infracodebase`;
+  const title = `${service.name} | Azure Periodic Table by Infracodebase`;
   return { title, description: service.description, openGraph: { title, description: service.description } };
 }
 
@@ -40,5 +40,5 @@ export default async function Page({ params }: RouteProps) {
     readExample(service.id, 'bicep', '.bicep'),
     readExample(service.id, 'arm', '.json'),
   ]);
-  return <ServicePage activeElement={{ ...service, terraformCode, bicepCode, armCode }} />;
+  return <ServicePage endpoints={getPrivateEndpoints(service)} activeElement={{ ...service, terraformCode, bicepCode, armCode }} />;
 }

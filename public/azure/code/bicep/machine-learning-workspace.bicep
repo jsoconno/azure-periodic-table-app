@@ -1,17 +1,4 @@
-resource symbolicname 'Microsoft.MachineLearning/workspaces@2019-10-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    name: 'string'
-    tier: 'string'
-  }
-  properties: {
-    keyVaultIdentifierId: 'string'
-    ownerEmail: 'string'
-    userStorageAccountId: 'string'
-  }
-}
+@description('Full resource ID of the existing Microsoft.MachineLearningServices/workspaces resource.')
+param resourceId string
+
+output name string = reference(resourceId, '2026-09-01', 'Full').name

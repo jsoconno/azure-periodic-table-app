@@ -1,8 +1,6 @@
-resource "azurerm_sql_database" "main" {
-  name                = "sqldb-${local.naming_suffix}"
-  resource_group_name = azurerm_resource_group.main.name
-  location            = azurerm_resource_group.main.location
-  server_name         = azurerm_sql_server.main.name
-
-  tags = var.tags
+resource "azurerm_mssql_database" "main" {
+  name      = "sqldb-${local.naming_suffix}"
+  server_id = azurerm_mssql_server.main.id
+  sku_name  = "S0"
+  tags      = var.tags
 }

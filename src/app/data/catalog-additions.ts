@@ -16,9 +16,9 @@ export const catalogAdditions: Item[] = [
     restrictions: "Lowercase letters, numbers, and hyphens. Start with lowercase letter or number. Can't use consecutive hyphens.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "storage_account_blob_service_container_blob_container",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.storage/storageaccounts/blobservices/containers",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.storage/storageaccounts/blobservices/containers?pivots=deployment-language-terraform",
-    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Storage%2FstorageAccounts%2FblobServices%2Fcontainers",
+    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Storage%2FstorageAccounts",
     icon: "/azure/icons/catalog/Storage-Container.svg",
     terraformCode: "",
   },
@@ -27,7 +27,7 @@ export const catalogAdditions: Item[] = [
     pricingReferenceUrl: "https://azure.microsoft.com/en-us/pricing/details/storage/files/",
     name: "Azure Files share",
     slug: "share",
-    description: "Provides a managed file share in a storage account for shared file access.",
+    description: "Create an Azure Files share in a storage account. For private access, connect to the file subresource of the storage account.",
     category: Categories.STORAGE,
     resource: "Microsoft.Storage",
     entity: "storageAccounts/fileServices/shares",
@@ -36,9 +36,9 @@ export const catalogAdditions: Item[] = [
     restrictions: "Lowercase letters, numbers, and hyphens Can't start or end with hyphen. Can't use consecutive hyphens.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "storage_account_file_service_share",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.storage/storageaccounts/fileservices/shares",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.storage/storageaccounts/fileservices/shares?pivots=deployment-language-terraform",
-    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Storage%2FstorageAccounts%2FfileServices%2Fshares",
+    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Storage%2FstorageAccounts",
     icon: "/azure/icons/catalog/Azure-Fileshares.svg",
     terraformCode: "",
   },
@@ -56,9 +56,9 @@ export const catalogAdditions: Item[] = [
     restrictions: "Pattern: ^[a-z0-9]([a-z0-9]|(-(?!-))){1,61}[a-z0-9]$",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "storage_queue",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.storage/storageaccounts/queueservices/queues",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/storage/queues/storage-queues-introduction",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.storage/storageaccounts/queueservices/queues?pivots=deployment-language-terraform",
-    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Storage%2FstorageAccounts%2FqueueServices%2Fqueues",
+    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Storage%2FstorageAccounts",
     icon: "/azure/icons/catalog/Storage-Queue.svg",
     terraformCode: "",
   },
@@ -76,9 +76,9 @@ export const catalogAdditions: Item[] = [
     restrictions: "Pattern: ^[A-Za-z][A-Za-z0-9]{2,62}$",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "storage_table",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.storage/storageaccounts/tableservices/tables",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/storage/tables/table-storage-overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.storage/storageaccounts/tableservices/tables?pivots=deployment-language-terraform",
-    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Storage%2FstorageAccounts%2FtableServices%2Ftables",
+    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Storage%2FstorageAccounts",
     icon: "/azure/icons/catalog/Table.svg",
     terraformCode: "",
   },
@@ -96,34 +96,10 @@ export const catalogAdditions: Item[] = [
     restrictions: "Alphanumerics, spaces, periods, hyphens, and underscores Can't end with period or space.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "storage_sync_service",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.storagesync/storagesyncservices",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.storagesync/storagesyncservices?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.StorageSync%2FstorageSyncServices",
     icon: "/azure/icons/catalog/Storage-Sync-Services.svg",
-    dnsConfiguration: {
-      "commercial": {
-        "subresourceNames": [
-          "afs"
-        ],
-        "privateDnsZoneNames": [
-          "privatelink.afs.azure.net"
-        ],
-        "publicDnsForwarderNames": [
-          "afs.azure.net"
-        ]
-      },
-      "china": {
-        "subresourceNames": [
-          "afs"
-        ],
-        "privateDnsZoneNames": [
-          "privatelink.afs.azure.cn"
-        ],
-        "publicDnsForwarderNames": [
-          "afs.azure.cn"
-        ]
-      }
-    },
     terraformCode: "",
   },
   {
@@ -140,45 +116,10 @@ export const catalogAdditions: Item[] = [
     restrictions: "Pattern: ^[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "flexible_server",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.dbforpostgresql/flexibleservers",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.dbforpostgresql/flexibleservers?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.DBforPostgreSQL%2FflexibleServers",
     icon: "/azure/icons/catalog/Azure-Database-PostgreSQL-Server.svg",
-    dnsConfiguration: {
-      "commercial": {
-        "subresourceNames": [
-          "postgresqlServer"
-        ],
-        "privateDnsZoneNames": [
-          "privatelink.postgres.database.azure.com"
-        ],
-        "publicDnsForwarderNames": [
-          "postgres.database.azure.com"
-        ]
-      },
-      "government": {
-        "subresourceNames": [
-          "postgresqlServer"
-        ],
-        "privateDnsZoneNames": [
-          "privatelink.postgres.database.usgovcloudapi.net"
-        ],
-        "publicDnsForwarderNames": [
-          "postgres.database.usgovcloudapi.net"
-        ]
-      },
-      "china": {
-        "subresourceNames": [
-          "postgresqlServer"
-        ],
-        "privateDnsZoneNames": [
-          "privatelink.postgres.database.chinacloudapi.cn"
-        ],
-        "publicDnsForwarderNames": [
-          "postgres.database.chinacloudapi.cn"
-        ]
-      }
-    },
     terraformCode: "",
   },
   {
@@ -194,45 +135,10 @@ export const catalogAdditions: Item[] = [
     length: "1–63",
     restrictions: "Pattern: ^[a-z0-9][-a-z0-9]*(?<!-)$",
     namingSource: "Directory abbreviation",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.dbformysql/flexibleservers",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.dbformysql/flexibleservers?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.DBforMySQL%2FflexibleServers",
     icon: "/azure/icons/catalog/Azure-Database-MySQL-Server.svg",
-    dnsConfiguration: {
-      "commercial": {
-        "subresourceNames": [
-          "mysqlServer"
-        ],
-        "privateDnsZoneNames": [
-          "privatelink.mysql.database.azure.com"
-        ],
-        "publicDnsForwarderNames": [
-          "mysql.database.azure.com"
-        ]
-      },
-      "government": {
-        "subresourceNames": [
-          "mysqlServer"
-        ],
-        "privateDnsZoneNames": [
-          "privatelink.mysql.database.usgovcloudapi.net"
-        ],
-        "publicDnsForwarderNames": [
-          "mysql.database.usgovcloudapi.net"
-        ]
-      },
-      "china": {
-        "subresourceNames": [
-          "mysqlServer"
-        ],
-        "privateDnsZoneNames": [
-          "privatelink.mysql.database.chinacloudapi.cn"
-        ],
-        "publicDnsForwarderNames": [
-          "mysql.database.chinacloudapi.cn"
-        ]
-      }
-    },
     terraformCode: "",
   },
   {
@@ -249,23 +155,10 @@ export const catalogAdditions: Item[] = [
     restrictions: "Pattern: ^(?=.{1,60}$)[A-Za-z0-9]+(-[A-Za-z0-9]+)*$",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "redis_enterprise",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.cache/redisenterprise",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/redis/overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.cache/redisenterprise?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Cache%2FredisEnterprise",
     icon: "/azure/icons/catalog/Azure-Managed-Redis.svg",
-    dnsConfiguration: {
-      "commercial": {
-        "subresourceNames": [
-          "redisEnterprise"
-        ],
-        "privateDnsZoneNames": [
-          "privatelink.redis.azure.net"
-        ],
-        "publicDnsForwarderNames": [
-          "{region}.redis.azure.net"
-        ]
-      }
-    },
     terraformCode: "",
   },
   {
@@ -282,9 +175,9 @@ export const catalogAdditions: Item[] = [
     restrictions: "Can't use: <>*%&:\\/? or control characters Can't end with period or space.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "server_elastic_pool",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.sql/servers/elasticpools",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.sql/servers/elasticpools?pivots=deployment-language-terraform",
-    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Sql%2Fservers%2FelasticPools",
+    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Sql%2Fservers",
     icon: "/azure/icons/catalog/SQL-Elastic-Pools.svg",
     terraformCode: "",
   },
@@ -302,9 +195,9 @@ export const catalogAdditions: Item[] = [
     restrictions: "See Microsoft’s resource reference.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "database_account_sql_database",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.documentdb/databaseaccounts/sqldatabases",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/cosmos-db/resource-model",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.documentdb/databaseaccounts/sqldatabases?pivots=deployment-language-terraform",
-    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.DocumentDB%2FdatabaseAccounts%2FsqlDatabases",
+    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.DocumentDB%2FdatabaseAccounts",
     icon: "/azure/icons/catalog/Azure-Cosmos-DB.svg",
     terraformCode: "",
   },
@@ -321,9 +214,9 @@ export const catalogAdditions: Item[] = [
     length: "See resource reference",
     restrictions: "See Microsoft’s resource reference.",
     namingSource: "Directory abbreviation",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.documentdb/databaseaccounts/sqldatabases/containers",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/cosmos-db/partitioning-overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.documentdb/databaseaccounts/sqldatabases/containers?pivots=deployment-language-terraform",
-    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.DocumentDB%2FdatabaseAccounts%2FsqlDatabases%2Fcontainers",
+    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.DocumentDB%2FdatabaseAccounts",
     icon: "/azure/icons/catalog/Azure-Cosmos-DB.svg",
     terraformCode: "",
   },
@@ -341,7 +234,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "Alphanumerics, underscores, and hyphens. Start and end with alphanumeric.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "dns_resolver",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/dnsresolvers",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/dnsresolvers?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Network%2FdnsResolvers",
     icon: "/azure/icons/catalog/DNS-Private-Resolver.svg",
@@ -361,7 +254,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "Alphanumerics and hyphens. Start and end with alphanumeric.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "profile_front_door_standard_premium",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.cdn/profiles",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.cdn/profiles?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Cdn%2Fprofiles",
     icon: "/azure/icons/catalog/Front-Door-and-CDN-Profiles.svg",
@@ -381,9 +274,9 @@ export const catalogAdditions: Item[] = [
     restrictions: "See Microsoft’s resource reference.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "profile_afd_endpoint",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.cdn/profiles/afdendpoints",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/frontdoor/endpoint",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.cdn/profiles/afdendpoints?pivots=deployment-language-terraform",
-    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Cdn%2Fprofiles%2FafdEndpoints",
+    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Cdn%2Fprofiles",
     icon: "/azure/icons/catalog/Front-Door-and-CDN-Profiles.svg",
     terraformCode: "",
   },
@@ -401,7 +294,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "Alphanumerics, underscores, and hyphens. Start and end with alphanumeric.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "dns_forwarding_ruleset",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/dnsforwardingrulesets",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/dns/private-resolver-endpoints-rulesets",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/dnsforwardingrulesets?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Network%2FdnsForwardingRulesets",
     icon: "/azure/icons/catalog/DNS-Private-Resolver.svg",
@@ -421,7 +314,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "See Microsoft’s resource reference.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "virtual_hub_virtual_wan_hub",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualhubs",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/virtual-wan/hub-settings",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualhubs?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Network%2FvirtualHubs",
     icon: "/azure/icons/catalog/Virtual-WAN-Hub.svg",
@@ -441,7 +334,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "See Microsoft’s resource reference.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "network_ddos_protection_plan",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/ddosprotectionplans",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/ddosprotectionplans?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Network%2FddosProtectionPlans",
     icon: "/azure/icons/catalog/DDoS-Protection-Plans.svg",
@@ -460,7 +353,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "Use a GUID for the role assignment name.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "role_assignment",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.authorization/roleassignments",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.authorization/roleassignments?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Authorization%2FroleAssignments",
     exampleNote: "These examples look up an existing resource by its full Azure resource ID. The documentation links include deployment syntax.",
@@ -481,7 +374,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "Use the workload identifier, such as VirtualMachines.",
     namingSource: "Directory abbreviation",
     namingKey: "pricing",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.security/pricings",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.security/pricings?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Security%2Fpricings",
     exampleNote: "These examples look up an existing resource by its full Azure resource ID. The documentation links include deployment syntax.",
@@ -500,7 +393,7 @@ export const catalogAdditions: Item[] = [
     length: "7",
     restrictions: "Use the literal name default.",
     namingSource: "Directory abbreviation",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.securityinsights/onboardingstates",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/sentinel/overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.securityinsights/onboardingstates?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.SecurityInsights%2FonboardingStates",
     exampleNote: "These examples look up an existing resource by its full Azure resource ID. The documentation links include deployment syntax.",
@@ -521,23 +414,10 @@ export const catalogAdditions: Item[] = [
     restrictions: "See Microsoft’s resource reference.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "managed_hsm",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.keyvault/managedhsms",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.keyvault/managedhsms?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.KeyVault%2FmanagedHSMs",
     icon: "/azure/icons/catalog/Key-Vaults.svg",
-    dnsConfiguration: {
-      "commercial": {
-        "subresourceNames": [
-          "managedhsm"
-        ],
-        "privateDnsZoneNames": [
-          "privatelink.managedhsm.azure.net"
-        ],
-        "publicDnsForwarderNames": [
-          "managedhsm.azure.net"
-        ]
-      }
-    },
     terraformCode: "",
   },
   {
@@ -554,7 +434,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "See Microsoft’s resource reference.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "monitor_diagnostic_setting",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.insights/diagnosticsettings",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/azure-monitor/platform/diagnostic-settings",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.insights/diagnosticsettings?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Insights%2FdiagnosticSettings",
     exampleNote: "These examples look up an existing resource by its full Azure resource ID. The documentation links include deployment syntax.",
@@ -575,7 +455,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "See Microsoft’s resource reference.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "data_collection_rule",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.insights/datacollectionrules",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.insights/datacollectionrules?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Insights%2FdataCollectionRules",
     icon: "/azure/icons/catalog/Data-Collection-Rules.svg",
@@ -586,7 +466,7 @@ export const catalogAdditions: Item[] = [
     pricingReferenceUrl: "https://azure.microsoft.com/en-us/pricing/details/backup/",
     name: "Backup vault",
     slug: "bvault",
-    description: "Manages Azure Data Protection backups for supported workloads such as disks and blobs.",
+    description: "Protect supported workloads such as Azure disks and blobs with Azure Data Protection. Microsoft documents private endpoint support separately for Recovery Services vaults.",
     category: Categories.MANAGEMENT,
     resource: "Microsoft.DataProtection",
     entity: "backupVaults",
@@ -595,7 +475,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "Alphanumerics and hyphens. Start with a letter.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "backup_vault",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.dataprotection/backupvaults",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/backup/backup-vault-overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.dataprotection/backupvaults?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.DataProtection%2FbackupVaults",
     icon: "/azure/icons/catalog/Backup-Vault.svg",
@@ -615,23 +495,10 @@ export const catalogAdditions: Item[] = [
     restrictions: "Pattern: ^(?!-)[a-zA-Z0-9-]+[^-]$",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "monitor_workspace",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.monitor/accounts",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/azure-monitor/metrics/azure-monitor-workspace-overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.monitor/accounts?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Monitor%2Faccounts",
     icon: "/azure/icons/catalog/Monitor.svg",
-    dnsConfiguration: {
-      "commercial": {
-        "subresourceNames": [
-          "prometheusMetrics"
-        ],
-        "privateDnsZoneNames": [
-          "privatelink.{region}.prometheus.monitor.azure.com"
-        ],
-        "publicDnsForwarderNames": [
-          "{region}.prometheus.monitor.azure.com"
-        ]
-      }
-    },
     terraformCode: "",
   },
   {
@@ -648,7 +515,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "Can't use: *#&+:<>?@%{}\\/| or control characters Can't end with space or period.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "metric_alert",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.insights/metricalerts",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-types",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.insights/metricalerts?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Insights%2FmetricAlerts",
     icon: "/azure/icons/catalog/Alerts.svg",
@@ -668,7 +535,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "See Microsoft’s resource reference.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "data_collection_endpoint",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.insights/datacollectionendpoints",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-endpoint-overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.insights/datacollectionendpoints?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Insights%2FdataCollectionEndpoints",
     icon: "/azure/icons/catalog/Data-Collection-Rules.svg",
@@ -687,38 +554,10 @@ export const catalogAdditions: Item[] = [
     restrictions: "Alphanumerics and hyphens. Start and end with alphanumeric.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "account_ai_services",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.CognitiveServices%2Faccounts",
     icon: "/azure/icons/catalog/AI-Foundry.svg",
-    dnsConfiguration: {
-      "commercial": {
-        "subresourceNames": [
-          "account"
-        ],
-        "privateDnsZoneNames": [
-          "privatelink.cognitiveservices.azure.com",
-          "privatelink.openai.azure.com",
-          "privatelink.services.ai.azure.com"
-        ],
-        "publicDnsForwarderNames": [
-          "cognitiveservices.azure.com",
-          "openai.azure.com",
-          "services.ai.azure.com"
-        ]
-      },
-      "government": {
-        "subresourceNames": [
-          "account"
-        ],
-        "privateDnsZoneNames": [
-          "privatelink.cognitiveservices.azure.us"
-        ],
-        "publicDnsForwarderNames": [
-          "cognitiveservices.azure.us"
-        ]
-      }
-    },
     terraformCode: "",
   },
   {
@@ -734,9 +573,9 @@ export const catalogAdditions: Item[] = [
     restrictions: "Pattern: ^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "account_project",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts/projects",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/architecture",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts/projects?pivots=deployment-language-terraform",
-    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.CognitiveServices%2Faccounts%2Fprojects",
+    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.CognitiveServices%2Faccounts",
     icon: "/azure/icons/catalog/Foundry-Project.svg",
     terraformCode: "",
   },
@@ -754,7 +593,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "Pattern: ^[-\\w\\._\\(\\)]+$",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "app_job",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.app/jobs",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/container-apps/jobs",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.app/jobs?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.App%2Fjobs",
     icon: "/azure/icons/catalog/Worker-Container-App.svg",
@@ -794,9 +633,9 @@ export const catalogAdditions: Item[] = [
     restrictions: "The abbreviation shown is for user pools. The system pool abbreviation is npsystem.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "managed_cluster_agent_pool_user",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.containerservice/managedclusters/agentpools",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/aks/create-node-pools",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.containerservice/managedclusters/agentpools?pivots=deployment-language-terraform",
-    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.ContainerService%2FmanagedClusters%2FagentPools",
+    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.ContainerService%2FmanagedClusters",
     icon: "/azure/icons/catalog/Kubernetes-Services.svg",
     terraformCode: "",
   },
@@ -814,7 +653,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "Pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "fleet",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.containerservice/fleets",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/kubernetes-fleet/overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.containerservice/fleets?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.ContainerService%2Ffleets",
     icon: "/azure/icons/catalog/Kubernetes-Fleet-Manager.svg",
@@ -834,9 +673,9 @@ export const catalogAdditions: Item[] = [
     restrictions: "Alphanumerics, periods, hyphens, and underscores. Start and end with alphanumeric.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "namespace_topic_subscription",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.servicebus/namespaces/topics/subscriptions",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.servicebus/namespaces/topics/subscriptions?pivots=deployment-language-terraform",
-    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.ServiceBus%2Fnamespaces%2Ftopics%2Fsubscriptions",
+    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.ServiceBus%2Fnamespaces",
     icon: "/azure/icons/catalog/Azure-Service-Bus.svg",
     terraformCode: "",
   },
@@ -854,9 +693,9 @@ export const catalogAdditions: Item[] = [
     restrictions: "Alphanumerics, periods, hyphens, and underscores. Start and end with alphanumeric.",
     namingSource: "Cloud Adoption Framework",
     namingKey: "namespace_topic_subscription_rule",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.servicebus/namespaces/topics/subscriptions/rules",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/service-bus-messaging/topic-filters",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.servicebus/namespaces/topics/subscriptions/rules?pivots=deployment-language-terraform",
-    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.ServiceBus%2Fnamespaces%2Ftopics%2Fsubscriptions%2Frules",
+    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.ServiceBus%2Fnamespaces",
     icon: "/azure/icons/catalog/Azure-Service-Bus.svg",
     terraformCode: "",
   },
@@ -874,25 +713,10 @@ export const catalogAdditions: Item[] = [
     restrictions: "Pattern: ^[a-zA-Z0-9-]*$",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "event_grid_namespace",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.eventgrid/namespaces",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/event-grid/concepts-event-grid-namespaces",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.eventgrid/namespaces?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.EventGrid%2Fnamespaces",
     icon: "/azure/icons/catalog/Event-Grid-Topics.svg",
-    dnsConfiguration: {
-      "commercial": {
-        "subresourceNames": [
-          "topic",
-          "topicSpace"
-        ],
-        "privateDnsZoneNames": [
-          "privatelink.eventgrid.azure.net",
-          "privatelink.ts.eventgrid.azure.net"
-        ],
-        "publicDnsForwarderNames": [
-          "eventgrid.azure.net"
-        ]
-      }
-    },
     terraformCode: "",
   },
   {
@@ -909,7 +733,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "See Microsoft’s resource reference.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "system_topic",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.eventgrid/systemtopics",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/event-grid/system-topics",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.eventgrid/systemtopics?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.EventGrid%2FsystemTopics",
     icon: "/azure/icons/catalog/Event-Grid-Topics.svg",
@@ -929,9 +753,9 @@ export const catalogAdditions: Item[] = [
     restrictions: "Alphanumerics, periods, hyphens, and underscores. Start and end with letter or number.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "namespace_eventhub_consumergroup",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.eventhub/namespaces/eventhubs/consumergroups",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-features",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.eventhub/namespaces/eventhubs/consumergroups?pivots=deployment-language-terraform",
-    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.EventHub%2Fnamespaces%2Feventhubs%2Fconsumergroups",
+    portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.EventHub%2Fnamespaces",
     icon: "/azure/icons/catalog/Event-Hubs.svg",
     terraformCode: "",
   },
@@ -949,7 +773,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "Display name can contain any characters. Resource name can't use: #<>%&:\\?/ or control characters. Can't end with period or space.",
     namingSource: "Directory abbreviation",
     namingKey: "policy_assignment",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.authorization/policyassignments",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/assignment-structure",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.authorization/policyassignments?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Authorization%2FpolicyAssignments",
     exampleNote: "These examples look up an existing resource by its full Azure resource ID. The documentation links include deployment syntax.",
@@ -968,7 +792,7 @@ export const catalogAdditions: Item[] = [
     length: "1–90",
     restrictions: "Pattern: ^[-\\w\\._\\(\\)]+$",
     namingSource: "Directory abbreviation",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.resources/deploymentstacks",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deployment-stacks",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.resources/deploymentstacks?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Resources%2FdeploymentStacks",
     exampleNote: "These examples look up an existing resource by its full Azure resource ID. The documentation links include deployment syntax.",
@@ -988,7 +812,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "Alphanumerics, underscores, parentheses, hyphens, and periods",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "template_spec",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.resources/templatespecs",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/template-specs",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.resources/templatespecs?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Resources%2FtemplateSpecs",
     icon: "/azure/icons/catalog/Template-Specs.svg",
@@ -1007,7 +831,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "Pattern: ^[A-Za-z0-9-_.]{1,64}$",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "image_template",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.virtualmachineimages/imagetemplates",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/virtual-machines/image-builder-overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.virtualmachineimages/imagetemplates?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.VirtualMachineImages%2FimageTemplates",
     exampleNote: "These examples look up an existing resource by its full Azure resource ID. The documentation links include deployment syntax.",
@@ -1027,7 +851,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "See Microsoft’s resource reference.",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "maintenance_configuration",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.maintenance/maintenanceconfigurations",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/virtual-machines/maintenance-configurations",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.maintenance/maintenanceconfigurations?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Maintenance%2FmaintenanceConfigurations",
     icon: "/azure/icons/catalog/Maintenance-Configuration.svg",
@@ -1047,23 +871,10 @@ export const catalogAdditions: Item[] = [
     restrictions: "Pattern: ^[a-zA-Z][a-zA-Z0-9-]{1,61}[a-zA-Z0-9]$",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "web_pub_sub",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.signalrservice/webpubsub",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/azure-web-pubsub/overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.signalrservice/webpubsub?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.SignalRService%2FwebPubSub",
     icon: "/azure/icons/catalog/pubsub.svg",
-    dnsConfiguration: {
-      "commercial": {
-        "subresourceNames": [
-          "webpubsub"
-        ],
-        "privateDnsZoneNames": [
-          "privatelink.webpubsub.azure.com"
-        ],
-        "publicDnsForwarderNames": [
-          "webpubsub.azure.com"
-        ]
-      }
-    },
     terraformCode: "",
   },
   {
@@ -1079,7 +890,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "Pattern: ^[a-zA-Z0-9][a-zA-Z0-9-.]*$",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "pool",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.devopsinfrastructure/pools",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/devops/managed-devops-pools/overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.devopsinfrastructure/pools?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.DevOpsInfrastructure%2Fpools",
     exampleNote: "These examples look up an existing resource by its full Azure resource ID. The documentation links include deployment syntax.",
@@ -1089,9 +900,9 @@ export const catalogAdditions: Item[] = [
   {
     id: "azure-migrate-project",
     pricingReferenceUrl: "https://azure.microsoft.com/en-us/pricing/details/azure-migrate/",
-    name: "Azure Migrate project",
+    name: "Azure Catalyst project",
     slug: "migrate",
-    description: "Groups discovery, assessment, and migration activity for an estate moving to Azure.",
+    description: "Formerly Azure Migrate. A project groups discovery, assessment, and migration work across an estate. Existing projects keep their Microsoft.Migrate resource IDs.",
     category: Categories.MIGRATION,
     resource: "Microsoft.Migrate",
     entity: "migrateProjects",
@@ -1099,34 +910,10 @@ export const catalogAdditions: Item[] = [
     length: "3–24",
     restrictions: "Pattern: ^[a-zA-Z0-9-]{3,24}$",
     namingSource: "Directory abbreviation",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.migrate/migrateprojects",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/migrate/migrate-overview",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.migrate/migrateprojects?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Migrate%2FmigrateProjects",
     icon: "/azure/icons/catalog/Azure-Migrate.svg",
-    dnsConfiguration: {
-      "commercial": {
-        "subresourceNames": [
-          "Default"
-        ],
-        "privateDnsZoneNames": [
-          "privatelink.prod.migration.windowsazure.com"
-        ],
-        "publicDnsForwarderNames": [
-          "prod.migration.windowsazure.com"
-        ]
-      },
-      "government": {
-        "subresourceNames": [
-          "Default"
-        ],
-        "privateDnsZoneNames": [
-          "privatelink.prod.migration.windowsazure.us"
-        ],
-        "publicDnsForwarderNames": [
-          "prod.migration.windowsazure.us"
-        ]
-      }
-    },
     terraformCode: "",
   },
   {
@@ -1143,7 +930,7 @@ export const catalogAdditions: Item[] = [
     restrictions: "Pattern: ^[A-Za-z0-9@.\\-_ ]*$",
     namingSource: "Azure Verified Modules naming utility v0.3.0",
     namingKey: "scaling_plan",
-    learnUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.desktopvirtualization/scalingplans",
+    learnUrl: "https://learn.microsoft.com/en-us/azure/virtual-desktop/autoscale-scaling-plan",
     terraformUrl: "https://learn.microsoft.com/en-us/azure/templates/microsoft.desktopvirtualization/scalingplans?pivots=deployment-language-terraform",
     portalUrl: "https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.DesktopVirtualization%2FscalingPlans",
     icon: "/azure/icons/catalog/Azure-Virtual-Desktop.svg",

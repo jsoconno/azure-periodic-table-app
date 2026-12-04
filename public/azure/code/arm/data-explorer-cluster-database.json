@@ -1,8 +1,19 @@
 {
-  "type": "Microsoft.Kusto/clusters/databases",
-  "apiVersion": "2023-05-02",
-  "name": "string",
-  "location": "string",
-  "kind": "string"
-
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "resourceId": {
+      "type": "string",
+      "metadata": {
+        "description": "Full resource ID of the existing Microsoft.Kusto/clusters/databases resource."
+      }
+    }
+  },
+  "resources": [],
+  "outputs": {
+    "name": {
+      "type": "string",
+      "value": "[reference(parameters('resourceId'), '2025-02-14', 'Full').name]"
+    }
+  }
 }

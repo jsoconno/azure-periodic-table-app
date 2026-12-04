@@ -1,3 +1,8 @@
+variable "administrator_password" {
+  type      = string
+  sensitive = true
+}
+
 resource "azurerm_mssql_managed_instance" "main" {
   name                = "sqlmi-${local.naming_suffix}"
   resource_group_name = azurerm_resource_group.main.name
@@ -10,7 +15,7 @@ resource "azurerm_mssql_managed_instance" "main" {
   vcores             = 4
 
   administrator_login          = "mradministrator"
-  administrator_login_password = "thisIsDog11"
+  administrator_login_password = var.administrator_password
 
   depends_on = [
     azurerm_subnet_network_security_group_association.main,

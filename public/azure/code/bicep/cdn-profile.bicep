@@ -1,19 +1,4 @@
-resource symbolicname 'Microsoft.Cdn/profiles@2022-11-01-preview' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    name: 'string'
-  }
-  identity: {
-    type: 'string'
-    userAssignedIdentities: {}
-  }
-  properties: {
-    extendedProperties: {}
-    originResponseTimeoutSeconds: int
-  }
-}
+@description('Full resource ID of the existing Microsoft.Cdn/profiles resource.')
+param resourceId string
+
+output name string = reference(resourceId, '2026-10-01', 'Full').name

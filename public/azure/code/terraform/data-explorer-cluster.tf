@@ -4,8 +4,8 @@ resource "azurerm_kusto_cluster" "main" {
   resource_group_name = azurerm_resource_group.main.name
 
   sku {
-    name     = "dec${local.naming_suffix}"
-    capacity = 2
+    name     = "Dev(No SLA)_Standard_E2a_v4"
+    capacity = 1
   }
 
   tags = var.tags

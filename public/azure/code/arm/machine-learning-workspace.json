@@ -1,19 +1,19 @@
 {
-  "type": "Microsoft.MachineLearning/workspaces",
-  "apiVersion": "2019-10-01",
-  "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "resourceId": {
+      "type": "string",
+      "metadata": {
+        "description": "Full resource ID of the existing Microsoft.MachineLearningServices/workspaces resource."
+      }
+    }
   },
-  "sku": {
-    "name": "string",
-    "tier": "string"
-  },
-  "properties": {
-    "keyVaultIdentifierId": "string",
-    "ownerEmail": "string",
-    "userStorageAccountId": "string"
+  "resources": [],
+  "outputs": {
+    "name": {
+      "type": "string",
+      "value": "[reference(parameters('resourceId'), '2026-09-01', 'Full').name]"
+    }
   }
 }
