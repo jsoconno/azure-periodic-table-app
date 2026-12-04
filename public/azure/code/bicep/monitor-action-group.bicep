@@ -1,10 +1,6 @@
 resource symbolicname 'Microsoft.Insights/actionGroups@2022-06-01' = {
-  name: 'string'
   location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
+  name: 'string'
   properties: {
     armRoleReceivers: [
       {
@@ -100,5 +96,8 @@ resource symbolicname 'Microsoft.Insights/actionGroups@2022-06-01' = {
         useCommonAlertSchema: bool
       }
     ]
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

@@ -1,17 +1,15 @@
 {
   "type": "Microsoft.Devices/provisioningServices",
-  "apiVersion": "2022-12-12",
+  "apiVersion": "2026-11-01",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
-  "sku": {
-    "capacity": "int",
-    "name": "S1"
-  },
   "etag": "string",
+  "identity": {
+    "type": "string",
+    "userAssignedIdentities": {
+      "{customized property}": {}
+    }
+  },
+  "location": "string",
   "properties": {
     "allocationPolicy": "string",
     "authorizationPolicies": [
@@ -19,20 +17,20 @@
         "keyName": "string",
         "primaryKey": "string",
         "rights": "string",
-        "secondaryKey": "string",
-        "keyName": "string",
-        "primaryKey": "string",
-        "rights": "string",
         "secondaryKey": "string"
       }
     ],
+    "disableLocalAuth": "bool",
     "enableDataResidency": "bool",
     "iotHubs": [
       {
         "allocationWeight": "int",
         "applyAllocationPolicy": "bool",
+        "authenticationType": "string",
         "connectionString": "string",
-        "location": "string"
+        "hostName": "string",
+        "location": "string",
+        "selectedUserAssignedIdentityResourceId": "string"
       }
     ],
     "ipFilterRules": [
@@ -61,5 +59,12 @@
     "state": "string"
   },
   "resourcegroup": "string",
-  "subscriptionid": "string"
+  "sku": {
+    "capacity": "int",
+    "name": "string"
+  },
+  "subscriptionid": "string",
+  "tags": {
+    "{customized property}": "string"
+  }
 }

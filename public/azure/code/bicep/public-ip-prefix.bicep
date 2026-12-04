@@ -1,24 +1,17 @@
-resource symbolicname 'Microsoft.Network/publicIPPrefixes@2023-04-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    name: 'Standard'
-    tier: 'string'
-  }
+resource symbolicname 'Microsoft.Network/publicIPPrefixes@2026-05-01' = {
   extendedLocation: {
     name: 'string'
-    type: 'EdgeZone'
+    type: 'string'
   }
+  location: 'string'
+  name: 'string'
   properties: {
     customIPPrefix: {
       id: 'string'
     }
     ipTags: [
       {
+        firstPartyServiceTagId: 'string'
         ipTagType: 'string'
         tag: 'string'
       }
@@ -28,7 +21,13 @@ resource symbolicname 'Microsoft.Network/publicIPPrefixes@2023-04-01' = {
       location: 'string'
       properties: {
         idleTimeoutInMinutes: int
+        nat64: 'string'
         publicIpAddresses: [
+          {
+            id: 'string'
+          }
+        ]
+        publicIpAddressesV6: [
           {
             id: 'string'
           }
@@ -38,17 +37,37 @@ resource symbolicname 'Microsoft.Network/publicIPPrefixes@2023-04-01' = {
             id: 'string'
           }
         ]
+        publicIpPrefixesV6: [
+          {
+            id: 'string'
+          }
+        ]
+        serviceGateway: {
+          id: 'string'
+        }
+        sourceVirtualNetwork: {
+          id: 'string'
+        }
       }
       sku: {
-        name: 'Standard'
+        name: 'string'
       }
-      tags: {}
+      tags: {
+        {customized property}: 'string'
+      }
       zones: [
         'string'
       ]
     }
     prefixLength: int
     publicIPAddressVersion: 'string'
+  }
+  sku: {
+    name: 'string'
+    tier: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
   zones: [
     'string'

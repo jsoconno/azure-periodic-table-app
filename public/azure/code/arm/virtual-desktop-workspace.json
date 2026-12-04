@@ -1,23 +1,15 @@
 {
   "type": "Microsoft.DesktopVirtualization/workspaces",
-  "apiVersion": "2022-10-14-preview",
+  "apiVersion": "2026-09-01-preview",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
-  "sku": {
-    "capacity": "int",
-    "family": "string",
-    "name": "string",
-    "size": "string",
-    "tier": "string"
+  "identity": {
+    "type": "string",
+    "userAssignedIdentities": {
+      "{customized property}": {}
+    }
   },
   "kind": "string",
-  "identity": {
-    "type": "SystemAssigned"
-  },
+  "location": "string",
   "managedBy": "string",
   "plan": {
     "name": "string",
@@ -27,9 +19,23 @@
     "version": "string"
   },
   "properties": {
-    "applicationGroupReferences": [ "string" ],
+    "applicationGroupReferences": [
+      "string"
+    ],
+    "deploymentScope": "string",
     "description": "string",
     "friendlyName": "string",
+    "oboTenantId": "string",
     "publicNetworkAccess": "string"
+  },
+  "sku": {
+    "capacity": "int",
+    "family": "string",
+    "name": "string",
+    "size": "string",
+    "tier": "string"
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

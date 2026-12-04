@@ -1,14 +1,17 @@
 {
   "type": "Microsoft.Network/azureFirewalls",
-  "apiVersion": "2023-04-01",
+  "apiVersion": "2026-05-01",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
+  "extendedLocation": {
+    "name": "string",
+    "type": "string"
   },
+  "location": "string",
   "properties": {
-    "additionalProperties": {},
+    "additionalProperties": {
+      "{customized property}": "string"
+    },
+    "aiSecurityAddOn": "bool",
     "applicationRuleCollections": [
       {
         "id": "string",
@@ -21,7 +24,9 @@
           "rules": [
             {
               "description": "string",
-              "fqdnTags": [ "string" ],
+              "fqdnTags": [
+                "string"
+              ],
               "name": "string",
               "protocols": [
                 {
@@ -29,14 +34,24 @@
                   "protocolType": "string"
                 }
               ],
-              "sourceAddresses": [ "string" ],
-              "sourceIpGroups": [ "string" ],
-              "targetFqdns": [ "string" ]
+              "sourceAddresses": [
+                "string"
+              ],
+              "sourceIpGroups": [
+                "string"
+              ],
+              "targetFqdns": [
+                "string"
+              ]
             }
           ]
         }
       }
     ],
+    "autoscaleConfiguration": {
+      "maxCapacity": "int",
+      "minCapacity": "int"
+    },
     "firewallPolicy": {
       "id": "string"
     },
@@ -89,12 +104,22 @@
           "rules": [
             {
               "description": "string",
-              "destinationAddresses": [ "string" ],
-              "destinationPorts": [ "string" ],
+              "destinationAddresses": [
+                "string"
+              ],
+              "destinationPorts": [
+                "string"
+              ],
               "name": "string",
-              "protocols": [ "string" ],
-              "sourceAddresses": [ "string" ],
-              "sourceIpGroups": [ "string" ],
+              "protocols": [
+                "string"
+              ],
+              "sourceAddresses": [
+                "string"
+              ],
+              "sourceIpGroups": [
+                "string"
+              ],
               "translatedAddress": "string",
               "translatedFqdn": "string",
               "translatedPort": "string"
@@ -115,14 +140,28 @@
           "rules": [
             {
               "description": "string",
-              "destinationAddresses": [ "string" ],
-              "destinationFqdns": [ "string" ],
-              "destinationIpGroups": [ "string" ],
-              "destinationPorts": [ "string" ],
+              "destinationAddresses": [
+                "string"
+              ],
+              "destinationFqdns": [
+                "string"
+              ],
+              "destinationIpGroups": [
+                "string"
+              ],
+              "destinationPorts": [
+                "string"
+              ],
               "name": "string",
-              "protocols": [ "string" ],
-              "sourceAddresses": [ "string" ],
-              "sourceIpGroups": [ "string" ]
+              "protocols": [
+                "string"
+              ],
+              "sourceAddresses": [
+                "string"
+              ],
+              "sourceIpGroups": [
+                "string"
+              ]
             }
           ]
         }
@@ -132,10 +171,16 @@
       "name": "string",
       "tier": "string"
     },
+    "tcpIdleTimeoutInMinutes": "int",
     "threatIntelMode": "string",
     "virtualHub": {
       "id": "string"
     }
   },
-  "zones": [ "string" ]
+  "tags": {
+    "{customized property}": "string"
+  },
+  "zones": [
+    "string"
+  ]
 }

@@ -1,6 +1,6 @@
-resource symbolicname 'Microsoft.Network/networkSecurityGroups/securityRules@2023-04-01' = {
-  name: 'string'
+resource symbolicname 'Microsoft.Network/networkSecurityGroups/securityRules@2026-05-01' = {
   parent: resourceSymbolicName
+  name: 'string'
   properties: {
     access: 'string'
     description: 'string'
@@ -13,7 +13,9 @@ resource symbolicname 'Microsoft.Network/networkSecurityGroups/securityRules@202
         id: 'string'
         location: 'string'
         properties: {}
-        tags: {}
+        tags: {
+          {customized property}: 'string'
+        }
       }
     ]
     destinationPortRange: 'string'
@@ -32,7 +34,9 @@ resource symbolicname 'Microsoft.Network/networkSecurityGroups/securityRules@202
         id: 'string'
         location: 'string'
         properties: {}
-        tags: {}
+        tags: {
+          {customized property}: 'string'
+        }
       }
     ]
     sourcePortRange: 'string'

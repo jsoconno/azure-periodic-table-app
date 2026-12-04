@@ -1,19 +1,12 @@
-resource symbolicname 'Microsoft.Kusto/clusters@2023-05-02' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    capacity: int
-    name: 'string'
-    tier: 'string'
-  }
+resource symbolicname 'Microsoft.Kusto/clusters@2025-02-14' = {
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     acceptedAudiences: [
       {
@@ -26,6 +19,13 @@ resource symbolicname 'Microsoft.Kusto/clusters@2023-05-02' = {
     allowedIpRangeList: [
       'string'
     ]
+    calloutPolicies: [
+      {
+        calloutType: 'string'
+        calloutUriRegex: 'string'
+        outboundAccess: 'string'
+      }
+    ]
     enableAutoStop: bool
     enableDiskEncryption: bool
     enableDoubleEncryption: bool
@@ -33,20 +33,17 @@ resource symbolicname 'Microsoft.Kusto/clusters@2023-05-02' = {
     enableStreamingIngest: bool
     engineType: 'string'
     keyVaultProperties: {
+      federatedIdentityClientId: 'string'
       keyName: 'string'
       keyVaultUri: 'string'
       keyVersion: 'string'
       userIdentity: 'string'
     }
     languageExtensions: {
+      nextLink: 'string'
       value: [
         {
-          languageExtensionImageName: 'string'
-          languageExtensionName: 'string'
-        }
-      ]
-      value: [
-        {
+          languageExtensionCustomImageName: 'string'
           languageExtensionImageName: 'string'
           languageExtensionName: 'string'
         }
@@ -70,8 +67,17 @@ resource symbolicname 'Microsoft.Kusto/clusters@2023-05-02' = {
     virtualNetworkConfiguration: {
       dataManagementPublicIpId: 'string'
       enginePublicIpId: 'string'
+      state: 'string'
       subnetId: 'string'
     }
+  }
+  sku: {
+    capacity: int
+    name: 'string'
+    tier: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
   zones: [
     'string'

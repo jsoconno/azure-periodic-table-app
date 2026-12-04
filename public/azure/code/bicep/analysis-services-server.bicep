@@ -1,15 +1,6 @@
 resource symbolicname 'Microsoft.AnalysisServices/servers@2017-08-01' = {
-  name: 'string'
   location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    capacity: int
-    name: 'string'
-    tier: 'string'
-  }
+  name: 'string'
   properties: {
     asAdministrators: {
       members: [
@@ -38,5 +29,13 @@ resource symbolicname 'Microsoft.AnalysisServices/servers@2017-08-01' = {
       name: 'string'
       tier: 'string'
     }
+  }
+  sku: {
+    capacity: int
+    name: 'string'
+    tier: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

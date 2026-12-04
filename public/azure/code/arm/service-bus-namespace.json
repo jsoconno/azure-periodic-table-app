@@ -1,21 +1,14 @@
 {
   "type": "Microsoft.ServiceBus/namespaces",
-  "apiVersion": "2022-10-01-preview",
+  "apiVersion": "2026-07-01-preview",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
-  "sku": {
-    "capacity": "int",
-    "name": "string",
-    "tier": "string"
-  },
   "identity": {
     "type": "string",
-    "userAssignedIdentities": {}
+    "userAssignedIdentities": {
+      "{customized property}": {}
+    }
   },
+  "location": "string",
   "properties": {
     "alternateName": "string",
     "disableLocalAuth": "bool",
@@ -33,7 +26,22 @@
       ],
       "requireInfrastructureEncryption": "bool"
     },
+    "geoDataReplication": {
+      "locations": [
+        {
+          "locationName": "string",
+          "roleType": "string"
+        }
+      ],
+      "maxReplicationLagDurationInSeconds": "int"
+    },
+    "ipAddressType": "string",
     "minimumTlsVersion": "string",
+    "platformCapabilities": {
+      "confidentialCompute": {
+        "mode": "string"
+      }
+    },
     "premiumMessagingPartitions": "int",
     "privateEndpointConnections": [
       {
@@ -51,5 +59,13 @@
     ],
     "publicNetworkAccess": "string",
     "zoneRedundant": "bool"
+  },
+  "sku": {
+    "capacity": "int",
+    "name": "string",
+    "tier": "string"
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

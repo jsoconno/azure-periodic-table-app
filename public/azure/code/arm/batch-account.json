@@ -1,18 +1,18 @@
 {
   "type": "Microsoft.Batch/batchAccounts",
-  "apiVersion": "2022-10-01",
+  "apiVersion": "2026-10-01",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
   "identity": {
     "type": "string",
-    "userAssignedIdentities": {}
+    "userAssignedIdentities": {
+      "{customized property}": {}
+    }
   },
+  "location": "string",
   "properties": {
-    "allowedAuthenticationModes": [ "string" ],
+    "allowedAuthenticationModes": [
+      "string"
+    ],
     "autoStorage": {
       "authenticationMode": "string",
       "nodeIdentityReference": {
@@ -52,5 +52,8 @@
     },
     "poolAllocationMode": "string",
     "publicNetworkAccess": "string"
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

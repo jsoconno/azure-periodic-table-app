@@ -1,12 +1,14 @@
 {
   "type": "Microsoft.Compute/galleries",
-  "apiVersion": "2022-03-03",
+  "apiVersion": "2026-03-03",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
+  "identity": {
+    "type": "string",
+    "userAssignedIdentities": {
+      "{customized property}": {}
+    }
   },
+  "location": "string",
   "properties": {
     "description": "string",
     "identifier": {},
@@ -20,7 +22,12 @@
       "permissions": "string"
     },
     "softDeletePolicy": {
-      "isSoftDeleteEnabled": "bool"
+      "gracePeriodInDays": "int",
+      "isSoftDeleteEnabled": "bool",
+      "retentionPeriodInDays": "int"
     }
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

@@ -1,15 +1,13 @@
-resource symbolicname 'Microsoft.Devices/provisioningServices@2022-12-12' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    capacity: int
-    name: 'S1'
-  }
+resource symbolicname 'Microsoft.Devices/provisioningServices@2026-11-01' = {
   etag: 'string'
+  identity: {
+    type: 'string'
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
+  }
+  location: 'string'
+  name: 'string'
   properties: {
     allocationPolicy: 'string'
     authorizationPolicies: [
@@ -18,19 +16,19 @@ resource symbolicname 'Microsoft.Devices/provisioningServices@2022-12-12' = {
         primaryKey: 'string'
         rights: 'string'
         secondaryKey: 'string'
-        keyName: 'string'
-        primaryKey: 'string'
-        rights: 'string'
-        secondaryKey: 'string'
       }
     ]
+    disableLocalAuth: bool
     enableDataResidency: bool
     iotHubs: [
       {
         allocationWeight: int
         applyAllocationPolicy: bool
+        authenticationType: 'string'
         connectionString: 'string'
+        hostName: 'string'
         location: 'string'
+        selectedUserAssignedIdentityResourceId: 'string'
       }
     ]
     ipFilterRules: [
@@ -59,5 +57,12 @@ resource symbolicname 'Microsoft.Devices/provisioningServices@2022-12-12' = {
     state: 'string'
   }
   resourcegroup: 'string'
+  sku: {
+    capacity: int
+    name: 'string'
+  }
   subscriptionid: 'string'
+  tags: {
+    {customized property}: 'string'
+  }
 }

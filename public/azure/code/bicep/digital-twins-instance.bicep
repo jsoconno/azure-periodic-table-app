@@ -1,14 +1,12 @@
 resource symbolicname 'Microsoft.DigitalTwins/digitalTwinsInstances@2023-01-31' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     privateEndpointConnections: [
       {
@@ -26,5 +24,8 @@ resource symbolicname 'Microsoft.DigitalTwins/digitalTwinsInstances@2023-01-31' 
       }
     ]
     publicNetworkAccess: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

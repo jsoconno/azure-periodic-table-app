@@ -3,12 +3,10 @@
   "apiVersion": "2021-06-01",
   "name": "string",
   "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
   "properties": {
-    "addOnFeatures": [ "string" ],
+    "addOnFeatures": [
+      "string"
+    ],
     "applicationTypeVersionsCleanupPolicy": {
       "maxUnusedVersionsToKeep": "int"
     },
@@ -73,7 +71,9 @@
           "endPort": "int",
           "startPort": "int"
         },
-        "capacities": {},
+        "capacities": {
+          "{customized property}": "string"
+        },
         "clientConnectionEndpointPort": "int",
         "durabilityLevel": "string",
         "ephemeralPorts": {
@@ -85,7 +85,9 @@
         "isStateless": "bool",
         "multipleAvailabilityZones": "bool",
         "name": "string",
-        "placementProperties": {},
+        "placementProperties": {
+          "{customized property}": "string"
+        },
         "reverseProxyEndpointPort": "int",
         "vmInstanceCount": "int"
       }
@@ -93,12 +95,14 @@
     "notifications": [
       {
         "isEnabled": "bool",
-        "notificationCategory": "WaveProgress",
+        "notificationCategory": "string",
         "notificationLevel": "string",
         "notificationTargets": [
           {
             "notificationChannel": "string",
-            "receivers": [ "string" ]
+            "receivers": [
+              "string"
+            ]
           }
         ]
       }
@@ -121,7 +125,18 @@
     "sfZonalUpgradeMode": "string",
     "upgradeDescription": {
       "deltaHealthPolicy": {
-        "applicationDeltaHealthPolicies": {},
+        "applicationDeltaHealthPolicies": {
+          "{customized property}": {
+            "defaultServiceTypeDeltaHealthPolicy": {
+              "maxPercentDeltaUnhealthyServices": "int"
+            },
+            "serviceTypeDeltaHealthPolicies": {
+              "{customized property}": {
+                "maxPercentDeltaUnhealthyServices": "int"
+              }
+            }
+          }
+        },
         "maxPercentDeltaUnhealthyApplications": "int",
         "maxPercentDeltaUnhealthyNodes": "int",
         "maxPercentUpgradeDomainDeltaUnhealthyNodes": "int"
@@ -131,7 +146,18 @@
       "healthCheckStableDuration": "string",
       "healthCheckWaitDuration": "string",
       "healthPolicy": {
-        "applicationHealthPolicies": {},
+        "applicationHealthPolicies": {
+          "{customized property}": {
+            "defaultServiceTypeHealthPolicy": {
+              "maxPercentUnhealthyServices": "int"
+            },
+            "serviceTypeHealthPolicies": {
+              "{customized property}": {
+                "maxPercentUnhealthyServices": "int"
+              }
+            }
+          }
+        },
         "maxPercentUnhealthyApplications": "int",
         "maxPercentUnhealthyNodes": "int"
       },
@@ -146,5 +172,8 @@
     "vmImage": "string",
     "vmssZonalUpgradeMode": "string",
     "waveUpgradePaused": "bool"
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

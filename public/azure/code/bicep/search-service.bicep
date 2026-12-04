@@ -1,29 +1,32 @@
-resource symbolicname 'Microsoft.Search/searchServices@2022-09-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    name: 'string'
-  }
+resource symbolicname 'Microsoft.Search/searchServices@2026-11-01' = {
   identity: {
     type: 'string'
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     authOptions: {
       aadOrApiKey: {
         aadAuthFailureMode: 'string'
       }
-      apiKeyOnly: any()
+      apiKeyOnly: any(...)
     }
+    computeType: 'string'
+    dataExfiltrationProtections: [
+      'string'
+    ]
     disableLocalAuth: bool
     encryptionWithCmk: {
       enforcement: 'string'
     }
+    endpoint: 'string'
     hostingMode: 'string'
+    knowledgeRetrieval: 'string'
     networkRuleSet: {
+      bypass: 'string'
       ipRules: [
         {
           value: 'string'
@@ -33,5 +36,13 @@ resource symbolicname 'Microsoft.Search/searchServices@2022-09-01' = {
     partitionCount: int
     publicNetworkAccess: 'string'
     replicaCount: int
+    semanticSearch: 'string'
+    upgradeAvailable: 'string'
+  }
+  sku: {
+    name: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

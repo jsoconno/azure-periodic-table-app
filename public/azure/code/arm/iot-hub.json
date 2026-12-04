@@ -1,29 +1,21 @@
 {
   "type": "Microsoft.Devices/IotHubs",
-  "apiVersion": "2022-04-30-preview",
+  "apiVersion": "2026-11-01",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
-  "sku": {
-    "capacity": "int",
-    "name": "string"
-  },
   "etag": "string",
   "identity": {
     "type": "string",
-    "userAssignedIdentities": {}
+    "userAssignedIdentities": {
+      "{customized property}": {}
+    }
   },
+  "location": "string",
   "properties": {
-    "allowedFqdnList": [ "string" ],
+    "allowedFqdnList": [
+      "string"
+    ],
     "authorizationPolicies": [
       {
-        "keyName": "string",
-        "primaryKey": "string",
-        "rights": "string",
-        "secondaryKey": "string",
         "keyName": "string",
         "primaryKey": "string",
         "rights": "string",
@@ -40,26 +32,17 @@
       "maxDeliveryCount": "int"
     },
     "comments": "string",
-    "deviceStreams": {
-      "streamingEndpoints": [ "string" ]
-    },
     "disableDeviceSAS": "bool",
     "disableLocalAuth": "bool",
     "disableModuleSAS": "bool",
     "enableDataResidency": "bool",
     "enableFileUploadNotifications": "bool",
-    "encryption": {
-      "keySource": "string",
-      "keyVaultProperties": [
-        {
-          "identity": {
-            "userAssignedIdentity": "string"
-          },
-          "keyIdentifier": "string"
-        }
-      ]
+    "eventHubEndpoints": {
+      "{customized property}": {
+        "partitionCount": "int",
+        "retentionTimeInDays": "int"
+      }
     },
-    "eventHubEndpoints": {},
     "features": "string",
     "ipFilterRules": [
       {
@@ -68,14 +51,20 @@
         "ipMask": "string"
       }
     ],
-    "messagingEndpoints": {},
+    "messagingEndpoints": {
+      "{customized property}": {
+        "lockDurationAsIso8601": "string",
+        "maxDeliveryCount": "int",
+        "ttlAsIso8601": "string"
+      }
+    },
     "minTlsVersion": "string",
     "networkRuleSets": {
       "applyToBuiltInEventHubEndpoint": "bool",
       "defaultAction": "string",
       "ipRules": [
         {
-          "action": "Allow",
+          "action": "string",
           "filterName": "string",
           "ipMask": "string"
         }
@@ -95,18 +84,14 @@
     ],
     "publicNetworkAccess": "string",
     "restrictOutboundNetworkAccess": "bool",
-    "rootCertificate": {
-      "enableRootCertificateV2": "bool"
-    },
     "routing": {
       "endpoints": {
-        "cosmosDBSqlCollections": [
+        "cosmosDBSqlContainers": [
           {
             "authenticationType": "string",
-            "collectionName": "string",
+            "containerName": "string",
             "databaseName": "string",
             "endpointUri": "string",
-            "id": "string",
             "identity": {
               "userAssignedIdentity": "string"
             },
@@ -132,6 +117,20 @@
             "name": "string",
             "resourceGroup": "string",
             "subscriptionId": "string"
+          }
+        ],
+        "eventStreams": [
+          {
+            "authenticationType": "string",
+            "endpointUri": "string",
+            "entityPath": "string",
+            "eventStreamId": "string",
+            "identity": {
+              "userAssignedIdentity": "string"
+            },
+            "name": "string",
+            "sourceId": "string",
+            "workspaceId": "string"
           }
         ],
         "serviceBusQueues": [
@@ -186,14 +185,18 @@
       },
       "enrichments": [
         {
-          "endpointNames": [ "string" ],
+          "endpointNames": [
+            "string"
+          ],
           "key": "string",
           "value": "string"
         }
       ],
       "fallbackRoute": {
         "condition": "string",
-        "endpointNames": [ "string" ],
+        "endpointNames": [
+          "string"
+        ],
         "isEnabled": "bool",
         "name": "string",
         "source": "string"
@@ -201,13 +204,32 @@
       "routes": [
         {
           "condition": "string",
-          "endpointNames": [ "string" ],
+          "endpointNames": [
+            "string"
+          ],
           "isEnabled": "bool",
           "name": "string",
           "source": "string"
         }
       ]
     },
-    "storageEndpoints": {}
+    "storageEndpoints": {
+      "{customized property}": {
+        "authenticationType": "string",
+        "connectionString": "string",
+        "containerName": "string",
+        "identity": {
+          "userAssignedIdentity": "string"
+        },
+        "sasTtlAsIso8601": "string"
+      }
+    }
+  },
+  "sku": {
+    "capacity": "int",
+    "name": "string"
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

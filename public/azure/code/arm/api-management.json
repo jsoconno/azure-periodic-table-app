@@ -1,20 +1,17 @@
 {
   "type": "Microsoft.ApiManagement/service",
-  "apiVersion": "2023-03-01-preview",
+  "apiVersion": "2025-09-01-preview",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
-  "sku": {
-    "capacity": "int",
-    "name": "string"
-  },
   "identity": {
     "type": "string",
-    "userAssignedIdentities": {}
+    "userAssignedIdentities": {
+      "{customized property}": {
+        "clientId": "string",
+        "principalId": "string"
+      }
+    }
   },
+  "location": "string",
   "properties": {
     "additionalLocations": [
       {
@@ -29,7 +26,9 @@
         "virtualNetworkConfiguration": {
           "subnetResourceId": "string"
         },
-        "zones": [ "string" ]
+        "zones": [
+          "string"
+        ]
       }
     ],
     "apiVersionConstraint": {
@@ -50,7 +49,9 @@
     "configurationApi": {
       "legacyApi": "string"
     },
-    "customProperties": {},
+    "customProperties": {
+      "{customized property}": "string"
+    },
     "developerPortalStatus": "string",
     "disableGateway": "bool",
     "enableClientCertificate": "bool",
@@ -95,11 +96,22 @@
     "publicNetworkAccess": "string",
     "publisherEmail": "string",
     "publisherName": "string",
+    "releaseChannel": "string",
     "restore": "bool",
     "virtualNetworkConfiguration": {
       "subnetResourceId": "string"
     },
-    "virtualNetworkType": "string"
+    "virtualNetworkType": "string",
+    "zoneRedundant": "bool"
   },
-  "zones": [ "string" ]
+  "sku": {
+    "capacity": "int",
+    "name": "string"
+  },
+  "tags": {
+    "{customized property}": "string"
+  },
+  "zones": [
+    "string"
+  ]
 }

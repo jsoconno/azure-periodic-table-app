@@ -1,28 +1,41 @@
-resource symbolicname 'Microsoft.Storage/storageAccounts@2022-09-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    name: 'string'
-  }
-  kind: 'string'
+resource symbolicname 'Microsoft.Storage/storageAccounts@2026-09-01' = {
   extendedLocation: {
     name: 'string'
-    type: 'EdgeZone'
+    type: 'string'
   }
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
+  }
+  kind: 'string'
+  location: 'string'
+  name: 'string'
+  placement: {
+    zonePlacementPolicy: 'string'
   }
   properties: {
     accessTier: 'string'
     allowBlobPublicAccess: bool
+    allowCrossTenantDelegationSas: bool
     allowCrossTenantReplication: bool
     allowedCopyScope: 'string'
     allowSharedKeyAccess: bool
+    allowSharedKeyAccessForServices: {
+      blob: {
+        enabled: bool
+      }
+      file: {
+        enabled: bool
+      }
+      queue: {
+        enabled: bool
+      }
+      table: {
+        enabled: bool
+      }
+    }
     azureFilesIdentityBasedAuthentication: {
       activeDirectoryProperties: {
         accountType: 'string'
@@ -36,13 +49,26 @@ resource symbolicname 'Microsoft.Storage/storageAccounts@2022-09-01' = {
       }
       defaultSharePermission: 'string'
       directoryServiceOptions: 'string'
+      smbOAuthSettings: {
+        isSmbOAuthEnabled: bool
+      }
     }
     customDomain: {
       name: 'string'
       useSubDomainName: bool
     }
+    dataCollaborationPolicyProperties: {
+      allowBlobAccessPoints: bool
+      allowCrossTenantDataSharing: bool
+      allowStorageConnectors: bool
+      allowStorageDataShares: bool
+    }
     defaultToOAuthAuthentication: bool
     dnsEndpointType: 'string'
+    dualStackEndpointPreference: {
+      publishIpv6Endpoint: bool
+    }
+    enableExtendedGroups: bool
     encryption: {
       identity: {
         federatedIdentityClientId: 'string'
@@ -74,6 +100,9 @@ resource symbolicname 'Microsoft.Storage/storageAccounts@2022-09-01' = {
         }
       }
     }
+    geoPriorityReplicationStatus: {
+      isBlobEnabled: bool
+    }
     immutableStorageWithVersioning: {
       enabled: bool
       immutabilityPolicy: {
@@ -100,6 +129,12 @@ resource symbolicname 'Microsoft.Storage/storageAccounts@2022-09-01' = {
           value: 'string'
         }
       ]
+      ipv6Rules: [
+        {
+          action: 'Allow'
+          value: 'string'
+        }
+      ]
       resourceAccessRules: [
         {
           resourceId: 'string'
@@ -110,7 +145,6 @@ resource symbolicname 'Microsoft.Storage/storageAccounts@2022-09-01' = {
         {
           action: 'Allow'
           id: 'string'
-          state: 'string'
         }
       ]
     }
@@ -121,9 +155,24 @@ resource symbolicname 'Microsoft.Storage/storageAccounts@2022-09-01' = {
       routingChoice: 'string'
     }
     sasPolicy: {
-      expirationAction: 'Log'
+      expirationAction: 'string'
+      requireUserBoundUserDelegationSas: bool
+      requireUserBoundUserDelegationSasAction: 'string'
       sasExpirationPeriod: 'string'
     }
     supportsHttpsTrafficOnly: bool
+    turboTier: {
+      status: 'string'
+      targetPercent: int
+    }
   }
+  sku: {
+    name: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
+  }
+  zones: [
+    'string'
+  ]
 }

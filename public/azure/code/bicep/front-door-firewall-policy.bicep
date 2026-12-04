@@ -1,20 +1,18 @@
-resource symbolicname 'Microsoft.Network/FrontDoorWebApplicationFirewallPolicies@2022-05-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    name: 'string'
-  }
+resource symbolicname 'Microsoft.Network/FrontDoorWebApplicationFirewallPolicies@2026-04-01' = {
   etag: 'string'
+  location: 'string'
+  name: 'string'
   properties: {
     customRules: {
       rules: [
         {
           action: 'string'
           enabledState: 'string'
+          groupBy: [
+            {
+              variableName: 'string'
+            }
+          ]
           matchConditions: [
             {
               matchValue: [
@@ -38,6 +36,35 @@ resource symbolicname 'Microsoft.Network/FrontDoorWebApplicationFirewallPolicies
       ]
     }
     managedRules: {
+      exceptionsList: {
+        exceptions: [
+          {
+            matchValues: [
+              'string'
+            ]
+            matchVariable: 'string'
+            scopes: [
+              {
+                ruleGroupScopes: [
+                  {
+                    ruleGroupName: 'string'
+                    ruleScopes: [
+                      {
+                        ruleId: 'string'
+                      }
+                    ]
+                  }
+                ]
+                ruleSetType: 'string'
+                ruleSetVersion: 'string'
+              }
+            ]
+            selector: 'string'
+            selectorMatchOperator: 'string'
+            valueMatchOperator: 'string'
+          }
+        ]
+      }
       managedRuleSets: [
         {
           exclusions: [
@@ -69,6 +96,7 @@ resource symbolicname 'Microsoft.Network/FrontDoorWebApplicationFirewallPolicies
                     }
                   ]
                   ruleId: 'string'
+                  sensitivity: 'string'
                 }
               ]
             }
@@ -80,12 +108,31 @@ resource symbolicname 'Microsoft.Network/FrontDoorWebApplicationFirewallPolicies
       ]
     }
     policySettings: {
+      captchaExpirationInMinutes: int
       customBlockResponseBody: 'string'
       customBlockResponseStatusCode: int
       enabledState: 'string'
+      javascriptChallengeExpirationInMinutes: int
+      logScrubbing: {
+        scrubbingRules: [
+          {
+            matchVariable: 'string'
+            selector: 'string'
+            selectorMatchOperator: 'string'
+            state: 'string'
+          }
+        ]
+        state: 'string'
+      }
       mode: 'string'
       redirectUrl: 'string'
       requestBodyCheck: 'string'
     }
+  }
+  sku: {
+    name: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

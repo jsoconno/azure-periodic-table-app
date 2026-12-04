@@ -1,18 +1,13 @@
-resource symbolicname 'Microsoft.Maps/accounts@2021-12-01-preview' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    name: 'string'
-  }
-  kind: 'string'
+resource symbolicname 'Microsoft.Maps/accounts@2025-10-01-preview' = {
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  kind: 'string'
+  location: 'string'
+  name: 'string'
   properties: {
     cors: {
       corsRules: [
@@ -24,11 +19,35 @@ resource symbolicname 'Microsoft.Maps/accounts@2021-12-01-preview' = {
       ]
     }
     disableLocalAuth: bool
+    encryption: {
+      customerManagedKeyEncryption: {
+        keyEncryptionKeyIdentity: {
+          delegatedIdentityClientId: 'string'
+          federatedClientId: 'string'
+          identityType: 'string'
+          userAssignedIdentityResourceId: 'string'
+        }
+        keyEncryptionKeyUrl: 'string'
+      }
+      infrastructureEncryption: 'string'
+    }
     linkedResources: [
       {
         id: 'string'
         uniqueName: 'string'
       }
     ]
+    locations: [
+      {
+        locationName: 'string'
+      }
+    ]
+    publicNetworkAccess: 'string'
+  }
+  sku: {
+    name: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

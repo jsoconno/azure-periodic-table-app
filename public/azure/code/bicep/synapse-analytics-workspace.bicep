@@ -1,14 +1,12 @@
 resource symbolicname 'Microsoft.Synapse/workspaces@2021-06-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     azureADOnlyAuthentication: bool
     cspWorkspaceAdminProperties: {
@@ -24,7 +22,7 @@ resource symbolicname 'Microsoft.Synapse/workspaces@2021-06-01' = {
       cmk: {
         kekIdentity: {
           userAssignedIdentity: 'string'
-          useSystemAssignedIdentity: any()
+          useSystemAssignedIdentity: any(...)
         }
         key: {
           keyVaultUrl: 'string'
@@ -73,5 +71,8 @@ resource symbolicname 'Microsoft.Synapse/workspaces@2021-06-01' = {
       tenantId: 'string'
       type: 'string'
     }
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

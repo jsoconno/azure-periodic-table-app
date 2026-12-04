@@ -1,6 +1,6 @@
 {
   "type": "Microsoft.ServiceBus/namespaces/topics",
-  "apiVersion": "2022-10-01-preview",
+  "apiVersion": "2026-07-01-preview",
   "name": "string",
   "properties": {
     "autoDeleteOnIdle": "string",
@@ -13,6 +13,7 @@
     "maxSizeInMegabytes": "int",
     "requiresDuplicateDetection": "bool",
     "status": "string",
-    "supportOrdering": "bool"
+    "supportOrdering": "bool",
+    "userMetadata": "string"
   }
 }

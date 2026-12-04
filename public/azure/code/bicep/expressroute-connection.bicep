@@ -1,12 +1,16 @@
-resource symbolicname 'Microsoft.Network/connections@2023-04-01' = {
-  name: 'string'
+resource symbolicname 'Microsoft.Network/connections@2026-05-01' = {
   location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
+  name: 'string'
   properties: {
+    authenticationType: 'string'
     authorizationKey: 'string'
+    certificateAuthentication: {
+      inboundAuthCertificateChain: [
+        'string'
+      ]
+      inboundAuthCertificateSubjectName: 'string'
+      outboundAuthCertificate: 'string'
+    }
     connectionMode: 'string'
     connectionProtocol: 'string'
     connectionType: 'string'
@@ -65,12 +69,58 @@ resource symbolicname 'Microsoft.Network/connections@2023-04-01' = {
           addressPrefixes: [
             'string'
           ]
+          ipamPoolPrefixAllocations: [
+            {
+              numberOfIpAddresses: 'string'
+              pool: {
+                id: 'string'
+              }
+            }
+          ]
         }
       }
-      tags: {}
+      tags: {
+        {customized property}: 'string'
+      }
     }
     peer: {
       id: 'string'
+    }
+    routingConfiguration: {
+      associatedRouteTable: {
+        id: 'string'
+      }
+      inboundRouteMap: {
+        id: 'string'
+      }
+      outboundRouteMap: {
+        id: 'string'
+      }
+      propagatedRouteTables: {
+        ids: [
+          {
+            id: 'string'
+          }
+        ]
+        labels: [
+          'string'
+        ]
+      }
+      vnetRoutes: {
+        staticRoutes: [
+          {
+            addressPrefixes: [
+              'string'
+            ]
+            name: 'string'
+            nextHopIpAddress: 'string'
+          }
+        ]
+        staticRoutesConfig: {
+          propagateStaticRoutes: bool
+          vnetLocalRouteOverrideCriteria: 'string'
+        }
+      }
     }
     routingWeight: int
     sharedKey: 'string'
@@ -84,20 +134,38 @@ resource symbolicname 'Microsoft.Network/connections@2023-04-01' = {
         ]
       }
     ]
+    tunnelProperties: [
+      {
+        bgpPeeringAddress: 'string'
+        tunnelIpAddress: 'string'
+      }
+    ]
     useLocalAzureIpAddress: bool
     usePolicyBasedTrafficSelectors: bool
     virtualNetworkGateway1: {
       extendedLocation: {
         name: 'string'
-        type: 'EdgeZone'
+        type: 'string'
       }
       id: 'string'
+      identity: {
+        type: 'string'
+        userAssignedIdentities: {
+          {customized property}: {}
+        }
+      }
       location: 'string'
       properties: {
         activeActive: bool
         adminState: 'string'
         allowRemoteVnetTraffic: bool
         allowVirtualWanTraffic: bool
+        autoScaleConfiguration: {
+          bounds: {
+            max: int
+            min: int
+          }
+        }
         bgpSettings: {
           asn: int
           bgpPeeringAddress: 'string'
@@ -115,11 +183,20 @@ resource symbolicname 'Microsoft.Network/connections@2023-04-01' = {
           addressPrefixes: [
             'string'
           ]
+          ipamPoolPrefixAllocations: [
+            {
+              numberOfIpAddresses: 'string'
+              pool: {
+                id: 'string'
+              }
+            }
+          ]
         }
         disableIPSecReplayProtection: bool
         enableBgp: bool
         enableBgpRouteTranslationForNat: bool
         enableDnsForwarding: bool
+        enableHighBandwidthVpnGateway: bool
         enablePrivateIpAddress: bool
         gatewayDefaultSite: {
           id: 'string'
@@ -163,9 +240,15 @@ resource symbolicname 'Microsoft.Network/connections@2023-04-01' = {
             }
           }
         ]
+        resiliencyModel: 'string'
         sku: {
           name: 'string'
           tier: 'string'
+        }
+        virtualNetworkGatewayMigrationStatus: {
+          errorMessage: 'string'
+          phase: 'string'
+          state: 'string'
         }
         virtualNetworkGatewayPolicyGroups: [
           {
@@ -212,6 +295,14 @@ resource symbolicname 'Microsoft.Network/connections@2023-04-01' = {
                   addressPrefixes: [
                     'string'
                   ]
+                  ipamPoolPrefixAllocations: [
+                    {
+                      numberOfIpAddresses: 'string'
+                      pool: {
+                        id: 'string'
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -222,6 +313,14 @@ resource symbolicname 'Microsoft.Network/connections@2023-04-01' = {
           vpnClientAddressPool: {
             addressPrefixes: [
               'string'
+            ]
+            ipamPoolPrefixAllocations: [
+              {
+                numberOfIpAddresses: 'string'
+                pool: {
+                  id: 'string'
+                }
+              }
             ]
           }
           vpnClientIpsecPolicies: [
@@ -261,20 +360,34 @@ resource symbolicname 'Microsoft.Network/connections@2023-04-01' = {
         vpnGatewayGeneration: 'string'
         vpnType: 'string'
       }
-      tags: {}
+      tags: {
+        {customized property}: 'string'
+      }
     }
     virtualNetworkGateway2: {
       extendedLocation: {
         name: 'string'
-        type: 'EdgeZone'
+        type: 'string'
       }
       id: 'string'
+      identity: {
+        type: 'string'
+        userAssignedIdentities: {
+          {customized property}: {}
+        }
+      }
       location: 'string'
       properties: {
         activeActive: bool
         adminState: 'string'
         allowRemoteVnetTraffic: bool
         allowVirtualWanTraffic: bool
+        autoScaleConfiguration: {
+          bounds: {
+            max: int
+            min: int
+          }
+        }
         bgpSettings: {
           asn: int
           bgpPeeringAddress: 'string'
@@ -292,11 +405,20 @@ resource symbolicname 'Microsoft.Network/connections@2023-04-01' = {
           addressPrefixes: [
             'string'
           ]
+          ipamPoolPrefixAllocations: [
+            {
+              numberOfIpAddresses: 'string'
+              pool: {
+                id: 'string'
+              }
+            }
+          ]
         }
         disableIPSecReplayProtection: bool
         enableBgp: bool
         enableBgpRouteTranslationForNat: bool
         enableDnsForwarding: bool
+        enableHighBandwidthVpnGateway: bool
         enablePrivateIpAddress: bool
         gatewayDefaultSite: {
           id: 'string'
@@ -340,9 +462,15 @@ resource symbolicname 'Microsoft.Network/connections@2023-04-01' = {
             }
           }
         ]
+        resiliencyModel: 'string'
         sku: {
           name: 'string'
           tier: 'string'
+        }
+        virtualNetworkGatewayMigrationStatus: {
+          errorMessage: 'string'
+          phase: 'string'
+          state: 'string'
         }
         virtualNetworkGatewayPolicyGroups: [
           {
@@ -389,6 +517,14 @@ resource symbolicname 'Microsoft.Network/connections@2023-04-01' = {
                   addressPrefixes: [
                     'string'
                   ]
+                  ipamPoolPrefixAllocations: [
+                    {
+                      numberOfIpAddresses: 'string'
+                      pool: {
+                        id: 'string'
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -399,6 +535,14 @@ resource symbolicname 'Microsoft.Network/connections@2023-04-01' = {
           vpnClientAddressPool: {
             addressPrefixes: [
               'string'
+            ]
+            ipamPoolPrefixAllocations: [
+              {
+                numberOfIpAddresses: 'string'
+                pool: {
+                  id: 'string'
+                }
+              }
             ]
           }
           vpnClientIpsecPolicies: [
@@ -438,7 +582,12 @@ resource symbolicname 'Microsoft.Network/connections@2023-04-01' = {
         vpnGatewayGeneration: 'string'
         vpnType: 'string'
       }
-      tags: {}
+      tags: {
+        {customized property}: 'string'
+      }
     }
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

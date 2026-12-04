@@ -1,12 +1,8 @@
 {
   "type": "Microsoft.Network/routeFilters",
-  "apiVersion": "2023-04-01",
+  "apiVersion": "2026-05-01",
   "name": "string",
   "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
   "properties": {
     "rules": [
       {
@@ -15,10 +11,15 @@
         "name": "string",
         "properties": {
           "access": "string",
-          "communities": [ "string" ],
-          "routeFilterRuleType": "Community"
+          "communities": [
+            "string"
+          ],
+          "routeFilterRuleType": "string"
         }
       }
     ]
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

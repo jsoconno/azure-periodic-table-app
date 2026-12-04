@@ -1,19 +1,12 @@
-resource symbolicname 'Microsoft.ServiceBus/namespaces@2022-10-01-preview' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    capacity: int
-    name: 'string'
-    tier: 'string'
-  }
+resource symbolicname 'Microsoft.ServiceBus/namespaces@2026-07-01-preview' = {
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     alternateName: 'string'
     disableLocalAuth: bool
@@ -31,7 +24,22 @@ resource symbolicname 'Microsoft.ServiceBus/namespaces@2022-10-01-preview' = {
       ]
       requireInfrastructureEncryption: bool
     }
+    geoDataReplication: {
+      locations: [
+        {
+          locationName: 'string'
+          roleType: 'string'
+        }
+      ]
+      maxReplicationLagDurationInSeconds: int
+    }
+    ipAddressType: 'string'
     minimumTlsVersion: 'string'
+    platformCapabilities: {
+      confidentialCompute: {
+        mode: 'string'
+      }
+    }
     premiumMessagingPartitions: int
     privateEndpointConnections: [
       {
@@ -49,5 +57,13 @@ resource symbolicname 'Microsoft.ServiceBus/namespaces@2022-10-01-preview' = {
     ]
     publicNetworkAccess: 'string'
     zoneRedundant: bool
+  }
+  sku: {
+    capacity: int
+    name: 'string'
+    tier: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

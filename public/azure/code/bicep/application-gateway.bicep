@@ -1,15 +1,95 @@
-resource symbolicname 'Microsoft.Network/applicationGateways@2023-04-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
+resource symbolicname 'Microsoft.Network/applicationGateways@2026-05-01' = {
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
+    advancedRoutingConditionSets: [
+      {
+        id: 'string'
+        name: 'string'
+        properties: {
+          routingConditions: [
+            {
+              conditionType: 'string'
+              propertyName: 'string'
+              propertyValueMatcher: {
+                ignoreCase: bool
+                negate: bool
+                pattern: 'string'
+              }
+              propertyValues: [
+                'string'
+              ]
+            }
+          ]
+        }
+      }
+    ]
+    advancedRoutingMaps: [
+      {
+        id: 'string'
+        name: 'string'
+        properties: {
+          advancedRoutingRules: [
+            {
+              id: 'string'
+              name: 'string'
+              properties: {
+                advancedRoutingConditionSet: {
+                  id: 'string'
+                }
+                authConfigs: [
+                  {
+                    authenticationPolicy: {
+                      id: 'string'
+                    }
+                    name: 'string'
+                  }
+                ]
+                backendAddressPool: {
+                  id: 'string'
+                }
+                backendHttpSettings: {
+                  id: 'string'
+                }
+                priority: int
+                redirectConfiguration: {
+                  id: 'string'
+                }
+                rewriteRuleSet: {
+                  id: 'string'
+                }
+              }
+            }
+          ]
+          defaultAuthConfigs: [
+            {
+              authenticationPolicy: {
+                id: 'string'
+              }
+              name: 'string'
+            }
+          ]
+          defaultBackendAddressPool: {
+            id: 'string'
+          }
+          defaultBackendHttpSettings: {
+            id: 'string'
+          }
+          defaultRedirectConfiguration: {
+            id: 'string'
+          }
+          defaultRewriteRuleSet: {
+            id: 'string'
+          }
+        }
+      }
+    ]
     authenticationCertificates: [
       {
         id: 'string'
@@ -53,6 +133,7 @@ resource symbolicname 'Microsoft.Network/applicationGateways@2023-04-01' = {
             enabled: bool
           }
           cookieBasedAffinity: 'string'
+          dedicatedBackendConnection: bool
           hostName: 'string'
           path: 'string'
           pickHostNameFromBackendAddress: bool
@@ -63,11 +144,14 @@ resource symbolicname 'Microsoft.Network/applicationGateways@2023-04-01' = {
           probeEnabled: bool
           protocol: 'string'
           requestTimeout: int
+          sniName: 'string'
           trustedRootCertificates: [
             {
               id: 'string'
             }
           ]
+          validateCertChainAndExpiry: bool
+          validateSNI: bool
         }
       }
     ]
@@ -76,6 +160,7 @@ resource symbolicname 'Microsoft.Network/applicationGateways@2023-04-01' = {
         id: 'string'
         name: 'string'
         properties: {
+          enableL4ClientIpPreservation: bool
           hostName: 'string'
           pickHostNameFromBackendAddress: bool
           port: int
@@ -98,8 +183,24 @@ resource symbolicname 'Microsoft.Network/applicationGateways@2023-04-01' = {
         statusCode: 'string'
       }
     ]
+    deploymentTier: 'string'
+    enableConfidentialCompute: bool
     enableFips: bool
     enableHttp2: bool
+    entraJWTValidationConfigs: [
+      {
+        id: 'string'
+        name: 'string'
+        properties: {
+          audiences: [
+            'string'
+          ]
+          clientId: 'string'
+          tenantId: 'string'
+          unAuthorizedRequestAction: 'string'
+        }
+      }
+    ]
     firewallPolicy: {
       id: 'string'
     }
@@ -144,6 +245,7 @@ resource symbolicname 'Microsoft.Network/applicationGateways@2023-04-01' = {
       }
     ]
     globalConfiguration: {
+      disableDefaultServerHeaderInResponse: bool
       enableRequestBuffering: bool
       enableResponseBuffering: bool
     }
@@ -193,6 +295,9 @@ resource symbolicname 'Microsoft.Network/applicationGateways@2023-04-01' = {
           frontendPort: {
             id: 'string'
           }
+          hostNames: [
+            'string'
+          ]
           protocol: 'string'
           sslCertificate: {
             id: 'string'
@@ -251,6 +356,7 @@ resource symbolicname 'Microsoft.Network/applicationGateways@2023-04-01' = {
         id: 'string'
         name: 'string'
         properties: {
+          enableProbeProxyProtocolHeader: bool
           host: 'string'
           interval: int
           match: {
@@ -305,10 +411,24 @@ resource symbolicname 'Microsoft.Network/applicationGateways@2023-04-01' = {
         id: 'string'
         name: 'string'
         properties: {
+          advancedRoutingMap: {
+            id: 'string'
+          }
+          authConfigs: [
+            {
+              authenticationPolicy: {
+                id: 'string'
+              }
+              name: 'string'
+            }
+          ]
           backendAddressPool: {
             id: 'string'
           }
           backendHttpSettings: {
+            id: 'string'
+          }
+          entraJWTValidationConfig: {
             id: 'string'
           }
           httpListener: {
@@ -331,6 +451,7 @@ resource symbolicname 'Microsoft.Network/applicationGateways@2023-04-01' = {
         }
       }
     ]
+    reservedCapacity: int
     rewriteRuleSets: [
       {
         id: 'string'
@@ -343,12 +464,22 @@ resource symbolicname 'Microsoft.Network/applicationGateways@2023-04-01' = {
                   {
                     headerName: 'string'
                     headerValue: 'string'
+                    headerValueMatcher: {
+                      ignoreCase: bool
+                      negate: bool
+                      pattern: 'string'
+                    }
                   }
                 ]
                 responseHeaderConfigurations: [
                   {
                     headerName: 'string'
                     headerValue: 'string'
+                    headerValueMatcher: {
+                      ignoreCase: bool
+                      negate: bool
+                      pattern: 'string'
+                    }
                   }
                 ]
                 urlConfiguration: {
@@ -393,6 +524,7 @@ resource symbolicname 'Microsoft.Network/applicationGateways@2023-04-01' = {
     ]
     sku: {
       capacity: int
+      family: 'string'
       name: 'string'
       tier: 'string'
     }
@@ -402,6 +534,10 @@ resource symbolicname 'Microsoft.Network/applicationGateways@2023-04-01' = {
         name: 'string'
         properties: {
           data: 'string'
+          hsm: {
+            keyId: 'string'
+            publicCertData: 'string'
+          }
           keyVaultSecretId: 'string'
           password: 'string'
         }
@@ -424,6 +560,7 @@ resource symbolicname 'Microsoft.Network/applicationGateways@2023-04-01' = {
         name: 'string'
         properties: {
           clientAuthConfiguration: {
+            verifyClientAuthMode: 'string'
             verifyClientCertIssuerDN: bool
             verifyClientRevocation: 'string'
           }
@@ -542,6 +679,9 @@ resource symbolicname 'Microsoft.Network/applicationGateways@2023-04-01' = {
       ruleSetType: 'string'
       ruleSetVersion: 'string'
     }
+  }
+  tags: {
+    {customized property}: 'string'
   }
   zones: [
     'string'

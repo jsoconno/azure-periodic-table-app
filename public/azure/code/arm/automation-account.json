@@ -1,16 +1,14 @@
 {
   "type": "Microsoft.Automation/automationAccounts",
-  "apiVersion": "2022-08-08",
+  "apiVersion": "2024-10-23",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
   "identity": {
     "type": "string",
-    "userAssignedIdentities": {}
+    "userAssignedIdentities": {
+      "{customized property}": {}
+    }
   },
+  "location": "string",
   "properties": {
     "disableLocalAuth": "bool",
     "encryption": {
@@ -30,5 +28,8 @@
       "family": "string",
       "name": "string"
     }
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

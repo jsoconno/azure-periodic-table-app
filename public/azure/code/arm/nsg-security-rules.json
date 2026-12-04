@@ -1,36 +1,48 @@
 {
   "type": "Microsoft.Network/networkSecurityGroups/securityRules",
-  "apiVersion": "2023-04-01",
+  "apiVersion": "2026-05-01",
   "name": "string",
   "properties": {
     "access": "string",
     "description": "string",
     "destinationAddressPrefix": "string",
-    "destinationAddressPrefixes": [ "string" ],
+    "destinationAddressPrefixes": [
+      "string"
+    ],
     "destinationApplicationSecurityGroups": [
       {
         "id": "string",
         "location": "string",
         "properties": {},
-        "tags": {}
+        "tags": {
+          "{customized property}": "string"
+        }
       }
     ],
     "destinationPortRange": "string",
-    "destinationPortRanges": [ "string" ],
+    "destinationPortRanges": [
+      "string"
+    ],
     "direction": "string",
     "priority": "int",
     "protocol": "string",
     "sourceAddressPrefix": "string",
-    "sourceAddressPrefixes": [ "string" ],
+    "sourceAddressPrefixes": [
+      "string"
+    ],
     "sourceApplicationSecurityGroups": [
       {
         "id": "string",
         "location": "string",
         "properties": {},
-        "tags": {}
+        "tags": {
+          "{customized property}": "string"
+        }
       }
     ],
     "sourcePortRange": "string",
-    "sourcePortRanges": [ "string" ]
+    "sourcePortRanges": [
+      "string"
+    ]
   }
 }

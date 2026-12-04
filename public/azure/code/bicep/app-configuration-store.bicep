@@ -1,17 +1,12 @@
 resource symbolicname 'Microsoft.AppConfiguration/configurationStores@2023-03-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    name: 'string'
-  }
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     createMode: 'string'
     disableLocalAuth: bool
@@ -24,5 +19,11 @@ resource symbolicname 'Microsoft.AppConfiguration/configurationStores@2023-03-01
     }
     publicNetworkAccess: 'string'
     softDeleteRetentionInDays: int
+  }
+  sku: {
+    name: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

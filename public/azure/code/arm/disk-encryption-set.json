@@ -1,16 +1,14 @@
 {
   "type": "Microsoft.Compute/diskEncryptionSets",
-  "apiVersion": "2023-01-02",
+  "apiVersion": "2026-03-02",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
   "identity": {
     "type": "string",
-    "userAssignedIdentities": {}
+    "userAssignedIdentities": {
+      "{customized property}": {}
+    }
   },
+  "location": "string",
   "properties": {
     "activeKey": {
       "keyUrl": "string",
@@ -21,5 +19,8 @@
     "encryptionType": "string",
     "federatedClientId": "string",
     "rotationToLatestKeyVersionEnabled": "bool"
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

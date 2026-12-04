@@ -1,19 +1,17 @@
-resource symbolicname 'Microsoft.Automation/automationAccounts@2022-08-08' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
+resource symbolicname 'Microsoft.Automation/automationAccounts@2024-10-23' = {
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     disableLocalAuth: bool
     encryption: {
       identity: {
-        userAssignedIdentity: any()
+        userAssignedIdentity: any(...)
       }
       keySource: 'string'
       keyVaultProperties: {
@@ -28,5 +26,8 @@ resource symbolicname 'Microsoft.Automation/automationAccounts@2022-08-08' = {
       family: 'string'
       name: 'string'
     }
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

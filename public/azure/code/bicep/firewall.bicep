@@ -1,12 +1,15 @@
-resource symbolicname 'Microsoft.Network/azureFirewalls@2023-04-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
+resource symbolicname 'Microsoft.Network/azureFirewalls@2026-05-01' = {
+  extendedLocation: {
+    name: 'string'
+    type: 'string'
   }
+  location: 'string'
+  name: 'string'
   properties: {
-    additionalProperties: {}
+    additionalProperties: {
+      {customized property}: 'string'
+    }
+    aiSecurityAddOn: bool
     applicationRuleCollections: [
       {
         id: 'string'
@@ -43,6 +46,10 @@ resource symbolicname 'Microsoft.Network/azureFirewalls@2023-04-01' = {
         }
       }
     ]
+    autoscaleConfiguration: {
+      maxCapacity: int
+      minCapacity: int
+    }
     firewallPolicy: {
       id: 'string'
     }
@@ -162,10 +169,14 @@ resource symbolicname 'Microsoft.Network/azureFirewalls@2023-04-01' = {
       name: 'string'
       tier: 'string'
     }
+    tcpIdleTimeoutInMinutes: int
     threatIntelMode: 'string'
     virtualHub: {
       id: 'string'
     }
+  }
+  tags: {
+    {customized property}: 'string'
   }
   zones: [
     'string'

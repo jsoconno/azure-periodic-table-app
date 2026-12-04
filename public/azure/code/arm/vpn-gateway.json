@@ -1,19 +1,17 @@
 {
   "type": "Microsoft.Network/vpnGateways",
-  "apiVersion": "2023-04-01",
+  "apiVersion": "2026-05-01",
   "name": "string",
   "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
   "properties": {
     "bgpSettings": {
       "asn": "int",
       "bgpPeeringAddress": "string",
       "bgpPeeringAddresses": [
         {
-          "customBgpIpAddresses": [ "string" ],
+          "customBgpIpAddresses": [
+            "string"
+          ],
           "ipconfigurationId": "string"
         }
       ],
@@ -60,17 +58,22 @@
                   "id": "string"
                 }
               ],
-              "labels": [ "string" ]
+              "labels": [
+                "string"
+              ]
             },
             "vnetRoutes": {
               "staticRoutes": [
                 {
-                  "addressPrefixes": [ "string" ],
+                  "addressPrefixes": [
+                    "string"
+                  ],
                   "name": "string",
                   "nextHopIpAddress": "string"
                 }
               ],
               "staticRoutesConfig": {
+                "propagateStaticRoutes": "bool",
                 "vnetLocalRouteOverrideCriteria": "string"
               }
             }
@@ -79,8 +82,12 @@
           "sharedKey": "string",
           "trafficSelectorPolicies": [
             {
-              "localAddressRanges": [ "string" ],
-              "remoteAddressRanges": [ "string" ]
+              "localAddressRanges": [
+                "string"
+              ],
+              "remoteAddressRanges": [
+                "string"
+              ]
             }
           ],
           "useLocalAzureIpAddress": "bool",
@@ -92,6 +99,7 @@
               "name": "string",
               "properties": {
                 "connectionBandwidth": "int",
+                "dpdTimeoutSeconds": "int",
                 "egressNatRules": [
                   {
                     "id": "string"
@@ -166,5 +174,8 @@
       "id": "string"
     },
     "vpnGatewayScaleUnit": "int"
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

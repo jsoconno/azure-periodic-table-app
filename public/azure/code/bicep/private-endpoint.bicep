@@ -1,23 +1,22 @@
-resource symbolicname 'Microsoft.Network/privateEndpoints@2023-04-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
+resource symbolicname 'Microsoft.Network/privateEndpoints@2026-05-01' = {
   extendedLocation: {
     name: 'string'
-    type: 'EdgeZone'
+    type: 'string'
   }
+  location: 'string'
+  name: 'string'
   properties: {
     applicationSecurityGroups: [
       {
         id: 'string'
         location: 'string'
         properties: {}
-        tags: {}
+        tags: {
+          {customized property}: 'string'
+        }
       }
     ]
+    billingSku: 'string'
     customDnsConfigs: [
       {
         fqdn: 'string'
@@ -37,11 +36,15 @@ resource symbolicname 'Microsoft.Network/privateEndpoints@2023-04-01' = {
         }
       }
     ]
+    ipVersionType: 'string'
     manualPrivateLinkServiceConnections: [
       {
         id: 'string'
         name: 'string'
         properties: {
+          approvalReference: {
+            privateEndpointId: 'string'
+          }
           groupIds: [
             'string'
           ]
@@ -60,6 +63,9 @@ resource symbolicname 'Microsoft.Network/privateEndpoints@2023-04-01' = {
         id: 'string'
         name: 'string'
         properties: {
+          approvalReference: {
+            privateEndpointId: 'string'
+          }
           groupIds: [
             'string'
           ]
@@ -92,6 +98,7 @@ resource symbolicname 'Microsoft.Network/privateEndpoints@2023-04-01' = {
             }
           }
         ]
+        defaultOutboundAccess: bool
         delegations: [
           {
             id: 'string'
@@ -105,6 +112,14 @@ resource symbolicname 'Microsoft.Network/privateEndpoints@2023-04-01' = {
         ipAllocations: [
           {
             id: 'string'
+          }
+        ]
+        ipamPoolPrefixAllocations: [
+          {
+            numberOfIpAddresses: 'string'
+            pool: {
+              id: 'string'
+            }
           }
         ]
         natGateway: {
@@ -131,7 +146,9 @@ resource symbolicname 'Microsoft.Network/privateEndpoints@2023-04-01' = {
                       id: 'string'
                       location: 'string'
                       properties: {}
-                      tags: {}
+                      tags: {
+                        {customized property}: 'string'
+                      }
                     }
                   ]
                   destinationPortRange: 'string'
@@ -150,7 +167,9 @@ resource symbolicname 'Microsoft.Network/privateEndpoints@2023-04-01' = {
                       id: 'string'
                       location: 'string'
                       properties: {}
-                      tags: {}
+                      tags: {
+                        {customized property}: 'string'
+                      }
                     }
                   ]
                   sourcePortRange: 'string'
@@ -158,11 +177,12 @@ resource symbolicname 'Microsoft.Network/privateEndpoints@2023-04-01' = {
                     'string'
                   ]
                 }
-                type: 'string'
               }
             ]
           }
-          tags: {}
+          tags: {
+            {customized property}: 'string'
+          }
         }
         privateEndpointNetworkPolicies: 'string'
         privateLinkServiceNetworkPolicies: 'string'
@@ -171,21 +191,27 @@ resource symbolicname 'Microsoft.Network/privateEndpoints@2023-04-01' = {
           location: 'string'
           properties: {
             disableBgpRoutePropagation: bool
+            disablePeeringRoute: 'string'
             routes: [
               {
                 id: 'string'
                 name: 'string'
                 properties: {
                   addressPrefix: 'string'
-                  hasBgpOverride: bool
+                  nextHop: {
+                    nextHopIpAddresses: [
+                      'string'
+                    ]
+                  }
                   nextHopIpAddress: 'string'
                   nextHopType: 'string'
                 }
-                type: 'string'
               }
             ]
           }
-          tags: {}
+          tags: {
+            {customized property}: 'string'
+          }
         }
         serviceEndpointPolicies: [
           {
@@ -207,11 +233,12 @@ resource symbolicname 'Microsoft.Network/privateEndpoints@2023-04-01' = {
                       'string'
                     ]
                   }
-                  type: 'string'
                 }
               ]
             }
-            tags: {}
+            tags: {
+              {customized property}: 'string'
+            }
           }
         ]
         serviceEndpoints: [
@@ -219,11 +246,20 @@ resource symbolicname 'Microsoft.Network/privateEndpoints@2023-04-01' = {
             locations: [
               'string'
             ]
+            networkIdentifier: {
+              id: 'string'
+            }
             service: 'string'
           }
         ]
+        serviceGateway: {
+          id: 'string'
+        }
+        sharingScope: 'string'
       }
-      type: 'string'
     }
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

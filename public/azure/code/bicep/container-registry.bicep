@@ -1,19 +1,12 @@
-resource symbolicname 'Microsoft.ContainerRegistry/registries@2023-01-01-preview' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    name: 'string'
-  }
+resource symbolicname 'Microsoft.ContainerRegistry/registries@2026-11-01' = {
   identity: {
-    principalId: 'string'
-    tenantId: 'string'
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     adminUserEnabled: bool
     anonymousPullEnabled: bool
@@ -25,13 +18,21 @@ resource symbolicname 'Microsoft.ContainerRegistry/registries@2023-01-01-preview
       }
       status: 'string'
     }
+    endpointProtocol: 'string'
+    networkRuleBypassAllowedForTasks: bool
     networkRuleBypassOptions: 'string'
     networkRuleSet: {
       defaultAction: 'string'
       ipRules: [
         {
-          action: 'Allow'
+          action: 'string'
           value: 'string'
+        }
+      ]
+      virtualNetworkRules: [
+        {
+          action: 'string'
+          virtualNetworkSubnetResourceId: 'string'
         }
       ]
     }
@@ -49,16 +50,20 @@ resource symbolicname 'Microsoft.ContainerRegistry/registries@2023-01-01-preview
         days: int
         status: 'string'
       }
-      softDeletePolicy: {
-        retentionDays: int
-        status: 'string'
-      }
       trustPolicy: {
         status: 'string'
-        type: 'Notary'
+        type: 'string'
       }
     }
     publicNetworkAccess: 'string'
+    regionalEndpoints: 'string'
+    roleAssignmentMode: 'string'
     zoneRedundancy: 'string'
+  }
+  sku: {
+    name: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

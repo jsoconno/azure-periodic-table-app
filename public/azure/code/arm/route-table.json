@@ -1,26 +1,29 @@
 {
   "type": "Microsoft.Network/routeTables",
-  "apiVersion": "2023-04-01",
+  "apiVersion": "2026-05-01",
   "name": "string",
   "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
   "properties": {
     "disableBgpRoutePropagation": "bool",
+    "disablePeeringRoute": "string",
     "routes": [
       {
         "id": "string",
         "name": "string",
         "properties": {
           "addressPrefix": "string",
-          "hasBgpOverride": "bool",
+          "nextHop": {
+            "nextHopIpAddresses": [
+              "string"
+            ]
+          },
           "nextHopIpAddress": "string",
           "nextHopType": "string"
-        },
-        "type": "string"
+        }
       }
     ]
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

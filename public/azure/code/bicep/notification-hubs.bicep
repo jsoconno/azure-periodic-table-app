@@ -1,18 +1,7 @@
 resource symbolicname 'Microsoft.NotificationHubs/namespaces/notificationHubs@2017-04-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    capacity: int
-    family: 'string'
-    name: 'string'
-    size: 'string'
-    tier: 'string'
-  }
   parent: resourceSymbolicName
+  location: 'string'
+  name: 'string'
   properties: {
     admCredential: {
       properties: {
@@ -69,5 +58,15 @@ resource symbolicname 'Microsoft.NotificationHubs/namespaces/notificationHubs@20
         windowsLiveEndpoint: 'string'
       }
     }
+  }
+  sku: {
+    capacity: int
+    family: 'string'
+    name: 'string'
+    size: 'string'
+    tier: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

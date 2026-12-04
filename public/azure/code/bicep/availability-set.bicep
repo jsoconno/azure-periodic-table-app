@@ -1,25 +1,41 @@
-resource symbolicname 'Microsoft.Compute/availabilitySets@2023-03-01' = {
-  name: 'string'
+resource symbolicname 'Microsoft.Compute/availabilitySets@2026-04-01' = {
   location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    capacity: int
-    name: 'string'
-    tier: 'string'
-  }
+  name: 'string'
   properties: {
     platformFaultDomainCount: int
     platformUpdateDomainCount: int
     proximityPlacementGroup: {
       id: 'string'
     }
+    scheduledEventsPolicy: {
+      allInstancesDown: {
+        automaticallyApprove: bool
+      }
+      scheduledEventsAdditionalPublishingTargets: {
+        eventGridAndResourceGraph: {
+          enable: bool
+          scheduledEventsApiVersion: 'string'
+        }
+      }
+      userInitiatedReboot: {
+        automaticallyApprove: bool
+      }
+      userInitiatedRedeploy: {
+        automaticallyApprove: bool
+      }
+    }
     virtualMachines: [
       {
         id: 'string'
       }
     ]
+  }
+  sku: {
+    capacity: int
+    name: 'string'
+    tier: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

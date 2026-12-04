@@ -1,25 +1,79 @@
 {
   "type": "Microsoft.Network/virtualNetworks/virtualNetworkPeerings",
-  "apiVersion": "2023-04-01",
+  "apiVersion": "2026-05-01",
   "name": "string",
   "properties": {
     "allowForwardedTraffic": "bool",
     "allowGatewayTransit": "bool",
     "allowVirtualNetworkAccess": "bool",
     "doNotVerifyRemoteGateways": "bool",
+    "enableOnlyIPv6Peering": "bool",
+    "localAddressSpace": {
+      "addressPrefixes": [
+        "string"
+      ],
+      "ipamPoolPrefixAllocations": [
+        {
+          "numberOfIpAddresses": "string",
+          "pool": {
+            "id": "string"
+          }
+        }
+      ]
+    },
+    "localSubnetNames": [
+      "string"
+    ],
+    "localVirtualNetworkAddressSpace": {
+      "addressPrefixes": [
+        "string"
+      ],
+      "ipamPoolPrefixAllocations": [
+        {
+          "numberOfIpAddresses": "string",
+          "pool": {
+            "id": "string"
+          }
+        }
+      ]
+    },
+    "peerCompleteVnets": "bool",
     "peeringState": "string",
     "peeringSyncLevel": "string",
     "remoteAddressSpace": {
-      "addressPrefixes": [ "string" ]
+      "addressPrefixes": [
+        "string"
+      ],
+      "ipamPoolPrefixAllocations": [
+        {
+          "numberOfIpAddresses": "string",
+          "pool": {
+            "id": "string"
+          }
+        }
+      ]
     },
     "remoteBgpCommunities": {
       "virtualNetworkCommunity": "string"
     },
+    "remoteSubnetNames": [
+      "string"
+    ],
     "remoteVirtualNetwork": {
       "id": "string"
     },
     "remoteVirtualNetworkAddressSpace": {
-      "addressPrefixes": [ "string" ]
+      "addressPrefixes": [
+        "string"
+      ],
+      "ipamPoolPrefixAllocations": [
+        {
+          "numberOfIpAddresses": "string",
+          "pool": {
+            "id": "string"
+          }
+        }
+      ]
     },
     "useRemoteGateways": "bool"
   }

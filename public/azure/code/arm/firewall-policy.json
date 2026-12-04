@@ -1,16 +1,14 @@
 {
   "type": "Microsoft.Network/firewallPolicies",
-  "apiVersion": "2023-04-01",
+  "apiVersion": "2026-05-01",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
   "identity": {
     "type": "string",
-    "userAssignedIdentities": {}
+    "userAssignedIdentities": {
+      "{customized property}": {}
+    }
   },
+  "location": "string",
   "properties": {
     "basePolicy": {
       "id": "string"
@@ -18,7 +16,9 @@
     "dnsSettings": {
       "enableProxy": "bool",
       "requireProxyForNetworkRules": "bool",
-      "servers": [ "string" ]
+      "servers": [
+        "string"
+      ]
     },
     "explicitProxy": {
       "enableExplicitProxy": "bool",
@@ -50,16 +50,28 @@
         "bypassTrafficSettings": [
           {
             "description": "string",
-            "destinationAddresses": [ "string" ],
-            "destinationIpGroups": [ "string" ],
-            "destinationPorts": [ "string" ],
+            "destinationAddresses": [
+              "string"
+            ],
+            "destinationIpGroups": [
+              "string"
+            ],
+            "destinationPorts": [
+              "string"
+            ],
             "name": "string",
             "protocol": "string",
-            "sourceAddresses": [ "string" ],
-            "sourceIpGroups": [ "string" ]
+            "sourceAddresses": [
+              "string"
+            ],
+            "sourceIpGroups": [
+              "string"
+            ]
           }
         ],
-        "privateRanges": [ "string" ],
+        "privateRanges": [
+          "string"
+        ],
         "signatureOverrides": [
           {
             "id": "string",
@@ -67,22 +79,29 @@
           }
         ]
       },
-      "mode": "string"
+      "mode": "string",
+      "profile": "string"
     },
     "sku": {
       "tier": "string"
     },
     "snat": {
       "autoLearnPrivateRanges": "string",
-      "privateRanges": [ "string" ]
+      "privateRanges": [
+        "string"
+      ]
     },
     "sql": {
       "allowSqlRedirect": "bool"
     },
     "threatIntelMode": "string",
     "threatIntelWhitelist": {
-      "fqdns": [ "string" ],
-      "ipAddresses": [ "string" ]
+      "fqdns": [
+        "string"
+      ],
+      "ipAddresses": [
+        "string"
+      ]
     },
     "transportSecurity": {
       "certificateAuthority": {
@@ -90,5 +109,8 @@
         "name": "string"
       }
     }
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

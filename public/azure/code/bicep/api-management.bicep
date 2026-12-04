@@ -1,18 +1,15 @@
-resource symbolicname 'Microsoft.ApiManagement/service@2023-03-01-preview' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    capacity: int
-    name: 'string'
-  }
+resource symbolicname 'Microsoft.ApiManagement/service@2025-09-01-preview' = {
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {
+        clientId: 'string'
+        principalId: 'string'
+      }
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     additionalLocations: [
       {
@@ -50,7 +47,9 @@ resource symbolicname 'Microsoft.ApiManagement/service@2023-03-01-preview' = {
     configurationApi: {
       legacyApi: 'string'
     }
-    customProperties: {}
+    customProperties: {
+      {customized property}: 'string'
+    }
     developerPortalStatus: 'string'
     disableGateway: bool
     enableClientCertificate: bool
@@ -95,11 +94,20 @@ resource symbolicname 'Microsoft.ApiManagement/service@2023-03-01-preview' = {
     publicNetworkAccess: 'string'
     publisherEmail: 'string'
     publisherName: 'string'
+    releaseChannel: 'string'
     restore: bool
     virtualNetworkConfiguration: {
       subnetResourceId: 'string'
     }
     virtualNetworkType: 'string'
+    zoneRedundant: bool
+  }
+  sku: {
+    capacity: int
+    name: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
   zones: [
     'string'

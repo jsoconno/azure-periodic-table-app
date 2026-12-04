@@ -2,12 +2,8 @@
   "type": "Microsoft.Network/dnsZones",
   "apiVersion": "2018-05-01",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
   "etag": "string",
+  "location": "string",
   "properties": {
     "registrationVirtualNetworks": [
       {
@@ -20,5 +16,8 @@
       }
     ],
     "zoneType": "string"
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

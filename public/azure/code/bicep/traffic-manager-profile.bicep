@@ -1,10 +1,6 @@
-resource symbolicname 'Microsoft.Network/trafficmanagerprofiles@2022-04-01' = {
-  name: 'string'
+resource symbolicname 'Microsoft.Network/trafficmanagerprofiles@2026-09-01' = {
   location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
+  name: 'string'
   properties: {
     allowedEndpointRecordTypes: [
       'string'
@@ -72,7 +68,11 @@ resource symbolicname 'Microsoft.Network/trafficmanagerprofiles@2022-04-01' = {
       toleratedNumberOfFailures: int
     }
     profileStatus: 'string'
+    recordType: 'string'
     trafficRoutingMethod: 'string'
     trafficViewEnrollmentStatus: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

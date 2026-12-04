@@ -1,14 +1,12 @@
-resource symbolicname 'Microsoft.Network/firewallPolicies@2023-04-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
+resource symbolicname 'Microsoft.Network/firewallPolicies@2026-05-01' = {
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     basePolicy: {
       id: 'string'
@@ -80,6 +78,7 @@ resource symbolicname 'Microsoft.Network/firewallPolicies@2023-04-01' = {
         ]
       }
       mode: 'string'
+      profile: 'string'
     }
     sku: {
       tier: 'string'
@@ -108,5 +107,8 @@ resource symbolicname 'Microsoft.Network/firewallPolicies@2023-04-01' = {
         name: 'string'
       }
     }
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

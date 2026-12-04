@@ -2,20 +2,20 @@
   "type": "Microsoft.DigitalTwins/digitalTwinsInstances",
   "apiVersion": "2023-01-31",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
   "identity": {
     "type": "string",
-    "userAssignedIdentities": {}
+    "userAssignedIdentities": {
+      "{customized property}": {}
+    }
   },
+  "location": "string",
   "properties": {
     "privateEndpointConnections": [
       {
         "properties": {
-          "groupIds": [ "string" ],
+          "groupIds": [
+            "string"
+          ],
           "privateEndpoint": {},
           "privateLinkServiceConnectionState": {
             "actionsRequired": "string",
@@ -26,5 +26,8 @@
       }
     ],
     "publicNetworkAccess": "string"
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

@@ -1,27 +1,32 @@
 {
   "type": "Microsoft.ContainerService/managedClusters",
-  "apiVersion": "2023-05-02-preview",
+  "apiVersion": "2026-09-02-preview",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
-  "sku": {
-    "name": "Base",
-    "tier": "string"
-  },
   "extendedLocation": {
     "name": "string",
-    "type": "EdgeZone"
+    "type": "string"
   },
   "identity": {
+    "delegatedResources": {
+      "{customized property}": {
+        "location": "string",
+        "referralResource": "string",
+        "resourceId": "string",
+        "tenantId": "string"
+      }
+    },
     "type": "string",
-    "userAssignedIdentities": {}
+    "userAssignedIdentities": {
+      "{customized property}": {}
+    }
   },
+  "kind": "string",
+  "location": "string",
   "properties": {
     "aadProfile": {
-      "adminGroupObjectIDs": [ "string" ],
+      "adminGroupObjectIDs": [
+        "string"
+      ],
       "clientAppID": "string",
       "enableAzureRBAC": "bool",
       "managed": "bool",
@@ -29,34 +34,84 @@
       "serverAppSecret": "string",
       "tenantID": "string"
     },
-    "addonProfiles": {},
+    "addonProfiles": {
+      "{customized property}": {
+        "config": {
+          "{customized property}": "string"
+        },
+        "enabled": "bool"
+      }
+    },
     "agentPoolProfiles": [
       {
-        "availabilityZones": [ "string" ],
+        "artifactStreamingProfile": {
+          "enabled": "bool"
+        },
+        "availabilityZones": [
+          "string"
+        ],
         "capacityReservationGroupID": "string",
         "count": "int",
         "creationData": {
           "sourceResourceId": "string"
         },
         "enableAutoScaling": "bool",
-        "enableCustomCATrust": "bool",
         "enableEncryptionAtHost": "bool",
         "enableFIPS": "bool",
         "enableNodePublicIP": "bool",
+        "enableOSDiskFullCaching": "bool",
         "enableUltraSSD": "bool",
+        "gatewayProfile": {
+          "publicIPPrefixSize": "int"
+        },
         "gpuInstanceProfile": "string",
+        "gpuProfile": {
+          "driver": "string",
+          "driverType": "string",
+          "nvidia": {
+            "driverMode": "string",
+            "managementMode": "string",
+            "migProfiles": [
+              "string"
+            ],
+            "migStrategy": "string"
+          }
+        },
         "hostGroupID": "string",
         "kubeletConfig": {
-          "allowedUnsafeSysctls": [ "string" ],
+          "allowedUnsafeSysctls": [
+            "string"
+          ],
           "containerLogMaxFiles": "int",
           "containerLogMaxSizeMB": "int",
           "cpuCfsQuota": "bool",
           "cpuCfsQuotaPeriod": "string",
           "cpuManagerPolicy": "string",
+          "evictionMaxPodGracePeriodInSeconds": "int",
           "failSwapOn": "bool",
+          "hardEvictionThreshold": {
+            "memoryAvailable": "string",
+            "nodeFsAvailable": "string",
+            "nodeFsInodesFree": "string"
+          },
           "imageGcHighThreshold": "int",
           "imageGcLowThreshold": "int",
+          "kubeReserved": {
+            "cpuMillicores": "int",
+            "memoryMB": "int"
+          },
           "podMaxPids": "int",
+          "seccompDefault": "string",
+          "softEvictionGracePeriod": {
+            "memoryAvailable": "string",
+            "nodeFsAvailable": "string",
+            "nodeFsInodesFree": "string"
+          },
+          "softEvictionThreshold": {
+            "memoryAvailable": "string",
+            "nodeFsAvailable": "string",
+            "nodeFsInodesFree": "string"
+          },
           "topologyManagerPolicy": "string"
         },
         "kubeletDiskType": "string",
@@ -95,6 +150,33 @@
           "transparentHugePageDefrag": "string",
           "transparentHugePageEnabled": "string"
         },
+        "localDNSProfile": {
+          "kubeDNSOverrides": {
+            "{customized property}": {
+              "cacheDurationInSeconds": "int",
+              "forwardDestination": "string",
+              "forwardPolicy": "string",
+              "maxConcurrent": "int",
+              "protocol": "string",
+              "queryLogging": "string",
+              "serveStale": "string",
+              "serveStaleDurationInSeconds": "int"
+            }
+          },
+          "mode": "string",
+          "vnetDNSOverrides": {
+            "{customized property}": {
+              "cacheDurationInSeconds": "int",
+              "forwardDestination": "string",
+              "forwardPolicy": "string",
+              "maxConcurrent": "int",
+              "protocol": "string",
+              "queryLogging": "string",
+              "serveStale": "string",
+              "serveStaleDurationInSeconds": "int"
+            }
+          }
+        },
         "maxCount": "int",
         "maxPods": "int",
         "messageOfTheDay": "string",
@@ -109,35 +191,118 @@
               "protocol": "string"
             }
           ],
-          "applicationSecurityGroups": [ "string" ],
+          "applicationSecurityGroups": [
+            "string"
+          ],
+          "dranet": {
+            "mode": "string"
+          },
+          "nodePublicIPPrefixIDs": [
+            "string"
+          ],
           "nodePublicIPTags": [
             {
               "ipTagType": "string",
               "tag": "string"
             }
+          ],
+          "secondaryNetworkInterfaces": [
+            {
+              "enableAcceleratedNetworking": "bool",
+              "publicIPAddressConfiguration": {
+                "ipTags": [
+                  {
+                    "ipTagType": "string",
+                    "tag": "string"
+                  }
+                ],
+                "publicIPAddressVersion": "string",
+                "publicIPPrefixID": "string"
+              },
+              "type": "string",
+              "vnetSubnetId": "string"
+            }
           ]
         },
-        "nodeLabels": {},
+        "nodeImageVersion": "string",
+        "nodeInitializationTaints": [
+          "string"
+        ],
+        "nodeLabels": {
+          "{customized property}": "string"
+        },
         "nodePublicIPPrefixID": "string",
-        "nodeTaints": [ "string" ],
+        "nodeTaints": [
+          "string"
+        ],
         "orchestratorVersion": "string",
         "osDiskSizeGB": "int",
         "osDiskType": "string",
         "osSKU": "string",
         "osType": "string",
+        "podIPAllocationMode": "string",
         "podSubnetID": "string",
         "powerState": {
           "code": "string"
+        },
+        "preparedImageSpecificationProfile": {
+          "preparedImageSpecificationId": "string"
         },
         "proximityPlacementGroupID": "string",
         "scaleDownMode": "string",
         "scaleSetEvictionPolicy": "string",
         "scaleSetPriority": "string",
-        "spotMaxPrice": "[json('decimal-as-string')]",
-        "tags": {},
+        "securityProfile": {
+          "enableSecureBoot": "bool",
+          "enableVTPM": "bool",
+          "sshAccess": "string"
+        },
+        "spotMaxPrice": "int",
+        "status": {},
+        "tags": {
+          "{customized property}": "string"
+        },
         "type": "string",
         "upgradeSettings": {
-          "maxSurge": "string"
+          "drainTimeoutInMinutes": "int",
+          "maxBlockedNodes": "string",
+          "maxSurge": "string",
+          "maxUnavailable": "string",
+          "nodeSoakDurationInMinutes": "int",
+          "undrainableNodeBehavior": "string",
+          "upgradeGateSettings": {
+            "enabled": "bool"
+          }
+        },
+        "upgradeSettingsBlueGreen": {
+          "batchSoakDurationInMinutes": "int",
+          "drainBatchSize": "string",
+          "drainTimeoutInMinutes": "int",
+          "finalSoakDurationInMinutes": "int"
+        },
+        "upgradeStrategy": "string",
+        "virtualMachineNodesStatus": [
+          {
+            "count": "int",
+            "size": "string"
+          }
+        ],
+        "virtualMachinesProfile": {
+          "scale": {
+            "autoscale": [
+              {
+                "maxCount": "int",
+                "minCount": "int",
+                "size": "string"
+              }
+            ],
+            "manual": [
+              {
+                "count": "int",
+                "size": "string"
+              }
+            ]
+          }
         },
         "vmSize": "string",
         "vnetSubnetID": "string",
@@ -147,8 +312,16 @@
         "workloadRuntime": "string"
       }
     ],
+    "agentSandboxProfile": {
+      "enabled": "bool"
+    },
+    "aiToolchainOperatorProfile": {
+      "enabled": "bool"
+    },
     "apiServerAccessProfile": {
-      "authorizedIPRanges": [ "string" ],
+      "authorizedIPRanges": [
+        "string"
+      ],
       "disableRunCommand": "bool",
       "enablePrivateCluster": "bool",
       "enablePrivateClusterPublicFQDN": "bool",
@@ -158,7 +331,10 @@
     },
     "autoScalerProfile": {
       "balance-similar-node-groups": "string",
+      "daemonset-eviction-for-empty-nodes": "bool",
+      "daemonset-eviction-for-occupied-nodes": "bool",
       "expander": "string",
+      "ignore-daemonsets-utilization": "bool",
       "max-empty-bulk-delete": "string",
       "max-graceful-termination-sec": "string",
       "max-node-provision-time": "string",
@@ -180,7 +356,32 @@
       "upgradeChannel": "string"
     },
     "azureMonitorProfile": {
+      "appMonitoring": {
+        "autoInstrumentation": {
+          "enabled": "bool"
+        },
+        "openTelemetryLogsAndTraces": {
+          "enabled": "bool",
+          "grpcPort": "int",
+          "httpPort": "int"
+        },
+        "openTelemetryMetrics": {
+          "enabled": "bool",
+          "grpcPort": "int",
+          "httpPort": "int"
+        }
+      },
+      "containerInsights": {
+        "containerNetworkLogs": "string",
+        "disablePrometheusMetricsScraping": "bool",
+        "enabled": "bool",
+        "logAnalyticsWorkspaceResourceId": "string",
+        "syslogPort": "int"
+      },
       "metrics": {
+        "controlPlane": {
+          "enabled": "bool"
+        },
         "enabled": "bool",
         "kubeStateMetrics": {
           "metricAnnotationsAllowList": "string",
@@ -188,32 +389,72 @@
         }
       }
     },
+    "bootstrapProfile": {
+      "artifactSource": "string",
+      "containerRegistryId": "string"
+    },
+    "controlPlaneScalingProfile": {
+      "scalingSize": "string"
+    },
     "creationData": {
       "sourceResourceId": "string"
     },
     "disableLocalAccounts": "bool",
     "diskEncryptionSetID": "string",
     "dnsPrefix": "string",
+    "enableFIPS": "bool",
     "enableNamespaceResources": "bool",
-    "enablePodSecurityPolicy": "bool",
+    "enableNodeHardening": "bool",
     "enableRBAC": "bool",
     "fqdnSubdomain": "string",
-    "guardrailsProfile": {
-      "excludedNamespaces": [ "string" ],
-      "level": "string",
-      "version": "string"
+    "healthMonitorProfile": {
+      "enableContinuousControlPlaneAndAddonMonitor": "bool",
+      "enableOnDemandMonitor": "bool"
+    },
+    "hostedSystemProfile": {
+      "enabled": "bool",
+      "nodeSubnetID": "string",
+      "systemNodeSubnetID": "string"
     },
     "httpProxyConfig": {
+      "enabled": "bool",
       "httpProxy": "string",
       "httpsProxy": "string",
-      "noProxy": [ "string" ],
+      "noProxy": [
+        "string"
+      ],
       "trustedCa": "string"
     },
-    "identityProfile": {},
+    "identityProfile": {
+      "{customized property}": {
+        "clientId": "string",
+        "objectId": "string",
+        "resourceId": "string"
+      }
+    },
     "ingressProfile": {
-      "webAppRouting": {
-        "dnsZoneResourceId": "string",
+      "applicationLoadBalancer": {
         "enabled": "bool"
+      },
+      "gatewayAPI": {
+        "installation": "string"
+      },
+      "webAppRouting": {
+        "defaultDomain": {
+          "enabled": "bool"
+        },
+        "dnsZoneResourceIds": [
+          "string"
+        ],
+        "enabled": "bool",
+        "gatewayAPIImplementations": {
+          "appRoutingIstio": {
+            "mode": "string"
+          }
+        },
+        "nginx": {
+          "defaultIngressControllerType": "string"
+        }
       }
     },
     "kubernetesVersion": "string",
@@ -227,9 +468,52 @@
         ]
       }
     },
+    "metricsProfile": {
+      "costAnalysis": {
+        "enabled": "bool"
+      }
+    },
     "networkProfile": {
+      "advancedNetworking": {
+        "enabled": "bool",
+        "observability": {
+          "enabled": "bool"
+        },
+        "performance": {
+          "accelerationMode": "string"
+        },
+        "security": {
+          "advancedNetworkPolicies": "string",
+          "enabled": "bool",
+          "transitEncryption": {
+            "type": "string"
+          }
+        }
+      },
+      "clusterAPIConnectivityProfile": {
+        "bastion": {
+          "enabled": "bool",
+          "publicIpAddressId": "string",
+          "scaleUnits": "int",
+          "sku": "string"
+        },
+        "cloudShell": {
+          "mode": "string",
+          "network": {
+            "relayNamespaceId": "string",
+            "subnetId": "string"
+          },
+          "storage": {
+            "fileShareName": "string",
+            "mode": "string",
+            "storageAccountId": "string"
+          }
+        }
+      },
       "dnsServiceIP": "string",
-      "ipFamilies": [ "string" ],
+      "ipFamilies": [
+        "string"
+      ],
       "kubeProxyConfig": {
         "enabled": "bool",
         "ipvsConfig": {
@@ -243,11 +527,7 @@
       "loadBalancerProfile": {
         "allocatedOutboundPorts": "int",
         "backendPoolType": "string",
-        "effectiveOutboundIPs": [
-          {
-            "id": "string"
-          }
-        ],
+        "clusterServiceLoadBalancerHealthProbeMode": "string",
         "enableMultipleStandardLoadBalancers": "bool",
         "idleTimeoutInMinutes": "int",
         "managedOutboundIPs": {
@@ -270,30 +550,50 @@
         }
       },
       "loadBalancerSku": "string",
-      "monitoring": {
-        "enabled": "bool"
-      },
+      "natGatewayId": "string",
       "natGatewayProfile": {
-        "effectiveOutboundIPs": [
-          {
-            "id": "string"
-          }
-        ],
         "idleTimeoutInMinutes": "int",
         "managedOutboundIPProfile": {
-          "count": "int"
-        }
+          "count": "int",
+          "countIPv6": "int"
+        },
+        "outboundIPPrefixes": {
+          "publicIPPrefixes": [
+            "string"
+          ]
+        },
+        "outboundIPs": {
+          "publicIPs": [
+            "string"
+          ]
+        },
+        "sku": "string"
       },
       "networkDataplane": "string",
       "networkMode": "string",
       "networkPlugin": "string",
-      "networkPluginMode": "overlay",
+      "networkPluginMode": "string",
       "networkPolicy": "string",
       "outboundType": "string",
       "podCidr": "string",
-      "podCidrs": [ "string" ],
+      "podCidrs": [
+        "string"
+      ],
+      "podLinkLocalAccess": "string",
       "serviceCidr": "string",
-      "serviceCidrs": [ "string" ]
+      "serviceCidrs": [
+        "string"
+      ],
+      "staticEgressGatewayProfile": {
+        "enabled": "bool"
+      }
+    },
+    "nodeDisruptionProfile": {
+      "nodeDisruptionPolicy": "string"
+    },
+    "nodeProvisioningProfile": {
+      "defaultNodePools": "string",
+      "mode": "string"
     },
     "nodeResourceGroup": "string",
     "nodeResourceGroupProfile": {
@@ -321,20 +621,32 @@
         {
           "name": "string",
           "namespace": "string",
-          "podLabels": {}
+          "podLabels": {
+            "{customized property}": "string"
+          }
         }
       ]
+    },
+    "podSnapshotProfile": {
+      "enabled": "bool"
     },
     "privateLinkResources": [
       {
         "groupId": "string",
         "id": "string",
         "name": "string",
-        "requiredMembers": [ "string" ],
+        "requiredMembers": [
+          "string"
+        ],
         "type": "string"
       }
     ],
     "publicNetworkAccess": "string",
+    "schedulerProfile": {
+      "upstream": {
+        "schedulerConfigMode": "string"
+      }
+    },
     "securityProfile": {
       "azureKeyVaultKms": {
         "enabled": "bool",
@@ -342,9 +654,25 @@
         "keyVaultNetworkAccess": "string",
         "keyVaultResourceId": "string"
       },
-      "customCATrustCertificates": [],
+      "customCATrustCertificates": [
+        {}
+      ],
       "defender": {
         "logAnalyticsWorkspaceResourceId": "string",
+        "securityGating": {
+          "allowSecretAccess": "bool",
+          "enabled": "bool",
+          "identities": [
+            {
+              "azureContainerRegistry": "string",
+              "identity": {
+                "clientId": "string",
+                "objectId": "string",
+                "resourceId": "string"
+              }
+            }
+          ]
+        },
         "securityMonitoring": {
           "enabled": "bool"
         }
@@ -353,7 +681,17 @@
         "enabled": "bool",
         "intervalHours": "int"
       },
+      "imageIntegrity": {
+        "enabled": "bool"
+      },
+      "kubernetesResourceObjectEncryptionProfile": {
+        "infrastructureEncryption": "string"
+      },
       "nodeRestriction": {
+        "enabled": "bool"
+      },
+      "serviceAccountImagePullProfile": {
+        "defaultManagedIdentityId": "string",
         "enabled": "bool"
       },
       "workloadIdentity": {
@@ -362,14 +700,35 @@
     },
     "serviceMeshProfile": {
       "istio": {
+        "certificateAuthority": {
+          "plugin": {
+            "certChainObjectName": "string",
+            "certObjectName": "string",
+            "keyObjectName": "string",
+            "keyVaultId": "string",
+            "rootCertObjectName": "string"
+          }
+        },
         "components": {
+          "egressGateways": [
+            {
+              "enabled": "bool",
+              "gatewayConfigurationName": "string",
+              "name": "string",
+              "namespace": "string"
+            }
+          ],
           "ingressGateways": [
             {
               "enabled": "bool",
               "mode": "string"
             }
-          ]
-        }
+          ],
+          "proxyRedirectionMechanism": "string"
+        },
+        "revisions": [
+          "string"
+        ]
       },
       "mode": "string"
     },
@@ -377,13 +736,16 @@
       "clientId": "string",
       "secret": "string"
     },
+    "status": {},
     "storageProfile": {
       "blobCSIDriver": {
         "enabled": "bool"
       },
       "diskCSIDriver": {
         "enabled": "bool",
-        "version": "string"
+        "quickAttachDetach": {
+          "enabled": "bool"
+        }
       },
       "fileCSIDriver": {
         "enabled": "bool"
@@ -395,8 +757,11 @@
     "supportPlan": "string",
     "upgradeSettings": {
       "overrideSettings": {
-        "controlPlaneOverrides": "IgnoreKubernetesDeprecations",
+        "forceUpgrade": "bool",
         "until": "string"
+      },
+      "upgradeGateSettings": {
+        "enabled": "bool"
       }
     },
     "windowsProfile": {
@@ -415,10 +780,16 @@
         "enabled": "bool"
       },
       "verticalPodAutoscaler": {
-        "controlledValues": "string",
-        "enabled": "bool",
-        "updateMode": "string"
+        "addonAutoscaling": "string",
+        "enabled": "bool"
       }
     }
+  },
+  "sku": {
+    "name": "string",
+    "tier": "string"
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

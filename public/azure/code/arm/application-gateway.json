@@ -1,17 +1,97 @@
 {
   "type": "Microsoft.Network/applicationGateways",
-  "apiVersion": "2023-04-01",
+  "apiVersion": "2026-05-01",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
   "identity": {
     "type": "string",
-    "userAssignedIdentities": {}
+    "userAssignedIdentities": {
+      "{customized property}": {}
+    }
   },
+  "location": "string",
   "properties": {
+    "advancedRoutingConditionSets": [
+      {
+        "id": "string",
+        "name": "string",
+        "properties": {
+          "routingConditions": [
+            {
+              "conditionType": "string",
+              "propertyName": "string",
+              "propertyValueMatcher": {
+                "ignoreCase": "bool",
+                "negate": "bool",
+                "pattern": "string"
+              },
+              "propertyValues": [
+                "string"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "advancedRoutingMaps": [
+      {
+        "id": "string",
+        "name": "string",
+        "properties": {
+          "advancedRoutingRules": [
+            {
+              "id": "string",
+              "name": "string",
+              "properties": {
+                "advancedRoutingConditionSet": {
+                  "id": "string"
+                },
+                "authConfigs": [
+                  {
+                    "authenticationPolicy": {
+                      "id": "string"
+                    },
+                    "name": "string"
+                  }
+                ],
+                "backendAddressPool": {
+                  "id": "string"
+                },
+                "backendHttpSettings": {
+                  "id": "string"
+                },
+                "priority": "int",
+                "redirectConfiguration": {
+                  "id": "string"
+                },
+                "rewriteRuleSet": {
+                  "id": "string"
+                }
+              }
+            }
+          ],
+          "defaultAuthConfigs": [
+            {
+              "authenticationPolicy": {
+                "id": "string"
+              },
+              "name": "string"
+            }
+          ],
+          "defaultBackendAddressPool": {
+            "id": "string"
+          },
+          "defaultBackendHttpSettings": {
+            "id": "string"
+          },
+          "defaultRedirectConfiguration": {
+            "id": "string"
+          },
+          "defaultRewriteRuleSet": {
+            "id": "string"
+          }
+        }
+      }
+    ],
     "authenticationCertificates": [
       {
         "id": "string",
@@ -55,6 +135,7 @@
             "enabled": "bool"
           },
           "cookieBasedAffinity": "string",
+          "dedicatedBackendConnection": "bool",
           "hostName": "string",
           "path": "string",
           "pickHostNameFromBackendAddress": "bool",
@@ -65,11 +146,14 @@
           "probeEnabled": "bool",
           "protocol": "string",
           "requestTimeout": "int",
+          "sniName": "string",
           "trustedRootCertificates": [
             {
               "id": "string"
             }
-          ]
+          ],
+          "validateCertChainAndExpiry": "bool",
+          "validateSNI": "bool"
         }
       }
     ],
@@ -78,6 +162,7 @@
         "id": "string",
         "name": "string",
         "properties": {
+          "enableL4ClientIpPreservation": "bool",
           "hostName": "string",
           "pickHostNameFromBackendAddress": "bool",
           "port": "int",
@@ -100,8 +185,24 @@
         "statusCode": "string"
       }
     ],
+    "deploymentTier": "string",
+    "enableConfidentialCompute": "bool",
     "enableFips": "bool",
     "enableHttp2": "bool",
+    "entraJWTValidationConfigs": [
+      {
+        "id": "string",
+        "name": "string",
+        "properties": {
+          "audiences": [
+            "string"
+          ],
+          "clientId": "string",
+          "tenantId": "string",
+          "unAuthorizedRequestAction": "string"
+        }
+      }
+    ],
     "firewallPolicy": {
       "id": "string"
     },
@@ -146,6 +247,7 @@
       }
     ],
     "globalConfiguration": {
+      "disableDefaultServerHeaderInResponse": "bool",
       "enableRequestBuffering": "bool",
       "enableResponseBuffering": "bool"
     },
@@ -170,7 +272,9 @@
             "id": "string"
           },
           "hostName": "string",
-          "hostNames": [ "string" ],
+          "hostNames": [
+            "string"
+          ],
           "protocol": "string",
           "requireServerNameIndication": "bool",
           "sslCertificate": {
@@ -193,6 +297,9 @@
           "frontendPort": {
             "id": "string"
           },
+          "hostNames": [
+            "string"
+          ],
           "protocol": "string",
           "sslCertificate": {
             "id": "string"
@@ -251,11 +358,14 @@
         "id": "string",
         "name": "string",
         "properties": {
+          "enableProbeProxyProtocolHeader": "bool",
           "host": "string",
           "interval": "int",
           "match": {
             "body": "string",
-            "statusCodes": [ "string" ]
+            "statusCodes": [
+              "string"
+            ]
           },
           "minServers": "int",
           "path": "string",
@@ -303,10 +413,24 @@
         "id": "string",
         "name": "string",
         "properties": {
+          "advancedRoutingMap": {
+            "id": "string"
+          },
+          "authConfigs": [
+            {
+              "authenticationPolicy": {
+                "id": "string"
+              },
+              "name": "string"
+            }
+          ],
           "backendAddressPool": {
             "id": "string"
           },
           "backendHttpSettings": {
+            "id": "string"
+          },
+          "entraJWTValidationConfig": {
             "id": "string"
           },
           "httpListener": {
@@ -329,6 +453,7 @@
         }
       }
     ],
+    "reservedCapacity": "int",
     "rewriteRuleSets": [
       {
         "id": "string",
@@ -340,13 +465,23 @@
                 "requestHeaderConfigurations": [
                   {
                     "headerName": "string",
-                    "headerValue": "string"
+                    "headerValue": "string",
+                    "headerValueMatcher": {
+                      "ignoreCase": "bool",
+                      "negate": "bool",
+                      "pattern": "string"
+                    }
                   }
                 ],
                 "responseHeaderConfigurations": [
                   {
                     "headerName": "string",
-                    "headerValue": "string"
+                    "headerValue": "string",
+                    "headerValueMatcher": {
+                      "ignoreCase": "bool",
+                      "negate": "bool",
+                      "pattern": "string"
+                    }
                   }
                 ],
                 "urlConfiguration": {
@@ -391,6 +526,7 @@
     ],
     "sku": {
       "capacity": "int",
+      "family": "string",
       "name": "string",
       "tier": "string"
     },
@@ -400,14 +536,22 @@
         "name": "string",
         "properties": {
           "data": "string",
+          "hsm": {
+            "keyId": "string",
+            "publicCertData": "string"
+          },
           "keyVaultSecretId": "string",
           "password": "string"
         }
       }
     ],
     "sslPolicy": {
-      "cipherSuites": [ "string" ],
-      "disabledSslProtocols": [ "string" ],
+      "cipherSuites": [
+        "string"
+      ],
+      "disabledSslProtocols": [
+        "string"
+      ],
       "minProtocolVersion": "string",
       "policyName": "string",
       "policyType": "string"
@@ -418,12 +562,17 @@
         "name": "string",
         "properties": {
           "clientAuthConfiguration": {
+            "verifyClientAuthMode": "string",
             "verifyClientCertIssuerDN": "bool",
             "verifyClientRevocation": "string"
           },
           "sslPolicy": {
-            "cipherSuites": [ "string" ],
-            "disabledSslProtocols": [ "string" ],
+            "cipherSuites": [
+              "string"
+            ],
+            "disabledSslProtocols": [
+              "string"
+            ],
             "minProtocolVersion": "string",
             "policyName": "string",
             "policyType": "string"
@@ -492,7 +641,9 @@
                 "loadDistributionPolicy": {
                   "id": "string"
                 },
-                "paths": [ "string" ],
+                "paths": [
+                  "string"
+                ],
                 "redirectConfiguration": {
                   "id": "string"
                 },
@@ -509,7 +660,9 @@
       "disabledRuleGroups": [
         {
           "ruleGroupName": "string",
-          "rules": [ "int" ]
+          "rules": [
+            "int"
+          ]
         }
       ],
       "enabled": "bool",
@@ -529,5 +682,10 @@
       "ruleSetVersion": "string"
     }
   },
-  "zones": [ "string" ]
+  "tags": {
+    "{customized property}": "string"
+  },
+  "zones": [
+    "string"
+  ]
 }

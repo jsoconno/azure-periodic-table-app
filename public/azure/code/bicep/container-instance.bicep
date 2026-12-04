@@ -1,14 +1,12 @@
 resource symbolicname 'Microsoft.ContainerInstance/containerGroups@2023-05-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     confidentialComputeProperties: {
       ccePolicy: 'string'
@@ -87,7 +85,7 @@ resource symbolicname 'Microsoft.ContainerInstance/containerGroups@2023-05-01' =
                 count: int
                 sku: 'string'
               }
-              memoryInGB: json('decimal-as-string')
+              memoryInGB: int
             }
             requests: {
               cpu: int
@@ -95,7 +93,7 @@ resource symbolicname 'Microsoft.ContainerInstance/containerGroups@2023-05-01' =
                 count: int
                 sku: 'string'
               }
-              memoryInGB: json('decimal-as-string')
+              memoryInGB: int
             }
           }
           securityContext: {
@@ -126,7 +124,9 @@ resource symbolicname 'Microsoft.ContainerInstance/containerGroups@2023-05-01' =
     diagnostics: {
       logAnalytics: {
         logType: 'string'
-        metadata: {}
+        metadata: {
+          {customized property}: 'string'
+        }
         workspaceId: 'string'
         workspaceKey: 'string'
         workspaceResourceId: 'string'
@@ -150,8 +150,8 @@ resource symbolicname 'Microsoft.ContainerInstance/containerGroups@2023-05-01' =
         name: 'string'
         properties: {
           extensionType: 'string'
-          protectedSettings: any()
-          settings: any()
+          protectedSettings: any(...)
+          settings: any(...)
           version: 'string'
         }
       }
@@ -235,16 +235,21 @@ resource symbolicname 'Microsoft.ContainerInstance/containerGroups@2023-05-01' =
           storageAccountKey: 'string'
           storageAccountName: 'string'
         }
-        emptyDir: any()
+        emptyDir: any(...)
         gitRepo: {
           directory: 'string'
           repository: 'string'
           revision: 'string'
         }
         name: 'string'
-        secret: {}
+        secret: {
+          {customized property}: 'string'
+        }
       }
     ]
+  }
+  tags: {
+    {customized property}: 'string'
   }
   zones: [
     'string'

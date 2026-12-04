@@ -1,19 +1,12 @@
-resource symbolicname 'Microsoft.EventHub/namespaces@2022-10-01-preview' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    capacity: int
-    name: 'string'
-    tier: 'string'
-  }
+resource symbolicname 'Microsoft.EventHub/namespaces@2026-07-01-preview' = {
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     alternateName: 'string'
     clusterArmId: 'string'
@@ -32,10 +25,26 @@ resource symbolicname 'Microsoft.EventHub/namespaces@2022-10-01-preview' = {
       ]
       requireInfrastructureEncryption: bool
     }
+    geoDataReplication: {
+      locations: [
+        {
+          clusterArmId: 'string'
+          locationName: 'string'
+          roleType: 'string'
+        }
+      ]
+      maxReplicationLagDurationInSeconds: int
+    }
+    ipAddressType: 'string'
     isAutoInflateEnabled: bool
     kafkaEnabled: bool
     maximumThroughputUnits: int
     minimumTlsVersion: 'string'
+    platformCapabilities: {
+      confidentialCompute: {
+        mode: 'string'
+      }
+    }
     privateEndpointConnections: [
       {
         properties: {
@@ -52,5 +61,13 @@ resource symbolicname 'Microsoft.EventHub/namespaces@2022-10-01-preview' = {
     ]
     publicNetworkAccess: 'string'
     zoneRedundant: bool
+  }
+  sku: {
+    capacity: int
+    name: 'string'
+    tier: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

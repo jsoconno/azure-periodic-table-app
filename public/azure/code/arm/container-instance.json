@@ -2,15 +2,13 @@
   "type": "Microsoft.ContainerInstance/containerGroups",
   "apiVersion": "2023-05-01",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
   "identity": {
     "type": "string",
-    "userAssignedIdentities": {}
+    "userAssignedIdentities": {
+      "{customized property}": {}
+    }
   },
+  "location": "string",
   "properties": {
     "confidentialComputeProperties": {
       "ccePolicy": "string"
@@ -19,7 +17,9 @@
       {
         "name": "string",
         "properties": {
-          "command": [ "string" ],
+          "command": [
+            "string"
+          ],
           "environmentVariables": [
             {
               "name": "string",
@@ -30,7 +30,9 @@
           "image": "string",
           "livenessProbe": {
             "exec": {
-              "command": [ "string" ]
+              "command": [
+                "string"
+              ]
             },
             "failureThreshold": "int",
             "httpGet": {
@@ -57,7 +59,9 @@
           ],
           "readinessProbe": {
             "exec": {
-              "command": [ "string" ]
+              "command": [
+                "string"
+              ]
             },
             "failureThreshold": "int",
             "httpGet": {
@@ -83,7 +87,7 @@
                 "count": "int",
                 "sku": "string"
               },
-              "memoryInGB": "[json('decimal-as-string')]"
+              "memoryInGB": "int"
             },
             "requests": {
               "cpu": "int",
@@ -91,14 +95,18 @@
                 "count": "int",
                 "sku": "string"
               },
-              "memoryInGB": "[json('decimal-as-string')]"
+              "memoryInGB": "int"
             }
           },
           "securityContext": {
             "allowPrivilegeEscalation": "bool",
             "capabilities": {
-              "add": [ "string" ],
-              "drop": [ "string" ]
+              "add": [
+                "string"
+              ],
+              "drop": [
+                "string"
+              ]
             },
             "privileged": "bool",
             "runAsGroup": "int",
@@ -118,14 +126,18 @@
     "diagnostics": {
       "logAnalytics": {
         "logType": "string",
-        "metadata": {},
+        "metadata": {
+          "{customized property}": "string"
+        },
         "workspaceId": "string",
         "workspaceKey": "string",
         "workspaceResourceId": "string"
       }
     },
     "dnsConfig": {
-      "nameServers": [ "string" ],
+      "nameServers": [
+        "string"
+      ],
       "options": "string",
       "searchDomains": "string"
     },
@@ -159,7 +171,9 @@
       {
         "name": "string",
         "properties": {
-          "command": [ "string" ],
+          "command": [
+            "string"
+          ],
           "environmentVariables": [
             {
               "name": "string",
@@ -171,8 +185,12 @@
           "securityContext": {
             "allowPrivilegeEscalation": "bool",
             "capabilities": {
-              "add": [ "string" ],
-              "drop": [ "string" ]
+              "add": [
+                "string"
+              ],
+              "drop": [
+                "string"
+              ]
             },
             "privileged": "bool",
             "runAsGroup": "int",
@@ -226,9 +244,16 @@
           "revision": "string"
         },
         "name": "string",
-        "secret": {}
+        "secret": {
+          "{customized property}": "string"
+        }
       }
     ]
   },
-  "zones": [ "string" ]
+  "tags": {
+    "{customized property}": "string"
+  },
+  "zones": [
+    "string"
+  ]
 }

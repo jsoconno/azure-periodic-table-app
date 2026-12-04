@@ -2,15 +2,13 @@
   "type": "Microsoft.Synapse/workspaces",
   "apiVersion": "2021-06-01",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
   "identity": {
     "type": "string",
-    "userAssignedIdentities": {}
+    "userAssignedIdentities": {
+      "{customized property}": {}
+    }
   },
+  "location": "string",
   "properties": {
     "azureADOnlyAuthentication": "bool",
     "cspWorkspaceAdminProperties": {
@@ -37,7 +35,9 @@
     "managedResourceGroupName": "string",
     "managedVirtualNetwork": "string",
     "managedVirtualNetworkSettings": {
-      "allowedAadTenantIdsForLinking": [ "string" ],
+      "allowedAadTenantIdsForLinking": [
+        "string"
+      ],
       "linkedAccessCheckOnTargetResource": "bool",
       "preventDataExfiltration": "bool"
     },
@@ -73,5 +73,8 @@
       "tenantId": "string",
       "type": "string"
     }
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }
