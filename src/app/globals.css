@@ -64,7 +64,7 @@
     --highlight-background: 208 100% 50%;
   }
 
-  * { @apply border-border; }
+  * { @apply border-border; corner-shape: superellipse(1.4); }
   body { @apply bg-background text-foreground antialiased; }
   button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { @apply outline outline-2 outline-offset-2 outline-ring; }
   code, pre, .font-mono { font-family: var(--font-code), monospace; }

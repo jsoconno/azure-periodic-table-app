@@ -11,7 +11,7 @@ export default function ServiceAssistant({ service, choices }: { service?: Servi
   const [selection, setSelection] = useState('');
   const current = service ?? choices?.find(item => item.id === selection);
   return <>
-    <button type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()} className="fixed bottom-4 right-4 z-40 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground shadow-lg sm:bottom-6 sm:right-6">
+    <button type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()} className="fixed bottom-4 right-4 z-40 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground shadow-lg sm:bottom-6 sm:right-6">
       <MessageCircle size={17} />Ask AI
     </button>
     <dialog ref={dialog} aria-labelledby="assistant-heading" className="service-assistant rounded-2xl border bg-background p-0 text-foreground shadow-xl backdrop:bg-black/20" onClick={e => {

@@ -16,6 +16,14 @@ module.exports = {
       },
     },
     extend: {
+      borderRadius: {
+        sm: 'calc(var(--radius) - 8px)',
+        DEFAULT: 'calc(var(--radius) - 6px)',
+        md: 'calc(var(--radius) - 3px)',
+        lg: 'var(--radius)',
+        xl: 'calc(var(--radius) + 4px)',
+        '2xl': 'calc(var(--radius) + 8px)',
+      },
       colors: {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
