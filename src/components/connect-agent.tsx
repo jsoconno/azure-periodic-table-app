@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { track } from '@vercel/analytics';
 import { Icons } from './ui/icons';
+import { ActionTooltip } from './ui/action-tooltip';
 import { Button } from './ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
@@ -17,13 +18,19 @@ function Snippet({ label, text }: { label: string; text: string }) {
   </div>;
 }
 
-export function ConnectAgent() {
+export function ConnectAgent({ iconOnly = false }: { iconOnly?: boolean }) {
   const [endpoint, setEndpoint] = useState(productionEndpoint);
+  const label = 'Connect to the MCP server';
+  const trigger = <DialogTrigger asChild>
+    <Button variant="outline" aria-label={iconOnly ? label : undefined} className={iconOnly ? 'h-11 w-11 p-0' : 'h-11 gap-2'}>
+      <Icons.Mcp className="h-5 w-5 shrink-0" aria-hidden="true" />{!iconOnly && label}
+    </Button>
+  </DialogTrigger>;
   return <Dialog onOpenChange={open => { if (open) {
     setEndpoint(new URL('/api/mcp', window.location.origin).href);
     track('MCP setup opened');
   } }}>
-    <DialogTrigger asChild><Button variant="outline" className="h-11 gap-2"><Icons.Mcp className="h-5 w-5 shrink-0" aria-hidden="true" />Connect to the MCP server</Button></DialogTrigger>
+    {iconOnly ? <ActionTooltip label={label}>{trigger}</ActionTooltip> : trigger}
     <DialogContent className="grid-cols-[minmax(0,1fr)] max-h-[85dvh] w-[calc(100%-2rem)] overflow-y-auto sm:max-w-lg">
       <DialogHeader><DialogTitle>Connect to the Azure Periodic Table MCP server</DialogTitle>
         <DialogDescription>Give your agent read-only access to the Azure catalog over HTTPS. No account or API key required.</DialogDescription>

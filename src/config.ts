@@ -1,4 +1,4 @@
-export function infracodebaseUrl(placement: 'table' | 'code_examples') {
+export function infracodebaseUrl(placement: 'table' | 'service' | 'code_examples') {
   return `https://infracodebase.com/?utm_source=azure_periodic_table&utm_medium=referral&utm_campaign=${placement}`;
 }
 
