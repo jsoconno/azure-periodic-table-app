@@ -1,16 +1,8 @@
-resource symbolicname 'Microsoft.Network/expressRouteCircuits@2023-04-01' = {
-  name: 'string'
+resource symbolicname 'Microsoft.Network/expressRouteCircuits@2026-05-01' = {
   location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    family: 'string'
-    name: 'string'
-    tier: 'string'
-  }
+  name: 'string'
   properties: {
+    activationKey: 'string'
     allowClassicOperations: bool
     authorizationKey: 'string'
     authorizations: [
@@ -25,11 +17,16 @@ resource symbolicname 'Microsoft.Network/expressRouteCircuits@2023-04-01' = {
     ]
     bandwidthInGbps: int
     circuitProvisioningState: 'string'
+    enableDirectPortRateLimit: bool
+    expressRouteLag: {
+      id: 'string'
+    }
     expressRoutePort: {
       id: 'string'
     }
     gatewayManagerEtag: 'string'
     globalReachEnabled: bool
+    partnerAccountId: 'string'
     peerings: [
       {
         id: 'string'
@@ -65,6 +62,13 @@ resource symbolicname 'Microsoft.Network/expressRouteCircuits@2023-04-01' = {
               advertisedPublicPrefixes: [
                 'string'
               ]
+              advertisedPublicPrefixInfo: [
+                {
+                  prefix: 'string'
+                  signature: 'string'
+                  validationId: 'string'
+                }
+              ]
               customerASN: int
               legacyMode: int
               routingRegistryName: 'string'
@@ -82,6 +86,13 @@ resource symbolicname 'Microsoft.Network/expressRouteCircuits@2023-04-01' = {
             ]
             advertisedPublicPrefixes: [
               'string'
+            ]
+            advertisedPublicPrefixInfo: [
+              {
+                prefix: 'string'
+                signature: 'string'
+                validationId: 'string'
+              }
             ]
             customerASN: int
             legacyMode: int
@@ -116,5 +127,13 @@ resource symbolicname 'Microsoft.Network/expressRouteCircuits@2023-04-01' = {
       serviceProviderName: 'string'
     }
     serviceProviderProvisioningState: 'string'
+  }
+  sku: {
+    family: 'string'
+    name: 'string'
+    tier: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

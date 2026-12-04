@@ -1,10 +1,6 @@
-resource symbolicname 'Microsoft.Network/localNetworkGateways@2023-04-01' = {
-  name: 'string'
+resource symbolicname 'Microsoft.Network/localNetworkGateways@2026-05-01' = {
   location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
+  name: 'string'
   properties: {
     bgpSettings: {
       asn: int
@@ -25,6 +21,17 @@ resource symbolicname 'Microsoft.Network/localNetworkGateways@2023-04-01' = {
       addressPrefixes: [
         'string'
       ]
+      ipamPoolPrefixAllocations: [
+        {
+          numberOfIpAddresses: 'string'
+          pool: {
+            id: 'string'
+          }
+        }
+      ]
     }
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

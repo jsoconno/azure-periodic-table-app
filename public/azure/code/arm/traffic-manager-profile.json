@@ -1,14 +1,12 @@
 {
   "type": "Microsoft.Network/trafficmanagerprofiles",
-  "apiVersion": "2022-04-01",
+  "apiVersion": "2026-09-01",
   "name": "string",
   "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
   "properties": {
-    "allowedEndpointRecordTypes": [ "string" ],
+    "allowedEndpointRecordTypes": [
+      "string"
+    ],
     "dnsConfig": {
       "relativeName": "string",
       "ttl": "int"
@@ -28,7 +26,9 @@
           "endpointLocation": "string",
           "endpointMonitorStatus": "string",
           "endpointStatus": "string",
-          "geoMapping": [ "string" ],
+          "geoMapping": [
+            "string"
+          ],
           "minChildEndpoints": "int",
           "minChildEndpointsIPv4": "int",
           "minChildEndpointsIPv6": "int",
@@ -70,7 +70,11 @@
       "toleratedNumberOfFailures": "int"
     },
     "profileStatus": "string",
+    "recordType": "string",
     "trafficRoutingMethod": "string",
     "trafficViewEnrollmentStatus": "string"
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

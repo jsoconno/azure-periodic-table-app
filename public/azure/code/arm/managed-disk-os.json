@@ -1,24 +1,21 @@
 {
   "type": "Microsoft.Compute/disks",
-  "apiVersion": "2023-01-02",
+  "apiVersion": "2026-03-02",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
-  "sku": {
-    "name": "string"
-  },
   "extendedLocation": {
     "name": "string",
-    "type": "EdgeZone"
+    "type": "string"
   },
+  "location": "string",
   "properties": {
+    "availabilityPolicy": {
+      "actionOnDiskDelay": "string"
+    },
     "burstingEnabled": "bool",
     "completionPercent": "int",
     "creationData": {
       "createOption": "string",
+      "elasticSanResourceId": "string",
       "galleryImageReference": {
         "communityGalleryImageId": "string",
         "id": "string",
@@ -31,9 +28,12 @@
         "lun": "int",
         "sharedGalleryImageId": "string"
       },
+      "instantAccessDurationMinutes": "int",
       "logicalSectorSize": "int",
       "performancePlus": "bool",
+      "provisionedBandwidthCopySpeed": "string",
       "securityDataUri": "string",
+      "securityMetadataUri": "string",
       "sourceResourceId": "string",
       "sourceUri": "string",
       "storageAccountId": "string",
@@ -41,7 +41,9 @@
     },
     "dataAccessAuthMode": "string",
     "diskAccessId": "string",
+    "diskIOPSReadOnly": "int",
     "diskIOPSReadWrite": "int",
+    "diskMBpsReadOnly": "int",
     "diskMBpsReadWrite": "int",
     "diskSizeGB": "int",
     "encryption": {
@@ -87,10 +89,19 @@
     "supportedCapabilities": {
       "acceleratedNetwork": "bool",
       "architecture": "string",
-      "diskControllerTypes": "string"
+      "diskControllerTypes": "string",
+      "supportedSecurityOption": "string"
     },
     "supportsHibernation": "bool",
     "tier": "string"
   },
-  "zones": [ "string" ]
+  "sku": {
+    "name": "string"
+  },
+  "tags": {
+    "{customized property}": "string"
+  },
+  "zones": [
+    "string"
+  ]
 }

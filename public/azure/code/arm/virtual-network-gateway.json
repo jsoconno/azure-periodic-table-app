@@ -1,39 +1,60 @@
 {
   "type": "Microsoft.Network/virtualNetworkGateways",
-  "apiVersion": "2023-04-01",
+  "apiVersion": "2026-05-01",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
   "extendedLocation": {
     "name": "string",
-    "type": "EdgeZone"
+    "type": "string"
   },
+  "identity": {
+    "type": "string",
+    "userAssignedIdentities": {
+      "{customized property}": {}
+    }
+  },
+  "location": "string",
   "properties": {
     "activeActive": "bool",
     "adminState": "string",
     "allowRemoteVnetTraffic": "bool",
     "allowVirtualWanTraffic": "bool",
+    "autoScaleConfiguration": {
+      "bounds": {
+        "max": "int",
+        "min": "int"
+      }
+    },
     "bgpSettings": {
       "asn": "int",
       "bgpPeeringAddress": "string",
       "bgpPeeringAddresses": [
         {
-          "customBgpIpAddresses": [ "string" ],
+          "customBgpIpAddresses": [
+            "string"
+          ],
           "ipconfigurationId": "string"
         }
       ],
       "peerWeight": "int"
     },
     "customRoutes": {
-      "addressPrefixes": [ "string" ]
+      "addressPrefixes": [
+        "string"
+      ],
+      "ipamPoolPrefixAllocations": [
+        {
+          "numberOfIpAddresses": "string",
+          "pool": {
+            "id": "string"
+          }
+        }
+      ]
     },
     "disableIPSecReplayProtection": "bool",
     "enableBgp": "bool",
     "enableBgpRouteTranslationForNat": "bool",
     "enableDnsForwarding": "bool",
+    "enableHighBandwidthVpnGateway": "bool",
     "enablePrivateIpAddress": "bool",
     "gatewayDefaultSite": {
       "id": "string"
@@ -77,9 +98,15 @@
         }
       }
     ],
+    "resiliencyModel": "string",
     "sku": {
       "name": "string",
       "tier": "string"
+    },
+    "virtualNetworkGatewayMigrationStatus": {
+      "errorMessage": "string",
+      "phase": "string",
+      "state": "string"
     },
     "virtualNetworkGatewayPolicyGroups": [
       {
@@ -123,14 +150,36 @@
               }
             ],
             "vpnClientAddressPool": {
-              "addressPrefixes": [ "string" ]
+              "addressPrefixes": [
+                "string"
+              ],
+              "ipamPoolPrefixAllocations": [
+                {
+                  "numberOfIpAddresses": "string",
+                  "pool": {
+                    "id": "string"
+                  }
+                }
+              ]
             }
           }
         }
       ],
-      "vpnAuthenticationTypes": [ "string" ],
+      "vpnAuthenticationTypes": [
+        "string"
+      ],
       "vpnClientAddressPool": {
-        "addressPrefixes": [ "string" ]
+        "addressPrefixes": [
+          "string"
+        ],
+        "ipamPoolPrefixAllocations": [
+          {
+            "numberOfIpAddresses": "string",
+            "pool": {
+              "id": "string"
+            }
+          }
+        ]
       },
       "vpnClientIpsecPolicies": [
         {
@@ -144,7 +193,9 @@
           "saLifeTimeSeconds": "int"
         }
       ],
-      "vpnClientProtocols": [ "string" ],
+      "vpnClientProtocols": [
+        "string"
+      ],
       "vpnClientRevokedCertificates": [
         {
           "id": "string",
@@ -166,5 +217,8 @@
     },
     "vpnGatewayGeneration": "string",
     "vpnType": "string"
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

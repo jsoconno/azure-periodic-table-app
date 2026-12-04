@@ -1,10 +1,6 @@
 resource symbolicname 'Microsoft.KeyVault/vaults@2022-07-01' = {
-  name: 'string'
   location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
+  name: 'string'
   properties: {
     accessPolicies: [
       {
@@ -52,11 +48,14 @@ resource symbolicname 'Microsoft.KeyVault/vaults@2022-07-01' = {
     provisioningState: 'string'
     publicNetworkAccess: 'string'
     sku: {
-      family: 'A'
+      family: 'string'
       name: 'string'
     }
     softDeleteRetentionInDays: int
     tenantId: 'string'
     vaultUri: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

@@ -1,16 +1,15 @@
-resource symbolicname 'Microsoft.Network/natGateways@2023-04-01' = {
-  name: 'string'
+resource symbolicname 'Microsoft.Network/natGateways@2026-05-01' = {
   location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    name: 'Standard'
-  }
+  name: 'string'
   properties: {
     idleTimeoutInMinutes: int
+    nat64: 'string'
     publicIpAddresses: [
+      {
+        id: 'string'
+      }
+    ]
+    publicIpAddressesV6: [
       {
         id: 'string'
       }
@@ -20,6 +19,23 @@ resource symbolicname 'Microsoft.Network/natGateways@2023-04-01' = {
         id: 'string'
       }
     ]
+    publicIpPrefixesV6: [
+      {
+        id: 'string'
+      }
+    ]
+    serviceGateway: {
+      id: 'string'
+    }
+    sourceVirtualNetwork: {
+      id: 'string'
+    }
+  }
+  sku: {
+    name: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
   zones: [
     'string'

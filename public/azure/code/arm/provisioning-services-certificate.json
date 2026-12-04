@@ -1,6 +1,6 @@
 {
   "type": "Microsoft.Devices/provisioningServices/certificates",
-  "apiVersion": "2022-12-12",
+  "apiVersion": "2026-11-01",
   "name": "string",
   "properties": {
     "certificate": {},

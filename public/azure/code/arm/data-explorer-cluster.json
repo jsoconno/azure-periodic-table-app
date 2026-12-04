@@ -1,29 +1,33 @@
 {
   "type": "Microsoft.Kusto/clusters",
-  "apiVersion": "2023-05-02",
+  "apiVersion": "2025-02-14",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
-  "sku": {
-    "capacity": "int",
-    "name": "string",
-    "tier": "string"
-  },
   "identity": {
     "type": "string",
-    "userAssignedIdentities": {}
+    "userAssignedIdentities": {
+      "{customized property}": {}
+    }
   },
+  "location": "string",
   "properties": {
     "acceptedAudiences": [
       {
         "value": "string"
       }
     ],
-    "allowedFqdnList": [ "string" ],
-    "allowedIpRangeList": [ "string" ],
+    "allowedFqdnList": [
+      "string"
+    ],
+    "allowedIpRangeList": [
+      "string"
+    ],
+    "calloutPolicies": [
+      {
+        "calloutType": "string",
+        "calloutUriRegex": "string",
+        "outboundAccess": "string"
+      }
+    ],
     "enableAutoStop": "bool",
     "enableDiskEncryption": "bool",
     "enableDoubleEncryption": "bool",
@@ -31,20 +35,17 @@
     "enableStreamingIngest": "bool",
     "engineType": "string",
     "keyVaultProperties": {
+      "federatedIdentityClientId": "string",
       "keyName": "string",
       "keyVaultUri": "string",
       "keyVersion": "string",
       "userIdentity": "string"
     },
     "languageExtensions": {
+      "nextLink": "string",
       "value": [
         {
-          "languageExtensionImageName": "string",
-          "languageExtensionName": "string"
-        }
-      ],
-      "value": [
-        {
+          "languageExtensionCustomImageName": "string",
           "languageExtensionImageName": "string",
           "languageExtensionName": "string"
         }
@@ -68,8 +69,19 @@
     "virtualNetworkConfiguration": {
       "dataManagementPublicIpId": "string",
       "enginePublicIpId": "string",
+      "state": "string",
       "subnetId": "string"
     }
   },
-  "zones": [ "string" ]
+  "sku": {
+    "capacity": "int",
+    "name": "string",
+    "tier": "string"
+  },
+  "tags": {
+    "{customized property}": "string"
+  },
+  "zones": [
+    "string"
+  ]
 }

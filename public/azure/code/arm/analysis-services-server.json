@@ -3,18 +3,11 @@
   "apiVersion": "2017-08-01",
   "name": "string",
   "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
-  "sku": {
-    "capacity": "int",
-    "name": "string",
-    "tier": "string"
-  },
   "properties": {
     "asAdministrators": {
-      "members": [ "string" ]
+      "members": [
+        "string"
+      ]
     },
     "backupBlobContainerUri": "string",
     "gatewayDetails": {
@@ -38,5 +31,13 @@
       "name": "string",
       "tier": "string"
     }
+  },
+  "sku": {
+    "capacity": "int",
+    "name": "string",
+    "tier": "string"
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

@@ -1,8 +1,8 @@
-resource symbolicname 'Microsoft.Devices/provisioningServices/certificates@2022-12-12' = {
-  name: 'string'
+resource symbolicname 'Microsoft.Devices/provisioningServices/certificates@2026-11-01' = {
   parent: resourceSymbolicName
+  name: 'string'
   properties: {
-    certificate: any()
+    certificate: any(...)
     isVerified: bool
   }
 }

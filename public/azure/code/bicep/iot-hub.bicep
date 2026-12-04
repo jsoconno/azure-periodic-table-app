@@ -1,29 +1,19 @@
-resource symbolicname 'Microsoft.Devices/IotHubs@2022-04-30-preview' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    capacity: int
-    name: 'string'
-  }
+resource symbolicname 'Microsoft.Devices/IotHubs@2026-11-01' = {
   etag: 'string'
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     allowedFqdnList: [
       'string'
     ]
     authorizationPolicies: [
       {
-        keyName: 'string'
-        primaryKey: 'string'
-        rights: 'string'
-        secondaryKey: 'string'
         keyName: 'string'
         primaryKey: 'string'
         rights: 'string'
@@ -40,28 +30,17 @@ resource symbolicname 'Microsoft.Devices/IotHubs@2022-04-30-preview' = {
       maxDeliveryCount: int
     }
     comments: 'string'
-    deviceStreams: {
-      streamingEndpoints: [
-        'string'
-      ]
-    }
     disableDeviceSAS: bool
     disableLocalAuth: bool
     disableModuleSAS: bool
     enableDataResidency: bool
     enableFileUploadNotifications: bool
-    encryption: {
-      keySource: 'string'
-      keyVaultProperties: [
-        {
-          identity: {
-            userAssignedIdentity: 'string'
-          }
-          keyIdentifier: 'string'
-        }
-      ]
+    eventHubEndpoints: {
+      {customized property}: {
+        partitionCount: int
+        retentionTimeInDays: int
+      }
     }
-    eventHubEndpoints: {}
     features: 'string'
     ipFilterRules: [
       {
@@ -70,14 +49,20 @@ resource symbolicname 'Microsoft.Devices/IotHubs@2022-04-30-preview' = {
         ipMask: 'string'
       }
     ]
-    messagingEndpoints: {}
+    messagingEndpoints: {
+      {customized property}: {
+        lockDurationAsIso8601: 'string'
+        maxDeliveryCount: int
+        ttlAsIso8601: 'string'
+      }
+    }
     minTlsVersion: 'string'
     networkRuleSets: {
       applyToBuiltInEventHubEndpoint: bool
       defaultAction: 'string'
       ipRules: [
         {
-          action: 'Allow'
+          action: 'string'
           filterName: 'string'
           ipMask: 'string'
         }
@@ -97,18 +82,14 @@ resource symbolicname 'Microsoft.Devices/IotHubs@2022-04-30-preview' = {
     ]
     publicNetworkAccess: 'string'
     restrictOutboundNetworkAccess: bool
-    rootCertificate: {
-      enableRootCertificateV2: bool
-    }
     routing: {
       endpoints: {
-        cosmosDBSqlCollections: [
+        cosmosDBSqlContainers: [
           {
             authenticationType: 'string'
-            collectionName: 'string'
+            containerName: 'string'
             databaseName: 'string'
             endpointUri: 'string'
-            id: 'string'
             identity: {
               userAssignedIdentity: 'string'
             }
@@ -134,6 +115,20 @@ resource symbolicname 'Microsoft.Devices/IotHubs@2022-04-30-preview' = {
             name: 'string'
             resourceGroup: 'string'
             subscriptionId: 'string'
+          }
+        ]
+        eventStreams: [
+          {
+            authenticationType: 'string'
+            endpointUri: 'string'
+            entityPath: 'string'
+            eventStreamId: 'string'
+            identity: {
+              userAssignedIdentity: 'string'
+            }
+            name: 'string'
+            sourceId: 'string'
+            workspaceId: 'string'
           }
         ]
         serviceBusQueues: [
@@ -216,6 +211,23 @@ resource symbolicname 'Microsoft.Devices/IotHubs@2022-04-30-preview' = {
         }
       ]
     }
-    storageEndpoints: {}
+    storageEndpoints: {
+      {customized property}: {
+        authenticationType: 'string'
+        connectionString: 'string'
+        containerName: 'string'
+        identity: {
+          userAssignedIdentity: 'string'
+        }
+        sasTtlAsIso8601: 'string'
+      }
+    }
+  }
+  sku: {
+    capacity: int
+    name: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

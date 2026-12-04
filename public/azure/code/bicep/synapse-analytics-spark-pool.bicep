@@ -1,11 +1,7 @@
 resource symbolicname 'Microsoft.Synapse/workspaces/bigDataPools@2021-06-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
   parent: resourceSymbolicName
+  location: 'string'
+  name: 'string'
   properties: {
     autoPause: {
       delayInMinutes: int
@@ -16,6 +12,7 @@ resource symbolicname 'Microsoft.Synapse/workspaces/bigDataPools@2021-06-01' = {
       maxNodeCount: int
       minNodeCount: int
     }
+    cacheSize: int
     customLibraries: [
       {
         containerName: 'string'
@@ -48,5 +45,8 @@ resource symbolicname 'Microsoft.Synapse/workspaces/bigDataPools@2021-06-01' = {
     }
     sparkEventsFolder: 'string'
     sparkVersion: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

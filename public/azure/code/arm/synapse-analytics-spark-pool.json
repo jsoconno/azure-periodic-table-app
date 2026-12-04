@@ -3,10 +3,6 @@
   "apiVersion": "2021-06-01",
   "name": "string",
   "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
   "properties": {
     "autoPause": {
       "delayInMinutes": "int",
@@ -17,6 +13,7 @@
       "maxNodeCount": "int",
       "minNodeCount": "int"
     },
+    "cacheSize": "int",
     "customLibraries": [
       {
         "containerName": "string",
@@ -49,5 +46,8 @@
     },
     "sparkEventsFolder": "string",
     "sparkVersion": "string"
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

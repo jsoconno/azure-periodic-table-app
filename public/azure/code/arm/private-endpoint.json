@@ -1,29 +1,30 @@
 {
   "type": "Microsoft.Network/privateEndpoints",
-  "apiVersion": "2023-04-01",
+  "apiVersion": "2026-05-01",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
   "extendedLocation": {
     "name": "string",
-    "type": "EdgeZone"
+    "type": "string"
   },
+  "location": "string",
   "properties": {
     "applicationSecurityGroups": [
       {
         "id": "string",
         "location": "string",
         "properties": {},
-        "tags": {}
+        "tags": {
+          "{customized property}": "string"
+        }
       }
     ],
+    "billingSku": "string",
     "customDnsConfigs": [
       {
         "fqdn": "string",
-        "ipAddresses": [ "string" ]
+        "ipAddresses": [
+          "string"
+        ]
       }
     ],
     "customNetworkInterfaceName": "string",
@@ -37,12 +38,18 @@
         }
       }
     ],
+    "ipVersionType": "string",
     "manualPrivateLinkServiceConnections": [
       {
         "id": "string",
         "name": "string",
         "properties": {
-          "groupIds": [ "string" ],
+          "approvalReference": {
+            "privateEndpointId": "string"
+          },
+          "groupIds": [
+            "string"
+          ],
           "privateLinkServiceConnectionState": {
             "actionsRequired": "string",
             "description": "string",
@@ -58,7 +65,12 @@
         "id": "string",
         "name": "string",
         "properties": {
-          "groupIds": [ "string" ],
+          "approvalReference": {
+            "privateEndpointId": "string"
+          },
+          "groupIds": [
+            "string"
+          ],
           "privateLinkServiceConnectionState": {
             "actionsRequired": "string",
             "description": "string",
@@ -74,7 +86,9 @@
       "name": "string",
       "properties": {
         "addressPrefix": "string",
-        "addressPrefixes": [ "string" ],
+        "addressPrefixes": [
+          "string"
+        ],
         "applicationGatewayIPConfigurations": [
           {
             "id": "string",
@@ -86,6 +100,7 @@
             }
           }
         ],
+        "defaultOutboundAccess": "bool",
         "delegations": [
           {
             "id": "string",
@@ -99,6 +114,14 @@
         "ipAllocations": [
           {
             "id": "string"
+          }
+        ],
+        "ipamPoolPrefixAllocations": [
+          {
+            "numberOfIpAddresses": "string",
+            "pool": {
+              "id": "string"
+            }
           }
         ],
         "natGateway": {
@@ -117,38 +140,51 @@
                   "access": "string",
                   "description": "string",
                   "destinationAddressPrefix": "string",
-                  "destinationAddressPrefixes": [ "string" ],
+                  "destinationAddressPrefixes": [
+                    "string"
+                  ],
                   "destinationApplicationSecurityGroups": [
                     {
                       "id": "string",
                       "location": "string",
                       "properties": {},
-                      "tags": {}
+                      "tags": {
+                        "{customized property}": "string"
+                      }
                     }
                   ],
                   "destinationPortRange": "string",
-                  "destinationPortRanges": [ "string" ],
+                  "destinationPortRanges": [
+                    "string"
+                  ],
                   "direction": "string",
                   "priority": "int",
                   "protocol": "string",
                   "sourceAddressPrefix": "string",
-                  "sourceAddressPrefixes": [ "string" ],
+                  "sourceAddressPrefixes": [
+                    "string"
+                  ],
                   "sourceApplicationSecurityGroups": [
                     {
                       "id": "string",
                       "location": "string",
                       "properties": {},
-                      "tags": {}
+                      "tags": {
+                        "{customized property}": "string"
+                      }
                     }
                   ],
                   "sourcePortRange": "string",
-                  "sourcePortRanges": [ "string" ]
-                },
-                "type": "string"
+                  "sourcePortRanges": [
+                    "string"
+                  ]
+                }
               }
             ]
           },
-          "tags": {}
+          "tags": {
+            "{customized property}": "string"
+          }
         },
         "privateEndpointNetworkPolicies": "string",
         "privateLinkServiceNetworkPolicies": "string",
@@ -157,28 +193,36 @@
           "location": "string",
           "properties": {
             "disableBgpRoutePropagation": "bool",
+            "disablePeeringRoute": "string",
             "routes": [
               {
                 "id": "string",
                 "name": "string",
                 "properties": {
                   "addressPrefix": "string",
-                  "hasBgpOverride": "bool",
+                  "nextHop": {
+                    "nextHopIpAddresses": [
+                      "string"
+                    ]
+                  },
                   "nextHopIpAddress": "string",
                   "nextHopType": "string"
-                },
-                "type": "string"
+                }
               }
             ]
           },
-          "tags": {}
+          "tags": {
+            "{customized property}": "string"
+          }
         },
         "serviceEndpointPolicies": [
           {
             "id": "string",
             "location": "string",
             "properties": {
-              "contextualServiceEndpointPolicies": [ "string" ],
+              "contextualServiceEndpointPolicies": [
+                "string"
+              ],
               "serviceAlias": "string",
               "serviceEndpointPolicyDefinitions": [
                 {
@@ -187,23 +231,37 @@
                   "properties": {
                     "description": "string",
                     "service": "string",
-                    "serviceResources": [ "string" ]
-                  },
-                  "type": "string"
+                    "serviceResources": [
+                      "string"
+                    ]
+                  }
                 }
               ]
             },
-            "tags": {}
+            "tags": {
+              "{customized property}": "string"
+            }
           }
         ],
         "serviceEndpoints": [
           {
-            "locations": [ "string" ],
+            "locations": [
+              "string"
+            ],
+            "networkIdentifier": {
+              "id": "string"
+            },
             "service": "string"
           }
-        ]
-      },
-      "type": "string"
+        ],
+        "serviceGateway": {
+          "id": "string"
+        },
+        "sharingScope": "string"
+      }
     }
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

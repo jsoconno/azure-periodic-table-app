@@ -1,13 +1,27 @@
 {
   "type": "Microsoft.Authorization/policySetDefinitions",
-  "apiVersion": "2021-06-01",
+  "apiVersion": "2026-07-01",
   "name": "string",
-  "scope": "string",
   "properties": {
     "description": "string",
     "displayName": "string",
     "metadata": {},
-    "parameters": {},
+    "parameters": {
+      "{customized property}": {
+        "allowedValues": [
+          {}
+        ],
+        "defaultValue": {},
+        "metadata": {
+          "assignPermissions": "bool",
+          "description": "string",
+          "displayName": "string",
+          "strongType": "string"
+        },
+        "schema": {},
+        "type": "string"
+      }
+    },
     "policyDefinitionGroups": [
       {
         "additionalMetadataId": "string",
@@ -19,12 +33,23 @@
     ],
     "policyDefinitions": [
       {
-        "groupNames": [ "string" ],
-        "parameters": {},
+        "definitionVersion": "string",
+        "groupNames": [
+          "string"
+        ],
+        "parameters": {
+          "{customized property}": {
+            "value": {}
+          }
+        },
         "policyDefinitionId": "string",
         "policyDefinitionReferenceId": "string"
       }
     ],
-    "policyType": "string"
+    "policyType": "string",
+    "version": "string",
+    "versions": [
+      "string"
+    ]
   }
 }

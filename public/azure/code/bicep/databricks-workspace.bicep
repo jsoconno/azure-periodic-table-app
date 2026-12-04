@@ -1,26 +1,29 @@
-resource symbolicname 'Microsoft.Databricks/workspaces@2023-02-01' = {
-  name: 'string'
+resource symbolicname 'Microsoft.Databricks/workspaces@2026-01-01' = {
   location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    name: 'string'
-    tier: 'string'
-  }
+  name: 'string'
   properties: {
+    accessConnector: {
+      id: 'string'
+      identityType: 'string'
+      userAssignedIdentityId: 'string'
+    }
     authorizations: [
       {
         principalId: 'string'
         roleDefinitionId: 'string'
       }
     ]
+    computeMode: 'string'
     createdBy: {}
+    defaultCatalog: {
+      initialName: 'string'
+      initialType: 'string'
+    }
+    defaultStorageFirewall: 'string'
     encryption: {
       entities: {
         managedDisk: {
-          keySource: 'Microsoft.Keyvault'
+          keySource: 'string'
           keyVaultProperties: {
             keyName: 'string'
             keyVaultUri: 'string'
@@ -29,7 +32,7 @@ resource symbolicname 'Microsoft.Databricks/workspaces@2023-02-01' = {
           rotationToLatestKeyVersionEnabled: bool
         }
         managedServices: {
-          keySource: 'Microsoft.Keyvault'
+          keySource: 'string'
           keyVaultProperties: {
             keyName: 'string'
             keyVaultUri: 'string'
@@ -38,25 +41,45 @@ resource symbolicname 'Microsoft.Databricks/workspaces@2023-02-01' = {
         }
       }
     }
+    enhancedSecurityCompliance: {
+      automaticClusterUpdate: {
+        value: 'string'
+      }
+      complianceSecurityProfile: {
+        complianceStandards: [
+          'string'
+        ]
+        value: 'string'
+      }
+      enhancedSecurityMonitoring: {
+        value: 'string'
+      }
+    }
     managedDiskIdentity: {}
     managedResourceGroupId: 'string'
     parameters: {
       amlWorkspaceId: {
+        type: 'string'
         value: 'string'
       }
       customPrivateSubnetName: {
+        type: 'string'
         value: 'string'
       }
       customPublicSubnetName: {
+        type: 'string'
         value: 'string'
       }
       customVirtualNetworkId: {
+        type: 'string'
         value: 'string'
       }
       enableNoPublicIp: {
+        type: 'string'
         value: bool
       }
       encryption: {
+        type: 'string'
         value: {
           KeyName: 'string'
           keySource: 'string'
@@ -65,30 +88,39 @@ resource symbolicname 'Microsoft.Databricks/workspaces@2023-02-01' = {
         }
       }
       loadBalancerBackendPoolName: {
+        type: 'string'
         value: 'string'
       }
       loadBalancerId: {
+        type: 'string'
         value: 'string'
       }
       natGatewayName: {
+        type: 'string'
         value: 'string'
       }
       prepareEncryption: {
+        type: 'string'
         value: bool
       }
       publicIpName: {
+        type: 'string'
         value: 'string'
       }
       requireInfrastructureEncryption: {
+        type: 'string'
         value: bool
       }
       storageAccountName: {
+        type: 'string'
         value: 'string'
       }
       storageAccountSkuName: {
+        type: 'string'
         value: 'string'
       }
       vnetAddressPrefix: {
+        type: 'string'
         value: 'string'
       }
     }
@@ -97,5 +129,12 @@ resource symbolicname 'Microsoft.Databricks/workspaces@2023-02-01' = {
     storageAccountIdentity: {}
     uiDefinitionUri: 'string'
     updatedBy: {}
+  }
+  sku: {
+    name: 'string'
+    tier: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

@@ -1,10 +1,6 @@
-resource symbolicname 'Microsoft.Network/networkSecurityGroups@2023-04-01' = {
-  name: 'string'
+resource symbolicname 'Microsoft.Network/networkSecurityGroups@2026-05-01' = {
   location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
+  name: 'string'
   properties: {
     flushConnection: bool
     securityRules: [
@@ -23,7 +19,9 @@ resource symbolicname 'Microsoft.Network/networkSecurityGroups@2023-04-01' = {
               id: 'string'
               location: 'string'
               properties: {}
-              tags: {}
+              tags: {
+                {customized property}: 'string'
+              }
             }
           ]
           destinationPortRange: 'string'
@@ -42,7 +40,9 @@ resource symbolicname 'Microsoft.Network/networkSecurityGroups@2023-04-01' = {
               id: 'string'
               location: 'string'
               properties: {}
-              tags: {}
+              tags: {
+                {customized property}: 'string'
+              }
             }
           ]
           sourcePortRange: 'string'
@@ -50,8 +50,10 @@ resource symbolicname 'Microsoft.Network/networkSecurityGroups@2023-04-01' = {
             'string'
           ]
         }
-        type: 'string'
       }
     ]
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

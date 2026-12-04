@@ -1,14 +1,12 @@
-resource symbolicname 'Microsoft.Batch/batchAccounts@2022-10-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
+resource symbolicname 'Microsoft.Batch/batchAccounts@2026-10-01' = {
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     allowedAuthenticationModes: [
       'string'
@@ -52,5 +50,8 @@ resource symbolicname 'Microsoft.Batch/batchAccounts@2022-10-01' = {
     }
     poolAllocationMode: 'string'
     publicNetworkAccess: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

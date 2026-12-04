@@ -1,18 +1,10 @@
 {
   "type": "Microsoft.Network/expressRouteCircuits",
-  "apiVersion": "2023-04-01",
+  "apiVersion": "2026-05-01",
   "name": "string",
   "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
-  "sku": {
-    "family": "string",
-    "name": "string",
-    "tier": "string"
-  },
   "properties": {
+    "activationKey": "string",
     "allowClassicOperations": "bool",
     "authorizationKey": "string",
     "authorizations": [
@@ -27,11 +19,16 @@
     ],
     "bandwidthInGbps": "int",
     "circuitProvisioningState": "string",
+    "enableDirectPortRateLimit": "bool",
+    "expressRouteLag": {
+      "id": "string"
+    },
     "expressRoutePort": {
       "id": "string"
     },
     "gatewayManagerEtag": "string",
     "globalReachEnabled": "bool",
+    "partnerAccountId": "string",
     "peerings": [
       {
         "id": "string",
@@ -61,8 +58,19 @@
           "gatewayManagerEtag": "string",
           "ipv6PeeringConfig": {
             "microsoftPeeringConfig": {
-              "advertisedCommunities": [ "string" ],
-              "advertisedPublicPrefixes": [ "string" ],
+              "advertisedCommunities": [
+                "string"
+              ],
+              "advertisedPublicPrefixes": [
+                "string"
+              ],
+              "advertisedPublicPrefixInfo": [
+                {
+                  "prefix": "string",
+                  "signature": "string",
+                  "validationId": "string"
+                }
+              ],
               "customerASN": "int",
               "legacyMode": "int",
               "routingRegistryName": "string"
@@ -75,8 +83,19 @@
             "state": "string"
           },
           "microsoftPeeringConfig": {
-            "advertisedCommunities": [ "string" ],
-            "advertisedPublicPrefixes": [ "string" ],
+            "advertisedCommunities": [
+              "string"
+            ],
+            "advertisedPublicPrefixes": [
+              "string"
+            ],
+            "advertisedPublicPrefixInfo": [
+              {
+                "prefix": "string",
+                "signature": "string",
+                "validationId": "string"
+              }
+            ],
             "customerASN": "int",
             "legacyMode": "int",
             "routingRegistryName": "string"
@@ -110,5 +129,13 @@
       "serviceProviderName": "string"
     },
     "serviceProviderProvisioningState": "string"
+  },
+  "sku": {
+    "family": "string",
+    "name": "string",
+    "tier": "string"
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

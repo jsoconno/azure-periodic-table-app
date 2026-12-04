@@ -1,6 +1,6 @@
-resource symbolicname 'Microsoft.ServiceBus/namespaces/queues@2022-10-01-preview' = {
-  name: 'string'
+resource symbolicname 'Microsoft.ServiceBus/namespaces/queues@2026-07-01-preview' = {
   parent: resourceSymbolicName
+  name: 'string'
   properties: {
     autoDeleteOnIdle: 'string'
     deadLetteringOnMessageExpiration: bool
@@ -18,5 +18,6 @@ resource symbolicname 'Microsoft.ServiceBus/namespaces/queues@2022-10-01-preview
     requiresDuplicateDetection: bool
     requiresSession: bool
     status: 'string'
+    userMetadata: 'string'
   }
 }

@@ -1,36 +1,36 @@
-resource symbolicname 'Microsoft.Sql/servers/databases@2022-05-01-preview' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    capacity: int
-    family: 'string'
-    name: 'string'
-    size: 'string'
-    tier: 'string'
-  }
+resource symbolicname 'Microsoft.Sql/servers/databases@2026-08-01-preview' = {
   parent: resourceSymbolicName
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     autoPauseDelay: int
+    availabilityZone: 'string'
     catalogCollation: 'string'
     collation: 'string'
     createMode: 'string'
     elasticPoolId: 'string'
+    encryptionProtector: 'string'
+    encryptionProtectorAutoRotation: bool
     federatedClientId: 'string'
+    freeLimitExhaustionBehavior: 'string'
     highAvailabilityReplicaCount: int
     isLedgerOn: bool
+    keys: {
+      {customized property}: {}
+    }
     licenseType: 'string'
     longTermRetentionBackupResourceId: 'string'
     maintenanceConfigurationId: 'string'
+    manualCutover: bool
     maxSizeBytes: int
-    minCapacity: json('decimal-as-string')
+    minCapacity: int
+    performCutover: bool
     preferredEnclaveType: 'string'
     readScale: 'string'
     recoverableDatabaseId: 'string'
@@ -43,6 +43,17 @@ resource symbolicname 'Microsoft.Sql/servers/databases@2022-05-01-preview' = {
     sourceDatabaseDeletionDate: 'string'
     sourceDatabaseId: 'string'
     sourceResourceId: 'string'
+    useFreeLimit: bool
     zoneRedundant: bool
+  }
+  sku: {
+    capacity: int
+    family: 'string'
+    name: 'string'
+    size: 'string'
+    tier: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

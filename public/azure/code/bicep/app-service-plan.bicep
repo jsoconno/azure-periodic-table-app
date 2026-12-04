@@ -1,9 +1,77 @@
-resource symbolicname 'Microsoft.Web/serverfarms@2022-03-01' = {
-  name: 'string'
+resource symbolicname 'Microsoft.Web/serverfarms@2025-03-01' = {
+  extendedLocation: {
+    name: 'string'
+  }
+  identity: {
+    type: 'string'
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
+  }
+  kind: 'string'
   location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
+  name: 'string'
+  properties: {
+    asyncScalingEnabled: bool
+    elasticScaleEnabled: bool
+    freeOfferExpirationTime: 'string'
+    hostingEnvironmentProfile: {
+      id: 'string'
+    }
+    hyperV: bool
+    installScripts: [
+      {
+        name: 'string'
+        source: {
+          sourceUri: 'string'
+          type: 'string'
+        }
+      }
+    ]
+    isCustomMode: bool
+    isSpot: bool
+    isXenon: bool
+    kubeEnvironmentProfile: {
+      id: 'string'
+    }
+    maximumElasticWorkerCount: int
+    network: {
+      virtualNetworkSubnetId: 'string'
+    }
+    perSiteScaling: bool
+    planDefaultIdentity: {
+      identityType: 'string'
+      userAssignedIdentityResourceId: 'string'
+    }
+    rdpEnabled: bool
+    registryAdapters: [
+      {
+        keyVaultSecretReference: {
+          referenceStatus: 'string'
+          secretUri: 'string'
+        }
+        registryKey: 'string'
+        type: 'string'
+      }
+    ]
+    reserved: bool
+    spotExpirationTime: 'string'
+    storageMounts: [
+      {
+        credentialsKeyVaultReference: {
+          referenceStatus: 'string'
+          secretUri: 'string'
+        }
+        destinationPath: 'string'
+        name: 'string'
+        source: 'string'
+        type: 'string'
+      }
+    ]
+    targetWorkerCount: int
+    targetWorkerSizeId: int
+    workerTierName: 'string'
+    zoneRedundant: bool
   }
   sku: {
     capabilities: [
@@ -29,29 +97,7 @@ resource symbolicname 'Microsoft.Web/serverfarms@2022-03-01' = {
     }
     tier: 'string'
   }
-  kind: 'string'
-  extendedLocation: {
-    name: 'string'
-  }
-  properties: {
-    elasticScaleEnabled: bool
-    freeOfferExpirationTime: 'string'
-    hostingEnvironmentProfile: {
-      id: 'string'
-    }
-    hyperV: bool
-    isSpot: bool
-    isXenon: bool
-    kubeEnvironmentProfile: {
-      id: 'string'
-    }
-    maximumElasticWorkerCount: int
-    perSiteScaling: bool
-    reserved: bool
-    spotExpirationTime: 'string'
-    targetWorkerCount: int
-    targetWorkerSizeId: int
-    workerTierName: 'string'
-    zoneRedundant: bool
+  tags: {
+    {customized property}: 'string'
   }
 }

@@ -1,10 +1,6 @@
 resource symbolicname 'Microsoft.ServiceFabric/clusters@2021-06-01' = {
-  name: 'string'
   location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
+  name: 'string'
   properties: {
     addOnFeatures: [
       'string'
@@ -73,7 +69,9 @@ resource symbolicname 'Microsoft.ServiceFabric/clusters@2021-06-01' = {
           endPort: int
           startPort: int
         }
-        capacities: {}
+        capacities: {
+          {customized property}: 'string'
+        }
         clientConnectionEndpointPort: int
         durabilityLevel: 'string'
         ephemeralPorts: {
@@ -85,7 +83,9 @@ resource symbolicname 'Microsoft.ServiceFabric/clusters@2021-06-01' = {
         isStateless: bool
         multipleAvailabilityZones: bool
         name: 'string'
-        placementProperties: {}
+        placementProperties: {
+          {customized property}: 'string'
+        }
         reverseProxyEndpointPort: int
         vmInstanceCount: int
       }
@@ -93,7 +93,7 @@ resource symbolicname 'Microsoft.ServiceFabric/clusters@2021-06-01' = {
     notifications: [
       {
         isEnabled: bool
-        notificationCategory: 'WaveProgress'
+        notificationCategory: 'string'
         notificationLevel: 'string'
         notificationTargets: [
           {
@@ -123,7 +123,18 @@ resource symbolicname 'Microsoft.ServiceFabric/clusters@2021-06-01' = {
     sfZonalUpgradeMode: 'string'
     upgradeDescription: {
       deltaHealthPolicy: {
-        applicationDeltaHealthPolicies: {}
+        applicationDeltaHealthPolicies: {
+          {customized property}: {
+            defaultServiceTypeDeltaHealthPolicy: {
+              maxPercentDeltaUnhealthyServices: int
+            }
+            serviceTypeDeltaHealthPolicies: {
+              {customized property}: {
+                maxPercentDeltaUnhealthyServices: int
+              }
+            }
+          }
+        }
         maxPercentDeltaUnhealthyApplications: int
         maxPercentDeltaUnhealthyNodes: int
         maxPercentUpgradeDomainDeltaUnhealthyNodes: int
@@ -133,7 +144,18 @@ resource symbolicname 'Microsoft.ServiceFabric/clusters@2021-06-01' = {
       healthCheckStableDuration: 'string'
       healthCheckWaitDuration: 'string'
       healthPolicy: {
-        applicationHealthPolicies: {}
+        applicationHealthPolicies: {
+          {customized property}: {
+            defaultServiceTypeHealthPolicy: {
+              maxPercentUnhealthyServices: int
+            }
+            serviceTypeHealthPolicies: {
+              {customized property}: {
+                maxPercentUnhealthyServices: int
+              }
+            }
+          }
+        }
         maxPercentUnhealthyApplications: int
         maxPercentUnhealthyNodes: int
       }
@@ -148,5 +170,8 @@ resource symbolicname 'Microsoft.ServiceFabric/clusters@2021-06-01' = {
     vmImage: 'string'
     vmssZonalUpgradeMode: 'string'
     waveUpgradePaused: bool
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

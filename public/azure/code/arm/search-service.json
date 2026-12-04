@@ -1,18 +1,14 @@
 {
   "type": "Microsoft.Search/searchServices",
-  "apiVersion": "2022-09-01",
+  "apiVersion": "2026-11-01",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
-  "sku": {
-    "name": "string"
-  },
   "identity": {
-    "type": "string"
+    "type": "string",
+    "userAssignedIdentities": {
+      "{customized property}": {}
+    }
   },
+  "location": "string",
   "properties": {
     "authOptions": {
       "aadOrApiKey": {
@@ -20,12 +16,19 @@
       },
       "apiKeyOnly": {}
     },
+    "computeType": "string",
+    "dataExfiltrationProtections": [
+      "string"
+    ],
     "disableLocalAuth": "bool",
     "encryptionWithCmk": {
       "enforcement": "string"
     },
+    "endpoint": "string",
     "hostingMode": "string",
+    "knowledgeRetrieval": "string",
     "networkRuleSet": {
+      "bypass": "string",
       "ipRules": [
         {
           "value": "string"
@@ -34,6 +37,14 @@
     },
     "partitionCount": "int",
     "publicNetworkAccess": "string",
-    "replicaCount": "int"
+    "replicaCount": "int",
+    "semanticSearch": "string",
+    "upgradeAvailable": "string"
+  },
+  "sku": {
+    "name": "string"
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

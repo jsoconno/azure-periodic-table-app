@@ -1,14 +1,12 @@
-resource symbolicname 'Microsoft.Compute/diskEncryptionSets@2023-01-02' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
+resource symbolicname 'Microsoft.Compute/diskEncryptionSets@2026-03-02' = {
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     activeKey: {
       keyUrl: 'string'
@@ -19,5 +17,8 @@ resource symbolicname 'Microsoft.Compute/diskEncryptionSets@2023-01-02' = {
     encryptionType: 'string'
     federatedClientId: 'string'
     rotationToLatestKeyVersionEnabled: bool
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

@@ -1,19 +1,25 @@
 {
   "type": "Microsoft.Network/virtualNetworks",
-  "apiVersion": "2023-04-01",
+  "apiVersion": "2026-05-01",
   "name": "string",
-  "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
   "extendedLocation": {
     "name": "string",
-    "type": "EdgeZone"
+    "type": "string"
   },
+  "location": "string",
   "properties": {
     "addressSpace": {
-      "addressPrefixes": [ "string" ]
+      "addressPrefixes": [
+        "string"
+      ],
+      "ipamPoolPrefixAllocations": [
+        {
+          "numberOfIpAddresses": "string",
+          "pool": {
+            "id": "string"
+          }
+        }
+      ]
     },
     "bgpCommunities": {
       "virtualNetworkCommunity": "string"
@@ -22,7 +28,9 @@
       "id": "string"
     },
     "dhcpOptions": {
-      "dnsServers": [ "string" ]
+      "dnsServers": [
+        "string"
+      ]
     },
     "enableDdosProtection": "bool",
     "enableVmProtection": "bool",
@@ -36,13 +44,16 @@
         "id": "string"
       }
     ],
+    "privateEndpointVNetPolicies": "string",
     "subnets": [
       {
         "id": "string",
         "name": "string",
         "properties": {
           "addressPrefix": "string",
-          "addressPrefixes": [ "string" ],
+          "addressPrefixes": [
+            "string"
+          ],
           "applicationGatewayIPConfigurations": [
             {
               "id": "string",
@@ -54,6 +65,7 @@
               }
             }
           ],
+          "defaultOutboundAccess": "bool",
           "delegations": [
             {
               "id": "string",
@@ -67,6 +79,14 @@
           "ipAllocations": [
             {
               "id": "string"
+            }
+          ],
+          "ipamPoolPrefixAllocations": [
+            {
+              "numberOfIpAddresses": "string",
+              "pool": {
+                "id": "string"
+              }
             }
           ],
           "natGateway": {
@@ -85,38 +105,51 @@
                     "access": "string",
                     "description": "string",
                     "destinationAddressPrefix": "string",
-                    "destinationAddressPrefixes": [ "string" ],
+                    "destinationAddressPrefixes": [
+                      "string"
+                    ],
                     "destinationApplicationSecurityGroups": [
                       {
                         "id": "string",
                         "location": "string",
                         "properties": {},
-                        "tags": {}
+                        "tags": {
+                          "{customized property}": "string"
+                        }
                       }
                     ],
                     "destinationPortRange": "string",
-                    "destinationPortRanges": [ "string" ],
+                    "destinationPortRanges": [
+                      "string"
+                    ],
                     "direction": "string",
                     "priority": "int",
                     "protocol": "string",
                     "sourceAddressPrefix": "string",
-                    "sourceAddressPrefixes": [ "string" ],
+                    "sourceAddressPrefixes": [
+                      "string"
+                    ],
                     "sourceApplicationSecurityGroups": [
                       {
                         "id": "string",
                         "location": "string",
                         "properties": {},
-                        "tags": {}
+                        "tags": {
+                          "{customized property}": "string"
+                        }
                       }
                     ],
                     "sourcePortRange": "string",
-                    "sourcePortRanges": [ "string" ]
-                  },
-                  "type": "string"
+                    "sourcePortRanges": [
+                      "string"
+                    ]
+                  }
                 }
               ]
             },
-            "tags": {}
+            "tags": {
+              "{customized property}": "string"
+            }
           },
           "privateEndpointNetworkPolicies": "string",
           "privateLinkServiceNetworkPolicies": "string",
@@ -125,28 +158,36 @@
             "location": "string",
             "properties": {
               "disableBgpRoutePropagation": "bool",
+              "disablePeeringRoute": "string",
               "routes": [
                 {
                   "id": "string",
                   "name": "string",
                   "properties": {
                     "addressPrefix": "string",
-                    "hasBgpOverride": "bool",
+                    "nextHop": {
+                      "nextHopIpAddresses": [
+                        "string"
+                      ]
+                    },
                     "nextHopIpAddress": "string",
                     "nextHopType": "string"
-                  },
-                  "type": "string"
+                  }
                 }
               ]
             },
-            "tags": {}
+            "tags": {
+              "{customized property}": "string"
+            }
           },
           "serviceEndpointPolicies": [
             {
               "id": "string",
               "location": "string",
               "properties": {
-                "contextualServiceEndpointPolicies": [ "string" ],
+                "contextualServiceEndpointPolicies": [
+                  "string"
+                ],
                 "serviceAlias": "string",
                 "serviceEndpointPolicyDefinitions": [
                   {
@@ -155,25 +196,49 @@
                     "properties": {
                       "description": "string",
                       "service": "string",
-                      "serviceResources": [ "string" ]
-                    },
-                    "type": "string"
+                      "serviceResources": [
+                        "string"
+                      ]
+                    }
                   }
                 ]
               },
-              "tags": {}
+              "tags": {
+                "{customized property}": "string"
+              }
             }
           ],
           "serviceEndpoints": [
             {
-              "locations": [ "string" ],
+              "locations": [
+                "string"
+              ],
+              "networkIdentifier": {
+                "id": "string"
+              },
               "service": "string"
             }
-          ]
-        },
-        "type": "string"
+          ],
+          "serviceGateway": {
+            "id": "string"
+          },
+          "sharingScope": "string"
+        }
       }
     ],
+    "summarizedGatewayPrefixes": {
+      "addressPrefixes": [
+        "string"
+      ],
+      "ipamPoolPrefixAllocations": [
+        {
+          "numberOfIpAddresses": "string",
+          "pool": {
+            "id": "string"
+          }
+        }
+      ]
+    },
     "virtualNetworkPeerings": [
       {
         "id": "string",
@@ -183,24 +248,80 @@
           "allowGatewayTransit": "bool",
           "allowVirtualNetworkAccess": "bool",
           "doNotVerifyRemoteGateways": "bool",
+          "enableOnlyIPv6Peering": "bool",
+          "localAddressSpace": {
+            "addressPrefixes": [
+              "string"
+            ],
+            "ipamPoolPrefixAllocations": [
+              {
+                "numberOfIpAddresses": "string",
+                "pool": {
+                  "id": "string"
+                }
+              }
+            ]
+          },
+          "localSubnetNames": [
+            "string"
+          ],
+          "localVirtualNetworkAddressSpace": {
+            "addressPrefixes": [
+              "string"
+            ],
+            "ipamPoolPrefixAllocations": [
+              {
+                "numberOfIpAddresses": "string",
+                "pool": {
+                  "id": "string"
+                }
+              }
+            ]
+          },
+          "peerCompleteVnets": "bool",
           "peeringState": "string",
           "peeringSyncLevel": "string",
           "remoteAddressSpace": {
-            "addressPrefixes": [ "string" ]
+            "addressPrefixes": [
+              "string"
+            ],
+            "ipamPoolPrefixAllocations": [
+              {
+                "numberOfIpAddresses": "string",
+                "pool": {
+                  "id": "string"
+                }
+              }
+            ]
           },
           "remoteBgpCommunities": {
             "virtualNetworkCommunity": "string"
           },
+          "remoteSubnetNames": [
+            "string"
+          ],
           "remoteVirtualNetwork": {
             "id": "string"
           },
           "remoteVirtualNetworkAddressSpace": {
-            "addressPrefixes": [ "string" ]
+            "addressPrefixes": [
+              "string"
+            ],
+            "ipamPoolPrefixAllocations": [
+              {
+                "numberOfIpAddresses": "string",
+                "pool": {
+                  "id": "string"
+                }
+              }
+            ]
           },
           "useRemoteGateways": "bool"
-        },
-        "type": "string"
+        }
       }
     ]
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

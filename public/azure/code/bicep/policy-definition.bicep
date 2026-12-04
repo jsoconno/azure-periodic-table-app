@@ -1,13 +1,42 @@
-resource symbolicname 'Microsoft.Authorization/policyDefinitions@2021-06-01' = {
+resource symbolicname 'Microsoft.Authorization/policyDefinitions@2026-07-01' = {
   name: 'string'
-  scope: resourceSymbolicName
   properties: {
     description: 'string'
     displayName: 'string'
-    metadata: any()
+    externalEvaluationEnforcementSettings: {
+      endpointSettings: {
+        details: any(...)
+        kind: 'string'
+      }
+      missingTokenAction: 'string'
+      resultLifespan: 'string'
+      roleDefinitionIds: [
+        'string'
+      ]
+    }
+    metadata: any(...)
     mode: 'string'
-    parameters: {}
-    policyRule: any()
+    parameters: {
+      {customized property}: {
+        allowedValues: [
+          any(...)
+        ]
+        defaultValue: any(...)
+        metadata: {
+          assignPermissions: bool
+          description: 'string'
+          displayName: 'string'
+          strongType: 'string'
+        }
+        schema: any(...)
+        type: 'string'
+      }
+    }
+    policyRule: any(...)
     policyType: 'string'
+    version: 'string'
+    versions: [
+      'string'
+    ]
   }
 }

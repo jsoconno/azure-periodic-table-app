@@ -1,6 +1,6 @@
-resource symbolicname 'Microsoft.Network/virtualNetworks/subnets@2023-04-01' = {
-  name: 'string'
+resource symbolicname 'Microsoft.Network/virtualNetworks/subnets@2026-05-01' = {
   parent: resourceSymbolicName
+  name: 'string'
   properties: {
     addressPrefix: 'string'
     addressPrefixes: [
@@ -17,6 +17,7 @@ resource symbolicname 'Microsoft.Network/virtualNetworks/subnets@2023-04-01' = {
         }
       }
     ]
+    defaultOutboundAccess: bool
     delegations: [
       {
         id: 'string'
@@ -30,6 +31,14 @@ resource symbolicname 'Microsoft.Network/virtualNetworks/subnets@2023-04-01' = {
     ipAllocations: [
       {
         id: 'string'
+      }
+    ]
+    ipamPoolPrefixAllocations: [
+      {
+        numberOfIpAddresses: 'string'
+        pool: {
+          id: 'string'
+        }
       }
     ]
     natGateway: {
@@ -56,7 +65,9 @@ resource symbolicname 'Microsoft.Network/virtualNetworks/subnets@2023-04-01' = {
                   id: 'string'
                   location: 'string'
                   properties: {}
-                  tags: {}
+                  tags: {
+                    {customized property}: 'string'
+                  }
                 }
               ]
               destinationPortRange: 'string'
@@ -75,7 +86,9 @@ resource symbolicname 'Microsoft.Network/virtualNetworks/subnets@2023-04-01' = {
                   id: 'string'
                   location: 'string'
                   properties: {}
-                  tags: {}
+                  tags: {
+                    {customized property}: 'string'
+                  }
                 }
               ]
               sourcePortRange: 'string'
@@ -83,11 +96,12 @@ resource symbolicname 'Microsoft.Network/virtualNetworks/subnets@2023-04-01' = {
                 'string'
               ]
             }
-            type: 'string'
           }
         ]
       }
-      tags: {}
+      tags: {
+        {customized property}: 'string'
+      }
     }
     privateEndpointNetworkPolicies: 'string'
     privateLinkServiceNetworkPolicies: 'string'
@@ -96,21 +110,27 @@ resource symbolicname 'Microsoft.Network/virtualNetworks/subnets@2023-04-01' = {
       location: 'string'
       properties: {
         disableBgpRoutePropagation: bool
+        disablePeeringRoute: 'string'
         routes: [
           {
             id: 'string'
             name: 'string'
             properties: {
               addressPrefix: 'string'
-              hasBgpOverride: bool
+              nextHop: {
+                nextHopIpAddresses: [
+                  'string'
+                ]
+              }
               nextHopIpAddress: 'string'
               nextHopType: 'string'
             }
-            type: 'string'
           }
         ]
       }
-      tags: {}
+      tags: {
+        {customized property}: 'string'
+      }
     }
     serviceEndpointPolicies: [
       {
@@ -132,11 +152,12 @@ resource symbolicname 'Microsoft.Network/virtualNetworks/subnets@2023-04-01' = {
                   'string'
                 ]
               }
-              type: 'string'
             }
           ]
         }
-        tags: {}
+        tags: {
+          {customized property}: 'string'
+        }
       }
     ]
     serviceEndpoints: [
@@ -144,8 +165,15 @@ resource symbolicname 'Microsoft.Network/virtualNetworks/subnets@2023-04-01' = {
         locations: [
           'string'
         ]
+        networkIdentifier: {
+          id: 'string'
+        }
         service: 'string'
       }
     ]
+    serviceGateway: {
+      id: 'string'
+    }
+    sharingScope: 'string'
   }
 }

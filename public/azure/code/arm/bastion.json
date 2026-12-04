@@ -1,21 +1,22 @@
 {
   "type": "Microsoft.Network/bastionHosts",
-  "apiVersion": "2023-04-01",
+  "apiVersion": "2026-05-01",
   "name": "string",
+  "identity": {
+    "type": "string",
+    "userAssignedIdentities": {
+      "{customized property}": {}
+    }
+  },
   "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
-  "sku": {
-    "name": "string"
-  },
   "properties": {
     "disableCopyPaste": "bool",
     "dnsName": "string",
     "enableFileCopy": "bool",
     "enableIpConnect": "bool",
     "enableKerberos": "bool",
+    "enablePrivateOnlyBastion": "bool",
+    "enableSessionRecording": "bool",
     "enableShareableLink": "bool",
     "enableTunneling": "bool",
     "ipConfigurations": [
@@ -33,6 +34,32 @@
         }
       }
     ],
-    "scaleUnits": "int"
-  }
+    "networkAcls": {
+      "ipRules": [
+        {
+          "addressPrefix": "string"
+        }
+      ]
+    },
+    "scaleUnits": "int",
+    "sessionRecordingConfiguration": {
+      "blobContainerUri": "string",
+      "identity": {
+        "type": "string",
+        "userAssignedIdentityId": "string"
+      }
+    },
+    "virtualNetwork": {
+      "id": "string"
+    }
+  },
+  "sku": {
+    "name": "string"
+  },
+  "tags": {
+    "{customized property}": "string"
+  },
+  "zones": [
+    "string"
+  ]
 }

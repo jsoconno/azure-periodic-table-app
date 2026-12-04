@@ -1,10 +1,12 @@
-resource symbolicname 'Microsoft.Compute/galleries@2022-03-03' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
+resource symbolicname 'Microsoft.Compute/galleries@2026-03-03' = {
+  identity: {
+    type: 'string'
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     description: 'string'
     identifier: {}
@@ -18,7 +20,12 @@ resource symbolicname 'Microsoft.Compute/galleries@2022-03-03' = {
       permissions: 'string'
     }
     softDeletePolicy: {
+      gracePeriodInDays: int
       isSoftDeleteEnabled: bool
+      retentionPeriodInDays: int
     }
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

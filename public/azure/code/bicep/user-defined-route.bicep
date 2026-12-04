@@ -1,9 +1,13 @@
-resource symbolicname 'Microsoft.Network/routeTables/routes@2023-04-01' = {
-  name: 'string'
+resource symbolicname 'Microsoft.Network/routeTables/routes@2026-05-01' = {
   parent: resourceSymbolicName
+  name: 'string'
   properties: {
     addressPrefix: 'string'
-    hasBgpOverride: bool
+    nextHop: {
+      nextHopIpAddresses: [
+        'string'
+      ]
+    }
     nextHopIpAddress: 'string'
     nextHopType: 'string'
   }

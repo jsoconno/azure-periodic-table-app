@@ -1,11 +1,25 @@
-resource symbolicname 'Microsoft.Authorization/policySetDefinitions@2021-06-01' = {
+resource symbolicname 'Microsoft.Authorization/policySetDefinitions@2026-07-01' = {
   name: 'string'
-  scope: resourceSymbolicName
   properties: {
     description: 'string'
     displayName: 'string'
-    metadata: any()
-    parameters: {}
+    metadata: any(...)
+    parameters: {
+      {customized property}: {
+        allowedValues: [
+          any(...)
+        ]
+        defaultValue: any(...)
+        metadata: {
+          assignPermissions: bool
+          description: 'string'
+          displayName: 'string'
+          strongType: 'string'
+        }
+        schema: any(...)
+        type: 'string'
+      }
+    }
     policyDefinitionGroups: [
       {
         additionalMetadataId: 'string'
@@ -17,14 +31,23 @@ resource symbolicname 'Microsoft.Authorization/policySetDefinitions@2021-06-01' 
     ]
     policyDefinitions: [
       {
+        definitionVersion: 'string'
         groupNames: [
           'string'
         ]
-        parameters: {}
+        parameters: {
+          {customized property}: {
+            value: any(...)
+          }
+        }
         policyDefinitionId: 'string'
         policyDefinitionReferenceId: 'string'
       }
     ]
     policyType: 'string'
+    version: 'string'
+    versions: [
+      'string'
+    ]
   }
 }

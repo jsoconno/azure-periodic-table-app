@@ -1,15 +1,44 @@
 {
   "type": "Microsoft.Authorization/policyDefinitions",
-  "apiVersion": "2021-06-01",
+  "apiVersion": "2026-07-01",
   "name": "string",
-  "scope": "string",
   "properties": {
     "description": "string",
     "displayName": "string",
+    "externalEvaluationEnforcementSettings": {
+      "endpointSettings": {
+        "details": {},
+        "kind": "string"
+      },
+      "missingTokenAction": "string",
+      "resultLifespan": "string",
+      "roleDefinitionIds": [
+        "string"
+      ]
+    },
     "metadata": {},
     "mode": "string",
-    "parameters": {},
+    "parameters": {
+      "{customized property}": {
+        "allowedValues": [
+          {}
+        ],
+        "defaultValue": {},
+        "metadata": {
+          "assignPermissions": "bool",
+          "description": "string",
+          "displayName": "string",
+          "strongType": "string"
+        },
+        "schema": {},
+        "type": "string"
+      }
+    },
     "policyRule": {},
-    "policyType": "string"
+    "policyType": "string",
+    "version": "string",
+    "versions": [
+      "string"
+    ]
   }
 }

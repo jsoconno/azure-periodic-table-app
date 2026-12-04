@@ -1,19 +1,19 @@
-resource symbolicname 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
+resource symbolicname 'Microsoft.OperationalInsights/workspaces@2026-03-01' = {
   etag: 'string'
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     defaultDataCollectionRuleResourceId: 'string'
+    failover: {}
     features: {
       clusterResourceId: 'string'
+      dataAuthorizationMode: bool
       disableLocalAuth: bool
       enableDataExport: bool
       enableLogAccessUsingOnlyResourcePermissions: bool
@@ -22,6 +22,10 @@ resource symbolicname 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
     forceCmkForQuery: bool
     publicNetworkAccessForIngestion: 'string'
     publicNetworkAccessForQuery: 'string'
+    replication: {
+      enabled: bool
+      location: 'string'
+    }
     retentionInDays: int
     sku: {
       capacityReservationLevel: int
@@ -30,5 +34,8 @@ resource symbolicname 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
     workspaceCapping: {
       dailyQuotaGb: int
     }
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

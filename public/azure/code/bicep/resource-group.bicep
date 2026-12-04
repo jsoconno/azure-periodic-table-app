@@ -1,10 +1,9 @@
-resource symbolicname 'Microsoft.Resources/resourceGroups@2022-09-01' = {
-  name: 'string'
+resource symbolicname 'Microsoft.Resources/resourceGroups@2025-04-01' = {
   location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
   managedBy: 'string'
+  name: 'string'
   properties: {}
+  tags: {
+    {customized property}: 'string'
+  }
 }

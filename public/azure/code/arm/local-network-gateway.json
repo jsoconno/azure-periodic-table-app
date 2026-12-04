@@ -1,19 +1,17 @@
 {
   "type": "Microsoft.Network/localNetworkGateways",
-  "apiVersion": "2023-04-01",
+  "apiVersion": "2026-05-01",
   "name": "string",
   "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
   "properties": {
     "bgpSettings": {
       "asn": "int",
       "bgpPeeringAddress": "string",
       "bgpPeeringAddresses": [
         {
-          "customBgpIpAddresses": [ "string" ],
+          "customBgpIpAddresses": [
+            "string"
+          ],
           "ipconfigurationId": "string"
         }
       ],
@@ -22,7 +20,20 @@
     "fqdn": "string",
     "gatewayIpAddress": "string",
     "localNetworkAddressSpace": {
-      "addressPrefixes": [ "string" ]
+      "addressPrefixes": [
+        "string"
+      ],
+      "ipamPoolPrefixAllocations": [
+        {
+          "numberOfIpAddresses": "string",
+          "pool": {
+            "id": "string"
+          }
+        }
+      ]
     }
+  },
+  "tags": {
+    "{customized property}": "string"
   }
 }

@@ -1,23 +1,29 @@
-resource symbolicname 'Microsoft.App/containerApps@2023-05-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
+resource symbolicname 'Microsoft.App/containerApps@2026-07-01' = {
   extendedLocation: {
     name: 'string'
-    type: 'CustomLocation'
+    type: 'string'
   }
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  kind: 'string'
+  location: 'string'
   managedBy: 'string'
+  name: 'string'
   properties: {
     configuration: {
       activeRevisionsMode: 'string'
       dapr: {
+        appHealth: {
+          enabled: bool
+          path: 'string'
+          probeIntervalSeconds: int
+          probeTimeoutMilliseconds: int
+          threshold: int
+        }
         appId: 'string'
         appPort: int
         appProtocol: 'string'
@@ -26,8 +32,22 @@ resource symbolicname 'Microsoft.App/containerApps@2023-05-01' = {
         httpMaxRequestSize: int
         httpReadBufferSize: int
         logLevel: 'string'
+        maxConcurrency: int
       }
+      identitySettings: [
+        {
+          identity: 'string'
+          lifecycle: 'string'
+        }
+      ]
       ingress: {
+        additionalPortMappings: [
+          {
+            exposedPort: int
+            external: bool
+            targetPort: int
+          }
+        ]
         allowInsecure: bool
         clientCertificateMode: 'string'
         corsPolicy: {
@@ -86,6 +106,11 @@ resource symbolicname 'Microsoft.App/containerApps@2023-05-01' = {
           username: 'string'
         }
       ]
+      runtime: {
+        java: {
+          enableMetrics: bool
+        }
+      }
       secrets: [
         {
           identity: 'string'
@@ -100,6 +125,9 @@ resource symbolicname 'Microsoft.App/containerApps@2023-05-01' = {
     }
     environmentId: 'string'
     managedEnvironmentId: 'string'
+    networking: {
+      outboundVnetSubnetId: 'string'
+    }
     template: {
       containers: [
         {
@@ -146,7 +174,7 @@ resource symbolicname 'Microsoft.App/containerApps@2023-05-01' = {
             }
           ]
           resources: {
-            cpu: json('decimal-as-string')
+            cpu: int
             memory: 'string'
           }
           volumeMounts: [
@@ -176,7 +204,7 @@ resource symbolicname 'Microsoft.App/containerApps@2023-05-01' = {
           image: 'string'
           name: 'string'
           resources: {
-            cpu: json('decimal-as-string')
+            cpu: int
             memory: 'string'
           }
           volumeMounts: [
@@ -190,17 +218,22 @@ resource symbolicname 'Microsoft.App/containerApps@2023-05-01' = {
       ]
       revisionSuffix: 'string'
       scale: {
+        allowScalingRuleOverride: bool
+        cooldownPeriod: int
         maxReplicas: int
         minReplicas: int
+        pollingInterval: int
         rules: [
           {
             azureQueue: {
+              accountName: 'string'
               auth: [
                 {
                   secretRef: 'string'
                   triggerParameter: 'string'
                 }
               ]
+              identity: 'string'
               queueLength: int
               queueName: 'string'
             }
@@ -211,7 +244,10 @@ resource symbolicname 'Microsoft.App/containerApps@2023-05-01' = {
                   triggerParameter: 'string'
                 }
               ]
-              metadata: {}
+              identity: 'string'
+              metadata: {
+                {customized property}: 'string'
+              }
               type: 'string'
             }
             http: {
@@ -221,7 +257,10 @@ resource symbolicname 'Microsoft.App/containerApps@2023-05-01' = {
                   triggerParameter: 'string'
                 }
               ]
-              metadata: {}
+              identity: 'string'
+              metadata: {
+                {customized property}: 'string'
+              }
             }
             name: 'string'
             tcp: {
@@ -231,7 +270,10 @@ resource symbolicname 'Microsoft.App/containerApps@2023-05-01' = {
                   triggerParameter: 'string'
                 }
               ]
-              metadata: {}
+              identity: 'string'
+              metadata: {
+                {customized property}: 'string'
+              }
             }
           }
         ]
@@ -259,5 +301,8 @@ resource symbolicname 'Microsoft.App/containerApps@2023-05-01' = {
       ]
     }
     workloadProfileName: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

@@ -1,14 +1,12 @@
 resource symbolicname 'Microsoft.LoadTestService/loadTests@2022-12-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  location: 'string'
+  name: 'string'
   properties: {
     description: 'string'
     encryption: {
@@ -18,5 +16,8 @@ resource symbolicname 'Microsoft.LoadTestService/loadTests@2022-12-01' = {
       }
       keyUrl: 'string'
     }
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

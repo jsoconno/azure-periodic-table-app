@@ -1,22 +1,14 @@
-resource symbolicname 'Microsoft.DesktopVirtualization/applicationGroups@2022-10-14-preview' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    capacity: int
-    family: 'string'
-    name: 'string'
-    size: 'string'
-    tier: 'string'
+resource symbolicname 'Microsoft.DesktopVirtualization/applicationGroups@2026-09-01-preview' = {
+  identity: {
+    type: 'string'
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
   kind: 'string'
-  identity: {
-    type: 'SystemAssigned'
-  }
+  location: 'string'
   managedBy: 'string'
+  name: 'string'
   plan: {
     name: 'string'
     product: 'string'
@@ -29,5 +21,17 @@ resource symbolicname 'Microsoft.DesktopVirtualization/applicationGroups@2022-10
     description: 'string'
     friendlyName: 'string'
     hostPoolArmPath: 'string'
+    oboTenantId: 'string'
+    showInFeed: bool
+  }
+  sku: {
+    capacity: int
+    family: 'string'
+    name: 'string'
+    size: 'string'
+    tier: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

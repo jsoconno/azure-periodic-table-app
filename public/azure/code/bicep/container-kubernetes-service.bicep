@@ -1,22 +1,25 @@
-resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-preview' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
-  sku: {
-    name: 'Base'
-    tier: 'string'
-  }
+resource symbolicname 'Microsoft.ContainerService/managedClusters@2026-09-02-preview' = {
   extendedLocation: {
     name: 'string'
-    type: 'EdgeZone'
+    type: 'string'
   }
   identity: {
+    delegatedResources: {
+      {customized property}: {
+        location: 'string'
+        referralResource: 'string'
+        resourceId: 'string'
+        tenantId: 'string'
+      }
+    }
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
   }
+  kind: 'string'
+  location: 'string'
+  name: 'string'
   properties: {
     aadProfile: {
       adminGroupObjectIDs: [
@@ -29,9 +32,19 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
       serverAppSecret: 'string'
       tenantID: 'string'
     }
-    addonProfiles: {}
+    addonProfiles: {
+      {customized property}: {
+        config: {
+          {customized property}: 'string'
+        }
+        enabled: bool
+      }
+    }
     agentPoolProfiles: [
       {
+        artifactStreamingProfile: {
+          enabled: bool
+        }
         availabilityZones: [
           'string'
         ]
@@ -41,12 +54,27 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
           sourceResourceId: 'string'
         }
         enableAutoScaling: bool
-        enableCustomCATrust: bool
         enableEncryptionAtHost: bool
         enableFIPS: bool
         enableNodePublicIP: bool
+        enableOSDiskFullCaching: bool
         enableUltraSSD: bool
+        gatewayProfile: {
+          publicIPPrefixSize: int
+        }
         gpuInstanceProfile: 'string'
+        gpuProfile: {
+          driver: 'string'
+          driverType: 'string'
+          nvidia: {
+            driverMode: 'string'
+            managementMode: 'string'
+            migProfiles: [
+              'string'
+            ]
+            migStrategy: 'string'
+          }
+        }
         hostGroupID: 'string'
         kubeletConfig: {
           allowedUnsafeSysctls: [
@@ -57,10 +85,31 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
           cpuCfsQuota: bool
           cpuCfsQuotaPeriod: 'string'
           cpuManagerPolicy: 'string'
+          evictionMaxPodGracePeriodInSeconds: int
           failSwapOn: bool
+          hardEvictionThreshold: {
+            memoryAvailable: 'string'
+            nodeFsAvailable: 'string'
+            nodeFsInodesFree: 'string'
+          }
           imageGcHighThreshold: int
           imageGcLowThreshold: int
+          kubeReserved: {
+            cpuMillicores: int
+            memoryMB: int
+          }
           podMaxPids: int
+          seccompDefault: 'string'
+          softEvictionGracePeriod: {
+            memoryAvailable: 'string'
+            nodeFsAvailable: 'string'
+            nodeFsInodesFree: 'string'
+          }
+          softEvictionThreshold: {
+            memoryAvailable: 'string'
+            nodeFsAvailable: 'string'
+            nodeFsInodesFree: 'string'
+          }
           topologyManagerPolicy: 'string'
         }
         kubeletDiskType: 'string'
@@ -99,6 +148,33 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
           transparentHugePageDefrag: 'string'
           transparentHugePageEnabled: 'string'
         }
+        localDNSProfile: {
+          kubeDNSOverrides: {
+            {customized property}: {
+              cacheDurationInSeconds: int
+              forwardDestination: 'string'
+              forwardPolicy: 'string'
+              maxConcurrent: int
+              protocol: 'string'
+              queryLogging: 'string'
+              serveStale: 'string'
+              serveStaleDurationInSeconds: int
+            }
+          }
+          mode: 'string'
+          vnetDNSOverrides: {
+            {customized property}: {
+              cacheDurationInSeconds: int
+              forwardDestination: 'string'
+              forwardPolicy: 'string'
+              maxConcurrent: int
+              protocol: 'string'
+              queryLogging: 'string'
+              serveStale: 'string'
+              serveStaleDurationInSeconds: int
+            }
+          }
+        }
         maxCount: int
         maxPods: int
         messageOfTheDay: 'string'
@@ -116,14 +192,43 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
           applicationSecurityGroups: [
             'string'
           ]
+          dranet: {
+            mode: 'string'
+          }
+          nodePublicIPPrefixIDs: [
+            'string'
+          ]
           nodePublicIPTags: [
             {
               ipTagType: 'string'
               tag: 'string'
             }
           ]
+          secondaryNetworkInterfaces: [
+            {
+              enableAcceleratedNetworking: bool
+              publicIPAddressConfiguration: {
+                ipTags: [
+                  {
+                    ipTagType: 'string'
+                    tag: 'string'
+                  }
+                ]
+                publicIPAddressVersion: 'string'
+                publicIPPrefixID: 'string'
+              }
+              type: 'string'
+              vnetSubnetId: 'string'
+            }
+          ]
         }
-        nodeLabels: {}
+        nodeImageVersion: 'string'
+        nodeInitializationTaints: [
+          'string'
+        ]
+        nodeLabels: {
+          {customized property}: 'string'
+        }
         nodePublicIPPrefixID: 'string'
         nodeTaints: [
           'string'
@@ -133,19 +238,69 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
         osDiskType: 'string'
         osSKU: 'string'
         osType: 'string'
+        podIPAllocationMode: 'string'
         podSubnetID: 'string'
         powerState: {
           code: 'string'
+        }
+        preparedImageSpecificationProfile: {
+          preparedImageSpecificationId: 'string'
         }
         proximityPlacementGroupID: 'string'
         scaleDownMode: 'string'
         scaleSetEvictionPolicy: 'string'
         scaleSetPriority: 'string'
-        spotMaxPrice: json('decimal-as-string')
-        tags: {}
+        securityProfile: {
+          enableSecureBoot: bool
+          enableVTPM: bool
+          sshAccess: 'string'
+        }
+        spotMaxPrice: int
+        status: {}
+        tags: {
+          {customized property}: 'string'
+        }
         type: 'string'
         upgradeSettings: {
+          drainTimeoutInMinutes: int
+          maxBlockedNodes: 'string'
           maxSurge: 'string'
+          maxUnavailable: 'string'
+          nodeSoakDurationInMinutes: int
+          undrainableNodeBehavior: 'string'
+          upgradeGateSettings: {
+            enabled: bool
+          }
+        }
+        upgradeSettingsBlueGreen: {
+          batchSoakDurationInMinutes: int
+          drainBatchSize: 'string'
+          drainTimeoutInMinutes: int
+          finalSoakDurationInMinutes: int
+        }
+        upgradeStrategy: 'string'
+        virtualMachineNodesStatus: [
+          {
+            count: int
+            size: 'string'
+          }
+        ]
+        virtualMachinesProfile: {
+          scale: {
+            autoscale: [
+              {
+                maxCount: int
+                minCount: int
+                size: 'string'
+              }
+            ]
+            manual: [
+              {
+                count: int
+                size: 'string'
+              }
+            ]
+          }
         }
         vmSize: 'string'
         vnetSubnetID: 'string'
@@ -155,6 +310,12 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
         workloadRuntime: 'string'
       }
     ]
+    agentSandboxProfile: {
+      enabled: bool
+    }
+    aiToolchainOperatorProfile: {
+      enabled: bool
+    }
     apiServerAccessProfile: {
       authorizedIPRanges: [
         'string'
@@ -167,30 +328,58 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
       subnetId: 'string'
     }
     autoScalerProfile: {
-      'balance-similar-node-groups': 'string'
+      balance-similar-node-groups: 'string'
+      daemonset-eviction-for-empty-nodes: bool
+      daemonset-eviction-for-occupied-nodes: bool
       expander: 'string'
-      'max-empty-bulk-delete': 'string'
-      'max-graceful-termination-sec': 'string'
-      'max-node-provision-time': 'string'
-      'max-total-unready-percentage': 'string'
-      'new-pod-scale-up-delay': 'string'
-      'ok-total-unready-count': 'string'
-      'scale-down-delay-after-add': 'string'
-      'scale-down-delay-after-delete': 'string'
-      'scale-down-delay-after-failure': 'string'
-      'scale-down-unneeded-time': 'string'
-      'scale-down-unready-time': 'string'
-      'scale-down-utilization-threshold': 'string'
-      'scan-interval': 'string'
-      'skip-nodes-with-local-storage': 'string'
-      'skip-nodes-with-system-pods': 'string'
+      ignore-daemonsets-utilization: bool
+      max-empty-bulk-delete: 'string'
+      max-graceful-termination-sec: 'string'
+      max-node-provision-time: 'string'
+      max-total-unready-percentage: 'string'
+      new-pod-scale-up-delay: 'string'
+      ok-total-unready-count: 'string'
+      scale-down-delay-after-add: 'string'
+      scale-down-delay-after-delete: 'string'
+      scale-down-delay-after-failure: 'string'
+      scale-down-unneeded-time: 'string'
+      scale-down-unready-time: 'string'
+      scale-down-utilization-threshold: 'string'
+      scan-interval: 'string'
+      skip-nodes-with-local-storage: 'string'
+      skip-nodes-with-system-pods: 'string'
     }
     autoUpgradeProfile: {
       nodeOSUpgradeChannel: 'string'
       upgradeChannel: 'string'
     }
     azureMonitorProfile: {
+      appMonitoring: {
+        autoInstrumentation: {
+          enabled: bool
+        }
+        openTelemetryLogsAndTraces: {
+          enabled: bool
+          grpcPort: int
+          httpPort: int
+        }
+        openTelemetryMetrics: {
+          enabled: bool
+          grpcPort: int
+          httpPort: int
+        }
+      }
+      containerInsights: {
+        containerNetworkLogs: 'string'
+        disablePrometheusMetricsScraping: bool
+        enabled: bool
+        logAnalyticsWorkspaceResourceId: 'string'
+        syslogPort: int
+      }
       metrics: {
+        controlPlane: {
+          enabled: bool
+        }
         enabled: bool
         kubeStateMetrics: {
           metricAnnotationsAllowList: 'string'
@@ -198,24 +387,35 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
         }
       }
     }
+    bootstrapProfile: {
+      artifactSource: 'string'
+      containerRegistryId: 'string'
+    }
+    controlPlaneScalingProfile: {
+      scalingSize: 'string'
+    }
     creationData: {
       sourceResourceId: 'string'
     }
     disableLocalAccounts: bool
     diskEncryptionSetID: 'string'
     dnsPrefix: 'string'
+    enableFIPS: bool
     enableNamespaceResources: bool
-    enablePodSecurityPolicy: bool
+    enableNodeHardening: bool
     enableRBAC: bool
     fqdnSubdomain: 'string'
-    guardrailsProfile: {
-      excludedNamespaces: [
-        'string'
-      ]
-      level: 'string'
-      version: 'string'
+    healthMonitorProfile: {
+      enableContinuousControlPlaneAndAddonMonitor: bool
+      enableOnDemandMonitor: bool
+    }
+    hostedSystemProfile: {
+      enabled: bool
+      nodeSubnetID: 'string'
+      systemNodeSubnetID: 'string'
     }
     httpProxyConfig: {
+      enabled: bool
       httpProxy: 'string'
       httpsProxy: 'string'
       noProxy: [
@@ -223,11 +423,36 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
       ]
       trustedCa: 'string'
     }
-    identityProfile: {}
+    identityProfile: {
+      {customized property}: {
+        clientId: 'string'
+        objectId: 'string'
+        resourceId: 'string'
+      }
+    }
     ingressProfile: {
-      webAppRouting: {
-        dnsZoneResourceId: 'string'
+      applicationLoadBalancer: {
         enabled: bool
+      }
+      gatewayAPI: {
+        installation: 'string'
+      }
+      webAppRouting: {
+        defaultDomain: {
+          enabled: bool
+        }
+        dnsZoneResourceIds: [
+          'string'
+        ]
+        enabled: bool
+        gatewayAPIImplementations: {
+          appRoutingIstio: {
+            mode: 'string'
+          }
+        }
+        nginx: {
+          defaultIngressControllerType: 'string'
+        }
       }
     }
     kubernetesVersion: 'string'
@@ -241,7 +466,48 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
         ]
       }
     }
+    metricsProfile: {
+      costAnalysis: {
+        enabled: bool
+      }
+    }
     networkProfile: {
+      advancedNetworking: {
+        enabled: bool
+        observability: {
+          enabled: bool
+        }
+        performance: {
+          accelerationMode: 'string'
+        }
+        security: {
+          advancedNetworkPolicies: 'string'
+          enabled: bool
+          transitEncryption: {
+            type: 'string'
+          }
+        }
+      }
+      clusterAPIConnectivityProfile: {
+        bastion: {
+          enabled: bool
+          publicIpAddressId: 'string'
+          scaleUnits: int
+          sku: 'string'
+        }
+        cloudShell: {
+          mode: 'string'
+          network: {
+            relayNamespaceId: 'string'
+            subnetId: 'string'
+          }
+          storage: {
+            fileShareName: 'string'
+            mode: 'string'
+            storageAccountId: 'string'
+          }
+        }
+      }
       dnsServiceIP: 'string'
       ipFamilies: [
         'string'
@@ -259,11 +525,7 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
       loadBalancerProfile: {
         allocatedOutboundPorts: int
         backendPoolType: 'string'
-        effectiveOutboundIPs: [
-          {
-            id: 'string'
-          }
-        ]
+        clusterServiceLoadBalancerHealthProbeMode: 'string'
         enableMultipleStandardLoadBalancers: bool
         idleTimeoutInMinutes: int
         managedOutboundIPs: {
@@ -286,34 +548,50 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
         }
       }
       loadBalancerSku: 'string'
-      monitoring: {
-        enabled: bool
-      }
+      natGatewayId: 'string'
       natGatewayProfile: {
-        effectiveOutboundIPs: [
-          {
-            id: 'string'
-          }
-        ]
         idleTimeoutInMinutes: int
         managedOutboundIPProfile: {
           count: int
+          countIPv6: int
         }
+        outboundIPPrefixes: {
+          publicIPPrefixes: [
+            'string'
+          ]
+        }
+        outboundIPs: {
+          publicIPs: [
+            'string'
+          ]
+        }
+        sku: 'string'
       }
       networkDataplane: 'string'
       networkMode: 'string'
       networkPlugin: 'string'
-      networkPluginMode: 'overlay'
+      networkPluginMode: 'string'
       networkPolicy: 'string'
       outboundType: 'string'
       podCidr: 'string'
       podCidrs: [
         'string'
       ]
+      podLinkLocalAccess: 'string'
       serviceCidr: 'string'
       serviceCidrs: [
         'string'
       ]
+      staticEgressGatewayProfile: {
+        enabled: bool
+      }
+    }
+    nodeDisruptionProfile: {
+      nodeDisruptionPolicy: 'string'
+    }
+    nodeProvisioningProfile: {
+      defaultNodePools: 'string'
+      mode: 'string'
     }
     nodeResourceGroup: 'string'
     nodeResourceGroupProfile: {
@@ -341,9 +619,14 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
         {
           name: 'string'
           namespace: 'string'
-          podLabels: {}
+          podLabels: {
+            {customized property}: 'string'
+          }
         }
       ]
+    }
+    podSnapshotProfile: {
+      enabled: bool
     }
     privateLinkResources: [
       {
@@ -357,6 +640,11 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
       }
     ]
     publicNetworkAccess: 'string'
+    schedulerProfile: {
+      upstream: {
+        schedulerConfigMode: 'string'
+      }
+    }
     securityProfile: {
       azureKeyVaultKms: {
         enabled: bool
@@ -365,10 +653,24 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
         keyVaultResourceId: 'string'
       }
       customCATrustCertificates: [
-        any
+        any(...)
       ]
       defender: {
         logAnalyticsWorkspaceResourceId: 'string'
+        securityGating: {
+          allowSecretAccess: bool
+          enabled: bool
+          identities: [
+            {
+              azureContainerRegistry: 'string'
+              identity: {
+                clientId: 'string'
+                objectId: 'string'
+                resourceId: 'string'
+              }
+            }
+          ]
+        }
         securityMonitoring: {
           enabled: bool
         }
@@ -377,7 +679,17 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
         enabled: bool
         intervalHours: int
       }
+      imageIntegrity: {
+        enabled: bool
+      }
+      kubernetesResourceObjectEncryptionProfile: {
+        infrastructureEncryption: 'string'
+      }
       nodeRestriction: {
+        enabled: bool
+      }
+      serviceAccountImagePullProfile: {
+        defaultManagedIdentityId: 'string'
         enabled: bool
       }
       workloadIdentity: {
@@ -386,14 +698,35 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
     }
     serviceMeshProfile: {
       istio: {
+        certificateAuthority: {
+          plugin: {
+            certChainObjectName: 'string'
+            certObjectName: 'string'
+            keyObjectName: 'string'
+            keyVaultId: 'string'
+            rootCertObjectName: 'string'
+          }
+        }
         components: {
+          egressGateways: [
+            {
+              enabled: bool
+              gatewayConfigurationName: 'string'
+              name: 'string'
+              namespace: 'string'
+            }
+          ]
           ingressGateways: [
             {
               enabled: bool
               mode: 'string'
             }
           ]
+          proxyRedirectionMechanism: 'string'
         }
+        revisions: [
+          'string'
+        ]
       }
       mode: 'string'
     }
@@ -401,13 +734,16 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
       clientId: 'string'
       secret: 'string'
     }
+    status: {}
     storageProfile: {
       blobCSIDriver: {
         enabled: bool
       }
       diskCSIDriver: {
         enabled: bool
-        version: 'string'
+        quickAttachDetach: {
+          enabled: bool
+        }
       }
       fileCSIDriver: {
         enabled: bool
@@ -419,8 +755,11 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
     supportPlan: 'string'
     upgradeSettings: {
       overrideSettings: {
-        controlPlaneOverrides: 'IgnoreKubernetesDeprecations'
+        forceUpgrade: bool
         until: 'string'
+      }
+      upgradeGateSettings: {
+        enabled: bool
       }
     }
     windowsProfile: {
@@ -439,10 +778,16 @@ resource symbolicname 'Microsoft.ContainerService/managedClusters@2023-05-02-pre
         enabled: bool
       }
       verticalPodAutoscaler: {
-        controlledValues: 'string'
+        addonAutoscaling: 'string'
         enabled: bool
-        updateMode: 'string'
       }
     }
+  }
+  sku: {
+    name: 'string'
+    tier: 'string'
+  }
+  tags: {
+    {customized property}: 'string'
   }
 }

@@ -1,18 +1,17 @@
 {
   "type": "Microsoft.Network/natGateways",
-  "apiVersion": "2023-04-01",
+  "apiVersion": "2026-05-01",
   "name": "string",
   "location": "string",
-  "tags": {
-    "tagName1": "tagValue1",
-    "tagName2": "tagValue2"
-  },
-  "sku": {
-    "name": "Standard"
-  },
   "properties": {
     "idleTimeoutInMinutes": "int",
+    "nat64": "string",
     "publicIpAddresses": [
+      {
+        "id": "string"
+      }
+    ],
+    "publicIpAddressesV6": [
       {
         "id": "string"
       }
@@ -21,7 +20,26 @@
       {
         "id": "string"
       }
-    ]
+    ],
+    "publicIpPrefixesV6": [
+      {
+        "id": "string"
+      }
+    ],
+    "serviceGateway": {
+      "id": "string"
+    },
+    "sourceVirtualNetwork": {
+      "id": "string"
+    }
   },
-  "zones": [ "string" ]
+  "sku": {
+    "name": "string"
+  },
+  "tags": {
+    "{customized property}": "string"
+  },
+  "zones": [
+    "string"
+  ]
 }

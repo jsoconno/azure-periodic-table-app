@@ -1,6 +1,6 @@
-resource symbolicname 'Microsoft.Network/vpnGateways/vpnConnections@2023-04-01' = {
-  name: 'string'
+resource symbolicname 'Microsoft.Network/vpnGateways/vpnConnections@2026-05-01' = {
   parent: resourceSymbolicName
+  name: 'string'
   properties: {
     connectionBandwidth: int
     dpdTimeoutSeconds: int
@@ -53,6 +53,7 @@ resource symbolicname 'Microsoft.Network/vpnGateways/vpnConnections@2023-04-01' 
           }
         ]
         staticRoutesConfig: {
+          propagateStaticRoutes: bool
           vnetLocalRouteOverrideCriteria: 'string'
         }
       }
@@ -78,6 +79,7 @@ resource symbolicname 'Microsoft.Network/vpnGateways/vpnConnections@2023-04-01' 
         name: 'string'
         properties: {
           connectionBandwidth: int
+          dpdTimeoutSeconds: int
           egressNatRules: [
             {
               id: 'string'

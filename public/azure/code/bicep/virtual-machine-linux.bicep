@@ -1,17 +1,24 @@
-resource symbolicname 'Microsoft.Compute/virtualMachines@2023-03-01' = {
-  name: 'string'
-  location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
-  }
+resource symbolicname 'Microsoft.Compute/virtualMachines@2026-04-01' = {
   extendedLocation: {
     name: 'string'
-    type: 'EdgeZone'
+    type: 'string'
   }
   identity: {
     type: 'string'
-    userAssignedIdentities: {}
+    userAssignedIdentities: {
+      {customized property}: {}
+    }
+  }
+  location: 'string'
+  name: 'string'
+  placement: {
+    excludeZones: [
+      'string'
+    ]
+    includeZones: [
+      'string'
+    ]
+    zonePlacementPolicy: 'string'
   }
   plan: {
     name: 'string'
@@ -21,6 +28,7 @@ resource symbolicname 'Microsoft.Compute/virtualMachines@2023-03-01' = {
   }
   properties: {
     additionalCapabilities: {
+      enableFips1403Encryption: bool
       hibernationEnabled: bool
       ultraSSDEnabled: bool
     }
@@ -40,12 +48,13 @@ resource symbolicname 'Microsoft.Compute/virtualMachines@2023-03-01' = {
       id: 'string'
     }
     billingProfile: {
-      maxPrice: json('decimal-as-string')
+      maxPrice: int
     }
     capacityReservation: {
       capacityReservationGroup: {
         id: 'string'
       }
+      disableCapacityReservationAssignment: bool
     }
     diagnosticsProfile: {
       bootDiagnostics: {
@@ -55,7 +64,11 @@ resource symbolicname 'Microsoft.Compute/virtualMachines@2023-03-01' = {
     }
     evictionPolicy: 'string'
     extensionsTimeBudget: 'string'
+    flexProfile: {
+      preferredVMSize: 'string'
+    }
     hardwareProfile: {
+      processorMode: 'string'
       vmSize: 'string'
       vmSizeProperties: {
         vCPUsAvailable: int
@@ -68,13 +81,30 @@ resource symbolicname 'Microsoft.Compute/virtualMachines@2023-03-01' = {
     hostGroup: {
       id: 'string'
     }
+    interconnectBlockProfile: {
+      interconnectBlock: {
+        id: 'string'
+      }
+    }
     licenseType: 'string'
     networkProfile: {
-      networkApiVersion: '2020-11-01'
+      interconnectGroupProfile: {
+        interconnectGroup: {
+          id: 'string'
+        }
+        subgroups: [
+          {
+            id: 'string'
+          }
+        ]
+      }
+      networkApiVersion: 'string'
       networkInterfaceConfigurations: [
         {
           name: 'string'
           properties: {
+            auxiliaryMode: 'string'
+            auxiliarySku: 'string'
             deleteOption: 'string'
             disableTcpStateTracking: bool
             dnsSettings: {
@@ -108,6 +138,7 @@ resource symbolicname 'Microsoft.Compute/virtualMachines@2023-03-01' = {
                     }
                   ]
                   primary: bool
+                  privateIPAddressPrefixLength: int
                   privateIPAddressVersion: 'string'
                   publicIPAddressConfiguration: {
                     name: 'string'
@@ -115,10 +146,12 @@ resource symbolicname 'Microsoft.Compute/virtualMachines@2023-03-01' = {
                       deleteOption: 'string'
                       dnsSettings: {
                         domainNameLabel: 'string'
+                        domainNameLabelScope: 'string'
                       }
                       idleTimeoutInMinutes: int
                       ipTags: [
                         {
+                          firstPartyServiceTagId: 'string'
                           ipTagType: 'string'
                           tag: 'string'
                         }
@@ -133,6 +166,9 @@ resource symbolicname 'Microsoft.Compute/virtualMachines@2023-03-01' = {
                       name: 'string'
                       tier: 'string'
                     }
+                    tags: {
+                      {customized property}: 'string'
+                    }
                   }
                   subnet: {
                     id: 'string'
@@ -144,6 +180,9 @@ resource symbolicname 'Microsoft.Compute/virtualMachines@2023-03-01' = {
               id: 'string'
             }
             primary: bool
+          }
+          tags: {
+            {customized property}: 'string'
           }
         }
       ]
@@ -208,7 +247,6 @@ resource symbolicname 'Microsoft.Compute/virtualMachines@2023-03-01' = {
           }
         ]
         enableAutomaticUpdates: bool
-        enableVMAgentPlatformUpdates: bool
         patchSettings: {
           assessmentMode: 'string'
           automaticByPlatformSettings: {
@@ -235,6 +273,28 @@ resource symbolicname 'Microsoft.Compute/virtualMachines@2023-03-01' = {
     proximityPlacementGroup: {
       id: 'string'
     }
+    resiliencyProfile: {
+      zoneMovement: {
+        isEnabled: bool
+      }
+    }
+    scheduledEventsPolicy: {
+      allInstancesDown: {
+        automaticallyApprove: bool
+      }
+      scheduledEventsAdditionalPublishingTargets: {
+        eventGridAndResourceGraph: {
+          enable: bool
+          scheduledEventsApiVersion: 'string'
+        }
+      }
+      userInitiatedReboot: {
+        automaticallyApprove: bool
+      }
+      userInitiatedRedeploy: {
+        automaticallyApprove: bool
+      }
+    }
     scheduledEventsProfile: {
       osImageNotificationProfile: {
         enable: bool
@@ -247,6 +307,25 @@ resource symbolicname 'Microsoft.Compute/virtualMachines@2023-03-01' = {
     }
     securityProfile: {
       encryptionAtHost: bool
+      encryptionIdentity: {
+        userAssignedIdentityResourceId: 'string'
+      }
+      proxyAgentSettings: {
+        addProxyAgentExtension: bool
+        enabled: bool
+        imds: {
+          inVMAccessControlProfileReferenceId: 'string'
+          mode: 'string'
+          useLocalFileRules: bool
+        }
+        keyIncarnationId: int
+        mode: 'string'
+        wireServer: {
+          inVMAccessControlProfileReferenceId: 'string'
+          mode: 'string'
+          useLocalFileRules: bool
+        }
+      }
       securityType: 'string'
       uefiSettings: {
         secureBootEnabled: bool
@@ -254,18 +333,38 @@ resource symbolicname 'Microsoft.Compute/virtualMachines@2023-03-01' = {
       }
     }
     storageProfile: {
+      alignRegionalDisksToVMZone: bool
       dataDisks: [
         {
           caching: 'string'
           createOption: 'string'
           deleteOption: 'string'
-          detachOption: 'ForceDetach'
+          detachOption: 'string'
+          diskIOPSReadWrite: int
+          diskMBpsReadWrite: int
           diskSizeGB: int
           image: {
             uri: 'string'
           }
           lun: int
           managedDisk: {
+            additionalDiskProperties: {
+              managedDiskProperties: {
+                availabilityPolicy: {
+                  actionOnDiskDelay: 'string'
+                }
+                burstingEnabled: bool
+                diskAccessId: 'string'
+                diskIOPSReadOnly: int
+                diskMBpsReadOnly: int
+                logicalSectorSize: int
+                maxShares: int
+                networkAccessPolicy: 'string'
+                optimizedForFrequentAttach: bool
+                performancePlus: bool
+                tier: 'string'
+              }
+            }
             diskEncryptionSet: {
               id: 'string'
             }
@@ -279,6 +378,10 @@ resource symbolicname 'Microsoft.Compute/virtualMachines@2023-03-01' = {
             storageAccountType: 'string'
           }
           name: 'string'
+          sourceResource: {
+            id: 'string'
+          }
+          storageFaultDomainAlignment: 'string'
           toBeDetached: bool
           vhd: {
             uri: 'string'
@@ -286,6 +389,7 @@ resource symbolicname 'Microsoft.Compute/virtualMachines@2023-03-01' = {
           writeAcceleratorEnabled: bool
         }
       ]
+      diskApiVersion: 'string'
       diskControllerType: 'string'
       imageReference: {
         communityGalleryImageId: 'string'
@@ -301,7 +405,8 @@ resource symbolicname 'Microsoft.Compute/virtualMachines@2023-03-01' = {
         createOption: 'string'
         deleteOption: 'string'
         diffDiskSettings: {
-          option: 'Local'
+          enableFullCaching: bool
+          option: 'string'
           placement: 'string'
         }
         diskSizeGB: int
@@ -324,6 +429,23 @@ resource symbolicname 'Microsoft.Compute/virtualMachines@2023-03-01' = {
           uri: 'string'
         }
         managedDisk: {
+          additionalDiskProperties: {
+            managedDiskProperties: {
+              availabilityPolicy: {
+                actionOnDiskDelay: 'string'
+              }
+              burstingEnabled: bool
+              diskAccessId: 'string'
+              diskIOPSReadOnly: int
+              diskMBpsReadOnly: int
+              logicalSectorSize: int
+              maxShares: int
+              networkAccessPolicy: 'string'
+              optimizedForFrequentAttach: bool
+              performancePlus: bool
+              tier: 'string'
+            }
+          }
           diskEncryptionSet: {
             id: 'string'
           }
@@ -338,6 +460,7 @@ resource symbolicname 'Microsoft.Compute/virtualMachines@2023-03-01' = {
         }
         name: 'string'
         osType: 'string'
+        storageFaultDomainAlignment: 'string'
         vhd: {
           uri: 'string'
         }
@@ -348,6 +471,9 @@ resource symbolicname 'Microsoft.Compute/virtualMachines@2023-03-01' = {
     virtualMachineScaleSet: {
       id: 'string'
     }
+  }
+  tags: {
+    {customized property}: 'string'
   }
   zones: [
     'string'

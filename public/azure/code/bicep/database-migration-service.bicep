@@ -1,9 +1,14 @@
-resource symbolicname 'Microsoft.DataMigration/services@2022-03-30-preview' = {
-  name: 'string'
+resource symbolicname 'Microsoft.DataMigration/services@2025-09-01-preview' = {
+  etag: 'string'
+  kind: 'string'
   location: 'string'
-  tags: {
-    tagName1: 'tagValue1'
-    tagName2: 'tagValue2'
+  name: 'string'
+  properties: {
+    autoStopDelay: 'string'
+    deleteResourcesOnStop: bool
+    publicKey: 'string'
+    virtualNicId: 'string'
+    virtualSubnetId: 'string'
   }
   sku: {
     capacity: int
@@ -12,13 +17,7 @@ resource symbolicname 'Microsoft.DataMigration/services@2022-03-30-preview' = {
     size: 'string'
     tier: 'string'
   }
-  kind: 'string'
-  etag: 'string'
-  properties: {
-    autoStopDelay: 'string'
-    deleteResourcesOnStop: bool
-    publicKey: 'string'
-    virtualNicId: 'string'
-    virtualSubnetId: 'string'
+  tags: {
+    {customized property}: 'string'
   }
 }
