@@ -73,7 +73,7 @@
 .view-button { @apply inline-flex h-10 items-center gap-2 rounded-md px-3 text-sm font-medium text-muted-foreground; }
 .view-button[aria-pressed=true] { @apply bg-primary text-primary-foreground; }
 .table-viewport { max-height: clamp(20rem, 67dvh, 58rem); overflow: auto; }
-.service-grid { --tile-size: clamp(100px, 7vw, 110px); display: grid; width: max-content; gap: 18px; padding: 3px; }
+.service-grid { --tile-size: clamp(96px, 6.7vw, 105px); display: grid; width: max-content; gap: 18px; padding: 3px; }
 .service-tile { @apply relative flex min-w-0 flex-col gap-1 rounded-md border px-1.5 py-1; height: var(--tile-size);
   background: color-mix(in srgb, var(--category) 8%, hsl(var(--background)));
   border-top: 6px solid var(--category);
