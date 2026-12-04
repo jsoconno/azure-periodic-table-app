@@ -36,7 +36,8 @@ const handleRequest = async (req: NextApiRequest, res: NextApiResponse) => {
       res.end();
     });
   } catch (error) {
-    console.log(error);
+    const status = axios.isAxiosError(error) ? error.response?.status : undefined;
+    console.error('OpenAI chat request failed', status ?? 'without an HTTP status');
     res.status(500).json({ error: 'Request failed' });
   }
 };
