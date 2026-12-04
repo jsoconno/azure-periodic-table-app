@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  outputFileTracingIncludes: { '/api/mcp': ['./public/azure/code/**/*'] },
   poweredByHeader: false,
   images: { unoptimized: true },
   async headers() {

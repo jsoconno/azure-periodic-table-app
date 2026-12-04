@@ -8,6 +8,9 @@ import type { getPrivateEndpoints } from '@/app/data/private-endpoints';
 import type { Item } from '@/app/data/azure';
 import { prefix } from '@/prefix';
 import Header from './header';
+import { ConnectAgent } from './connect-agent';
+import { ActionTooltip, TooltipProvider } from './ui/action-tooltip';
+import { infracodebaseUrl } from '@/config';
 import { CategoryDot } from './category-selector';
 import ServiceAssistant from './service-assistant';
 import ServiceOutline from './service-outline';
@@ -40,7 +43,20 @@ export default function ServicePage({ activeElement: service, endpoints }: { act
   return <>
     <Header />
     <main className="service-page mx-auto max-w-[1160px] px-4 pb-24 sm:px-8 lg:px-12">
-      <Button asChild variant="outline" className="my-4 h-11 gap-2"><Link href="/"><ArrowLeft size={16} />Back to periodic table</Link></Button>
+      <div className="my-4 flex flex-wrap items-center gap-1 min-[360px]:gap-2">
+        <Button asChild variant="outline" className="h-11 gap-1 px-2 min-[360px]:gap-2 min-[360px]:px-3"><Link href="/"><ArrowLeft size={16} />Back to periodic table</Link></Button>
+        <TooltipProvider delayDuration={250}>
+          <ActionTooltip label="Start building with Infracodebase">
+            <Button asChild variant="outline" className="h-11 w-11 p-0">
+              <a href={infracodebaseUrl('service')} target="_blank" rel="noopener noreferrer" aria-label="Start building with Infracodebase (opens in a new tab)">
+                <Image src="/infracodebase-light.svg" alt="" width={24} height={24} className="dark:hidden" />
+                <Image src="/infracodebase-dark.png" alt="" width={24} height={24} className="hidden dark:block" />
+              </a>
+            </Button>
+          </ActionTooltip>
+          <ConnectAgent iconOnly />
+        </TooltipProvider>
+      </div>
       <div className="grid items-start gap-x-8 md:grid-cols-[minmax(0,1fr)_9rem] lg:gap-x-16 lg:grid-cols-[minmax(0,1fr)_12rem]">
         <ServiceOutline sections={sections} />
         <article className="min-w-0 space-y-10 md:col-start-1 md:row-start-1">

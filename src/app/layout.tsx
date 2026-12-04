@@ -6,6 +6,7 @@ import type { Metadata } from 'next';
 import { DM_Sans, JetBrains_Mono } from 'next/font/google';
 import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/next';
+import { siteConfig } from '@/config';
 import TableWrapper from '@/components/table-wrapper';
 
 declare global {
@@ -19,11 +20,7 @@ const sans = DM_Sans({ subsets: ['latin'], display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], display: 'swap', variable: '--font-code' });
 
 export const metadata: Metadata = {
-  title: 'Azure Periodic Table by Infracodebase',
-  metadataBase: new URL('https://www.azureperiodictable.com'),
-  openGraph: { title: 'Azure Periodic Table by Infracodebase', images: ['/periodic-table.png'] },
-  description:
-    'An essential resource for cloud developers, engineers, architects, and consultants seeking to understand Azure services. It provides links to Microsoft Learn documentation, examples of infrastructure as code using Terraform, Bicep, and ARM templates, as well as direct links to the Azure Portal for managing and deploying new resources.',
+  metadataBase: new URL(siteConfig.url),
 };
 
 export default function RootLayout({
